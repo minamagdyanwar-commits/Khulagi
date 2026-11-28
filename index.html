@@ -1565,16 +1565,16 @@ function groupView(gid){
     if(G0&&!G0.items.some(function(i){return i.s.id===VAR[gid]}))VAR[gid]="";
     var wk=function(id,n){var c=D.content[id],t="";if(c){for(var q=0;q<c.items.length;q++){if(c.items[q].ar){t=plain(c.items[q].ar);break}}}return t.replace(/\s*\/\s*/g," ").trim().split(/\s+/).slice(0,n).join(" ")};
     var wds={};if(G0){var n3=3;G0.items.forEach(function(i){wds[i.s.id]=wk(i.s.id,3)});var seen3={},dup=false;G0.items.forEach(function(i){if(seen3[wds[i.s.id]])dup=true;seen3[wds[i.s.id]]=1});if(dup)G0.items.forEach(function(i){wds[i.s.id]=wk(i.s.id,6)})}
-    var dl=DDO==="l",ds=DDO==="s",dv=DDO==="v",vi=G0?G0.items.map(function(i){return i.s.id}).indexOf(VAR[gid]):-1;
-    var sel=function(k,lab,val,dis,on){return '<div class="ddf'+(k==="l"?' nar':'')+(k==="v"?' full':'')+'"><small>'+lab+'</small><button class="ddsel'+(on?' on':'')+(dis?' dis':'')+'" data-ddt="'+k+'"'+(dis?' disabled':'')+'><span>'+val+'</span><b>'+(on?'▲':'▼')+'</b></button></div>'};
-    h+='<div class="ddw">'+sel("l","١. الحرف",cur?(cur==="template"?"قوالب":esc(cur)):"اختر",false,dl)+sel("s","٢. القديس",G0?esc(dn(G0.key)):"اختر…",!cur,ds)+sel("v","٣. الذكصولوجية",G0?(G0.items.length===1?"ذكصولوجية واحدة":(vi>=0?"ذكصولوجية "+ar9(vi+1)+" · "+esc(wds[VAR[gid]]):"اختر…")):"اختر…",!G0||G0.items.length===1,dv);
-    if(dl)h+='<div class="pdm lg">'+LORDER.concat(["template"]).filter(function(l){return byLet[l]}).map(function(l){return '<button class="lt'+(l===cur?' cur':'')+'" data-ddl="'+l+'">'+(l==="template"?"قوالب":l)+'</button>'}).join("")+'</div>';
-    if(ds&&cur)h+='<div class="pdm sm">'+byLet[cur].list.map(function(x){return '<button class="o'+(G0&&x.nk===G0.nk?' cur':'')+'" data-dds="'+esc(x.nk)+'">'+esc(dn(x.key))+(x.items.length>1?'<small>'+(x.items.length===2?'ذكصولوجيتان':ar9(x.items.length)+' ذكصولوجيات')+'</small>':'')+'</button>'}).join("")+'</div>';
-    if(dv&&G0)h+='<div class="pdm vm">'+G0.items.map(function(i,k){return '<button class="o'+(i.s.id===VAR[gid]?' cur':'')+'" data-ddv="'+i.s.id+'">ذكصولوجية '+ar9(k+1)+'<small>'+esc(wds[i.s.id])+'</small></button>'}).join("")+'</div>';
-    h+='</div>';
+    var vi=G0?G0.items.map(function(i){return i.s.id}).indexOf(VAR[gid]):-1;
+    var step=function(k,lab,val,open,body){return '<div class="dds"><div class="ddh"><small>'+lab+'</small>'+(open?'':'<button class="ddv" data-ddt="'+k+'"><b>'+val+'</b><i>تغيير</i></button>')+'</div>'+(open?body:'')+'</div>'};
+    var letOpen=!cur||DDO==="l",sOpen=!G0||DDO==="s",vOpen=G0&&G0.items.length>1&&(vi<0||DDO==="v");
+    h+='<div class="ddw">';
+    h+=step("l","الحرف الأول من الاسم",cur==="template"?"قوالب عامة":esc(cur),letOpen,'<div class="ddl">'+LORDER.concat(["template"]).filter(function(l){return byLet[l]}).map(function(l){return '<button class="'+(l===cur?'cur':'')+(l==="template"?' tp':'')+'" data-ddl="'+l+'">'+(l==="template"?"قوالب":l)+'</button>'}).join("")+'</div>');
+    if(cur)h+=step("s","القديس",G0?esc(dn(G0.key)):"",sOpen,'<div class="ddr">'+byLet[cur].list.map(function(x){return '<button class="'+(G0&&x.nk===G0.nk?'cur':'')+'" data-dds="'+esc(x.nk)+'"><span>'+esc(dn(x.key))+'</span>'+(x.items.length>1?'<small>'+(x.items.length===2?'ذكصولوجيتان':ar9(x.items.length)+' ذكصولوجيات')+'</small>':'')+'</button>'}).join("")+'</div>');
+    if(G0&&G0.items.length>1)h+=step("v","الذكصولوجية",vi>=0?"ذكصولوجية "+ar9(vi+1)+" · "+esc(wds[VAR[gid]]):"",vOpen,'<div class="ddr">'+G0.items.map(function(i,k){return '<button class="'+(i.s.id===VAR[gid]?'cur':'')+'" data-ddv="'+i.s.id+'"><span>ذكصولوجية '+ar9(k+1)+'</span><small>'+esc(wds[i.s.id])+'</small></button>'}).join("")+'</div>');
     var sv=VAR[gid]&&BYID[VAR[gid]];
     if(sv)h+='<div class="ddres"><div class="t">'+esc(sv.title)+'<small>'+(G0&&G0.items.length>1?'ذكصولوجية '+ar9(vi+1)+' · ':'')+esc(wds[VAR[gid]]||"")+'</small></div>'+dxBtn(VAR[gid])+'<button class="go" data-nav="#/s/'+VAR[gid]+'">فتح ‹</button></div>';
-    else if(!cur)h+='<p class="hint" style="margin:6px 14px">اختر الحرف الأول من اسم القديس، ثم القديس، ثم الذكصولوجية. للصيغ العامة اختر «قوالب».</p>';
+    h+='</div>';
     h+=bnav('');app.innerHTML=h;window.scrollTo(0,0);return;
   }
   h+='<div class="list">';

@@ -241,3 +241,25 @@ html body .dtabs .dnav{width:30px;height:32px}
 /* سبعة أزرار في الشريط السفلي */
 html body .bnav button{min-width:0;padding-inline:0;font-size:.62rem;white-space:nowrap}
 html body .gsub{margin:8px 0 0;font-size:.84rem;line-height:1.6;color:var(--mute);font-family:var(--e-ui)}
+/* صفحة أكسيوس: خطوات بسيطة بدل القوائم المنسدلة */
+html body .ddw{display:block;margin:6px var(--e-g) 0;position:static}
+html body .dds{margin:0 0 10px}
+html body .ddh{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:24px}
+html body .ddh>small{display:block;font-family:var(--e-ui);font-size:.76rem;font-weight:700;color:var(--mute);letter-spacing:.03em}
+html body .ddv{display:flex;align-items:center;gap:10px;padding:0;border:0;background:none;color:var(--ink)}
+html body .ddv b{font-family:var(--e-head);font-size:1.05rem;font-weight:700}
+html body .ddv i{font-style:normal;font-family:var(--e-ui);font-size:.76rem;color:var(--lk,var(--acc));border:1px solid var(--acc);border-radius:99px;padding:1px 10px}
+html body .ddl{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px;margin-top:6px}
+html body .ddl button{height:38px;border:1px solid var(--e-line);border-radius:10px;background:none;color:var(--ink);font-family:var(--e-head);font-size:1.02rem}
+html body .ddl button.tp{grid-column:span 2;font-family:var(--e-ui);font-size:.86rem}
+html body .ddl button.cur{background:var(--acc);border-color:var(--acc);color:var(--e-on)}
+html body .ddr{margin-top:4px}
+html body .ddr button{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;padding:9px 2px;border:0;border-top:1px solid var(--e-line);background:none;text-align:start;color:var(--ink)}
+html body .ddr button:first-child{border-top:0}
+html body .ddr button span{font-weight:600;font-size:.96rem}
+html body .ddr button small{font-size:.72rem;color:var(--mute)}
+html body .ddr button.cur span{color:var(--lk,var(--acc))}
+html body .ddres{display:flex;align-items:center;gap:8px;margin:10px 0 0;padding:11px 14px;border:1px solid var(--e-line);border-radius:16px;background:var(--e-card)}
+html body .ddres .t{flex:1;min-width:0;font-weight:700;font-size:.96rem;line-height:1.45}
+html body .ddres .t small{display:block;font-weight:400;font-size:.74rem;color:var(--mute)}
+html body .ddres .go{flex:none;padding:5px 14px;border:1px solid var(--acc);border-radius:99px;background:none;color:var(--lk,var(--acc));font-size:.8rem}
