@@ -1845,7 +1845,7 @@ function plIdxHtml(){var l=dxc(),a=dxl().filter(function(x){return BYID[x]&&BYID
 function buildIdx(){
   var ix=idxEl(),g=ixGroup();
   if(PL&&CUR.id&&dxl().indexOf(CUR.id)>=0){ix.innerHTML=plIdxHtml();return}
-  var h='<div class="ixh"><b>📑 '+(g?esc(g.title):'الأقسام الرئيسية')+'</b><span><button data-live="1" aria-label="وضع الكنيسة">🕯</button><button data-ixset="1" aria-label="الإعدادات">⚙</button><button data-ixc="1" aria-label="إغلاق">✕</button></span></div>';
+  var h='<div class="ixh"><b>'+(g?esc(g.title):'الأقسام الرئيسية')+'</b><span><button data-live="1" aria-label="وضع الكنيسة"><svg viewBox="0 0 24 24"><path d="M12 3c2 3 3.500 4.500 3.500 7a3.500 3.500 0 0 1-7 0C8.500 7.500 10 6 12 3zM9 21h6M12 14v7"/></svg></button><button data-ixset="1" aria-label="الإعدادات"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.600 5.600l2.100 2.100M16.300 16.300l2.100 2.100M5.600 18.400l2.100-2.100M16.300 7.700l2.100-2.100"/></svg></button><button data-ixc="1" aria-label="إغلاق"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></span></div>';
   if(g){h+='<div class="ixqj" aria-label="انتقال سريع للأقسام">';D.groups.forEach(function(x){h+='<button data-igg="'+x.id+'" class="'+(x===g?'on':'')+'"><i>'+(ICONS[x.id]||"☩")+'</i><span>'+esc(IXSN[x.id]||shortN(x.title,8))+'</span></button>'});h+='</div>'}
   if(g)h+='<button class="ixhome" data-ixhome="1">⌂ الصفحة الرئيسية — كل الأقسام الكبرى</button>';
   if(g&&CUR.id&&BYID[CUR.id]&&BYID[CUR.id].group===g)h+='<div class="ixm"><span>طريقة القراءة</span><span class="ixmb"><button data-ixm="unit" class="'+(S.rm==="unit"?'on':'')+'">قطعة قطعة</button><button data-ixm="flow" class="'+(S.rm==="flow"?'on':'')+'">متصل</button></span></div>';
@@ -1861,7 +1861,8 @@ function idxList(){
   var us=(inSec&&S.rm==="unit")?unitsOf(cur):null;
   if(us&&!q){var uo=!!IXO.__u;h+='<div class="ixg'+(uo?' open':'')+'"><button class="ixgh" data-ig="__u"><span>قطع هذا الجزء ('+us.length+')</span><span class="ixc">▾</span></button><div class="ixb">';
     us.forEach(function(U,i){h+='<button class="isec'+(i===CUR.u?' cur':'')+'" data-uj="'+i+'"><span>'+(i+1)+'. '+esc(U.head)+'…</span><small>'+esc(U.who||'')+(U.med.length?' · 💭':'')+'</small></button>'});h+='</div></div>'}
-  var btn=function(x,kid){var b=BYID[x.id];return '<button class="isec'+(kid?' kid':' ihead')+(x.id===cur?' cur':'')+(b&&b.has?'':' soon')+'" data-igo="'+x.id+'"><span>'+esc(x.title)+'</span><small>'+(x.page?'ص '+x.page:'')+'</small></button>'+partsOf(x.id).map(function(i){return '<button class="isec sub" data-hymn="'+i+'"><span>↳ '+esc(HYMNS[i].n)+'</span></button>'}).join("")};
+  var btn=function(x,kid){var b=BYID[x.id];return '<button class="isec'+(kid?' kid':' ihead')+(x.id===cur?' cur':'')+(b&&b.has?'':' soon')+'" data-igo="'+x.id+'"><span>'+esc(x.title)+'</span><small>'+(x.page?'ص '+x.page:'')+'</small></button>'};
+  var pts=function(id){var a=partsOf(id);return a.length?'<div class="ipt">'+a.map(function(i){return '<button class="isec sub" data-hymn="'+i+'"><span>↳ '+esc(HYMNS[i].n)+'</span></button>'}).join("")+'</div>':''};
   var any=false;
   outline(g).forEach(function(e){
     var kids=e.kids.filter(function(k){return !q||norm(k.title).indexOf(q)>-1});
@@ -1869,8 +1870,8 @@ function idxList(){
     if(!headOk&&!kids.length)return;any=true;
     var hasCur=e.s.id===cur||e.kids.some(function(k){return k.id===cur});
     var open=q?true:(IXK[e.s.id]===undefined?hasCur:IXK[e.s.id]);
-    h+='<div class="ie">'+btn(e.s,false)+(e.kids.length?'<button class="iex" data-ie="'+e.s.id+'" aria-expanded="'+open+'" aria-label="الأجزاء التفصيلية">'+(open?'▴':'▾')+'</button>':'')+'</div>';
-    if(e.kids.length){h+='<div class="ik'+(open?' open':'')+'">';(q?kids:e.kids).forEach(function(k){h+=btn(k,true)});h+='</div>'}});
+    h+='<div class="ie">'+btn(e.s,false)+(e.kids.length?'<button class="iex" data-ie="'+e.s.id+'" aria-expanded="'+open+'" aria-label="الأجزاء التفصيلية">'+(open?'▴':'▾')+'</button>':'')+'</div>'+pts(e.s.id);
+    if(e.kids.length){h+='<div class="ik'+(open?' open':'')+'">';(q?kids:e.kids).forEach(function(k){h+=btn(k,true)+pts(k.id)});h+='</div>'}});
   return any?h:h+'<p class="hint">لا نتائج.</p>'}
 function openIdx(){buildIdx();var ix=idxEl();document.documentElement.classList.add("ix-open");ix.style.transform="";ix.classList.add("on");sc.classList.add("on");var c=ix.querySelector(".isec.cur");if(c)c.scrollIntoView({block:"center"})}
 function closeIdx(){var ix=idxEl();document.documentElement.classList.remove("ix-open");ix.classList.remove("on");ix.style.transform="";if(!sh.classList.contains("on"))sc.classList.remove("on")}

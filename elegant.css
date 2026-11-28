@@ -294,3 +294,32 @@ html body .ixm .ixmb button.on{background:var(--acc);color:var(--e-on)}
 html[data-pg="r"] #app{padding-bottom:70px}
 html body .plx .isec.ped>span{flex:1;min-width:0;text-align:start;padding-inline-end:8px}
 html body .plx .isec.ped>b{display:flex;flex:none;gap:2px}
+
+/* الفهرس الجانبي: صفوف مسطحة هادئة */
+html body .idx{background:var(--card);padding-inline:14px}
+html body .ixh{padding:12px 0 8px;border-bottom:1px solid var(--e-line);margin-bottom:6px}
+html body .ixh b{font-family:var(--e-head);font-size:1.1rem;font-weight:700}
+html body .ixh button{display:grid;place-items:center;width:32px;height:32px;border:1px solid var(--e-line);border-radius:50%;background:none;color:var(--ink)}
+html body .ixh button svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+html body .ixg{border:0;background:none;border-radius:0;margin:0 0 6px}
+html body .ixgh{padding:8px 0;border-bottom:1px solid var(--e-line);font-family:var(--e-ui);font-size:.86rem}
+html body .ixs{border:1px solid var(--e-line);border-radius:12px;background:var(--e-soft);margin:6px 0 8px}
+html body .ixhome{border:1px solid var(--e-line);border-radius:12px;font-family:var(--e-ui);font-size:.82rem;padding:7px 10px;margin:0 0 6px}
+html body .ie{display:flex;align-items:center;gap:2px;margin:0}
+html body .ie .isec{flex:1;min-width:0;border:0;border-bottom:1px solid var(--e-line);border-radius:0;background:none;padding:9px 2px}
+html body .ie .iex{flex:none;width:30px;height:30px;border:0;background:none;color:var(--mute)}
+html body .isec{font-family:var(--e-ui);align-items:center;font-size:.9rem}
+html body .isec span{font-weight:600}
+html body .isec small{color:var(--mute);font-size:.72rem}
+html body .isec.cur{background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--ink);border-radius:8px}
+html body .isec.cur span{color:var(--lk,var(--acc))}
+html body .isec.cur small{color:var(--mute)}
+html body .ik{margin:0;padding-inline-start:12px;border-inline-start:2px solid var(--e-line)}
+html body .ik .isec{padding:6px 4px;font-size:.84rem}
+html body .ipt{margin:0 0 2px;padding-inline-start:14px}
+html body .ipt .isec.sub{display:block;width:100%;padding:5px 4px;border:0;font-size:.8rem;color:var(--lk,var(--acc));text-align:start}
+html body .ipt .isec.sub span{font-weight:500}
+html body .plh,html body .plx .plh{margin:10px 0 2px;font-size:.72rem}
+html body .idx .isec.cur,html body .idx .ie .isec.cur,html body .idx .ik .isec.cur{background:color-mix(in srgb,var(--acc) 16%,transparent)!important;color:var(--ink)!important}
+html body .idx .isec.cur span{color:var(--lk,var(--acc))!important}
+html body .idx .isec.cur small{color:var(--mute)!important;opacity:1}
