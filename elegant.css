@@ -155,3 +155,69 @@ html body .kdd[open]>summary::after{transform:rotate(-90deg)}
 html body .kdd[open]>summary b{color:var(--lk,var(--acc))}
 html body .kdx{padding:10px 16px 14px}
 html body .kdl{display:inline-block;margin:6px 0 2px;padding:1px 10px;border-radius:99px;background:var(--e-soft);font-family:var(--e-ui);font-size:.8rem;font-weight:700;color:var(--lk,var(--acc))}
+/* ===== تكثيف المسافات (1.8.3) ===== */
+:root{--e-g:14px}
+html[data-pg="l"] #topbar .banner,html[data-pg="r"] #topbar .banner{min-height:48px}
+html[data-pg="l"] #topbar .burger,html[data-pg="r"] #topbar .burger{top:calc(2px + env(safe-area-inset-top))}
+html body .gh{padding:12px var(--e-g) 2px}
+html body .gh h2,html body .hd{font-size:1.35rem}
+html body .gh h2::after{margin-top:5px}
+html body .h2{padding:10px var(--e-g) 3px}
+html body .tdl{padding:9px var(--e-g) 2px}
+html body .seg,html body .kctabs,html body .tdp{margin:8px var(--e-g)}
+html body .seg button,html body .kctabs button,html body .tdp button{padding:6px 4px;font-size:.84rem}
+html body .chips,html body .kcchips{margin:6px var(--e-g);gap:5px}
+html body .chips button,html body .kcchips button{padding:4px 12px;font-size:.8rem}
+html body .tdstart,html body .pri,html body .ksb{margin:10px var(--e-g);padding:11px;font-size:.94rem}
+html body .tdalt{margin-bottom:8px;padding:10px}
+html body .kdgo{margin-top:7px;padding:7px}
+html body .dxbar{margin:8px var(--e-g);gap:6px}
+html body .dxbar button{padding:8px 10px}
+/* صفوف */
+html body .lst .li,html body .list .sec,html body .dxi,html body .kcgo{padding:8px 2px}
+html body .list .sec{padding:8px 0}
+html body .dxi .go,html body .lst .li .x,html body .list .sec>span:first-child{font-size:.94rem;line-height:1.4}
+html body .dxi .go small,html body .lst .li small,html body .list .sec small{margin-top:0;font-size:.72rem}
+html body .mv,html body .dxp{padding:3px 12px;font-size:.78rem}
+html body .grid{margin:2px var(--e-g)}
+html body .grid .g{padding:11px 2px}
+html body .search.lib{margin:8px var(--e-g);padding:9px 14px}
+/* بطاقات */
+html body .chk{padding:9px 12px;margin-bottom:7px}
+html body .prop{padding:7px 2px}
+html body .rtm{padding:11px 14px;margin-bottom:7px}
+html body .rtx{margin:4px 0;line-height:1.65;font-size:.92rem}
+html body .rtf{margin:4px 0;line-height:1.6;font-size:.86rem}
+html body .rtm2{margin:6px 0}
+html body .rtb2{margin-top:7px;padding-top:5px}
+html body .kdc,html body .tdc{margin-bottom:7px;padding:9px 12px}
+html body .kdp{margin:2px 0}
+html body .tdc small,html body .tdc b{line-height:1.45}
+html body .dxsec,html body .dxtd2{margin-bottom:7px}
+html body .dxsec>summary,html body .dxtd2>summary,html body .prset>summary,html body .prmore>summary{padding:11px 14px;font-size:.96rem}
+html body .dxin{padding:0 12px 6px}
+/* التقويم */
+html body .kchero{padding:9px 12px;margin-bottom:7px}
+html body .kcit{padding:0;gap:4px}
+html body .kcgo{padding:6px 2px;gap:8px}
+html body .kcn{min-width:42px}
+html body .kcn b{font-size:1.1rem;line-height:1.2}
+html body .kcn small,html body .kct small{font-size:.72rem;line-height:1.3}
+html body .kct b{font-size:.95rem;line-height:1.35}
+html body .kcbell{width:30px;height:30px}
+html body .kcbell::before{width:14px;height:14px}
+html body .kcdet{margin:8px var(--e-g);padding:8px 12px}
+/* القراءات */
+html body .kdnav{margin:8px var(--e-g) 2px;padding:3px 8px}
+html body .kdnav button{width:38px;height:38px}
+html body .kdt{margin:8px var(--e-g) 4px;font-size:1.08rem}
+html body .kdd{margin-bottom:5px}
+html body .kdd>summary{padding:9px 14px}
+html body .kdd>summary b{font-size:1.05rem;line-height:1.3}
+html body .kdd>summary span{font-size:.8rem;line-height:1.3}
+html body .kdx{padding:6px 14px 10px}
+html body .kdl{margin:4px 0 0}
+/* الشريط السفلي */
+html body .bnav{padding:4px 6px calc(4px + env(safe-area-inset-bottom))}
+html body .bnav button b{height:22px}
+html body .dxbar button.pri{width:100%;border:1px solid var(--acc);padding:8px}
