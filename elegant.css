@@ -273,3 +273,8 @@ html body .plx .isec.dn{color:var(--mute)}
 
 html body button.rtch.rtl{color:var(--lk,var(--acc));border-color:var(--acc);cursor:pointer}
 html body .list .sec small{display:block}
+
+html body .prts{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px var(--e-g)}
+html body .prts small{font-size:.74rem;color:var(--mute);font-family:var(--e-ui)}
+html body .prts button{padding:3px 12px;border:1px solid var(--acc);border-radius:99px;background:none;color:var(--lk,var(--acc));font-family:var(--e-ui);font-size:.78rem}
+html body .plx .isec.sub{padding:4px 12px 4px 12px;border-top:0;color:var(--lk,var(--acc));font-size:.84rem}

@@ -1049,7 +1049,7 @@ function unitParts(id,s,c,us,u,q,cols){
   if(window.KS)tabs.push(["g","📖","دليل"]);
   var tab=tabs.some(function(t){return t[0]===UT})?UT:"a";
   var th='<div class="dtabs" id="untabs" role="tablist">'+tabs.map(function(t){return '<button role="tab" data-ut="'+t[0]+'" class="'+(t[0]===tab?'on':'')+'" aria-selected="'+(t[0]===tab)+'" aria-label="'+t[2]+'" title="'+t[2]+'">'+(DTI[t[0]]||t[1])+'</button>'}).join("")+'</div>';
-  var tx=trdNote(U.items,cols)+'<div class="rd" style="--n:'+Math.max(cols.length,1)+'">'+(st.vs&&u===0?'<div class="vt">'+esc(s.title)+'</div>'+(st.ref?'<div class="vrb"><small>الرد (يُقال بعد كل بيت)</small><b>'+esc(st.ref)+'</b></div>':''):'');
+  var tx=partsBar(id)+trdNote(U.items,cols)+'<div class="rd" style="--n:'+Math.max(cols.length,1)+'">'+(st.vs&&u===0?'<div class="vt">'+esc(s.title)+'</div>'+(st.ref?'<div class="vrb"><small>الرد (يُقال بعد كل بيت)</small><b>'+esc(st.ref)+'</b></div>':''):'');
   U.items.forEach(function(it){
     if(it.k==="pg"){if(S.pg)tx+='<div class="pgm">ص '+it.n+'</div>'}
     else if(it.k==="r"){if(S.rub)tx+='<button class="rubi" data-ut="c" title="اضغط لمعنى الحركة">'+esc(plain(it.t))+'</button>'}
@@ -1109,7 +1109,7 @@ function reader(id,q,u){
   if(!c){h+='<div class="empty"><b>هذا القسم لم يُنقل بعد</b>موضعه في الكتاب المطبوع صفحة '+s.page+'. يُضاف في الدفعات القادمة.</div>'}
   else{
     var art=c.items.every(function(i){return i.k!=="p"||isExp(i)});
-    h+=trdNote(c.items,cols)+'<div class="rd'+(art?' art':'')+'" style="--n:'+Math.max(cols.length,1)+'">';
+    h+=partsBar(id)+trdNote(c.items,cols)+'<div class="rd'+(art?' art':'')+'" style="--n:'+Math.max(cols.length,1)+'">';
     var st={alt:0},isDox=s.group.id==="dox";if(isVerse(s)){st.vs=1;st.vn=0;st.ref=refOf(c);h+='<div class="vt">'+esc(s.title)+'</div>'+(st.ref?'<div class="vrb"><small>الرد (يُقال بعد كل بيت)</small><b>'+esc(st.ref)+'</b></div>':'')}
     c.items.forEach(function(it){
       if(it.k==="pg"){if(S.pg)h+='<div class="pgm">ص '+it.n+'</div>'}
@@ -1455,12 +1455,15 @@ function riteMini(d,pr){
 var HYMNS=[
  {n:"تي شوري · طاي شوري",al:["تي شوري","طاي شوري","إنثو تيه تي شوري"],id:"bas-paul",m:"ϯϣⲟⲩⲣⲏ",d:"الشورية الذهب (تي شوري نوب) — داخل «سر البولس»"},
  {n:"الهيتنيات",al:["الهيتنيات","هيتنيات"],id:"bas-aspasmos",m:"ϩⲓⲧⲉⲛ ⲛⲓⲡⲣⲉⲥⲃⲓⲁ",d:"«هيتين ني بريسفيا» (بشفاعات…) — داخل «الأسبسمسات»"},
- {n:"ليلويا فاي بيه بي",al:["ليلويا فاي بيه بي"],id:"bas-dawra",m:"ⲫⲁⲓ ⲡⲉ ⲡⲓϩⲟⲟⲩ",d:"«هذا هو اليوم» — داخل «دورة الحمل»"}];
+ {n:"ليلويا فاي بيه بي",al:["ليلويا فاي بيه بي"],id:"bas-dawra",m:"ⲫⲁⲓ ⲡⲉ ⲡⲓϩⲟⲟⲩ",d:"«هذا هو اليوم» — داخل «دورة الحمل»"},
+ {n:"چيه آك إي",al:["چيه آك إي","جيه آك إي"],id:"bas-paul",m:"ϯⲉⲛⲟⲩⲱϣⲧ",d:"«نسجد لك أيها المسيح… لأنك أتيت (آك إي)» — داخل «سر البولس»"}];
+function partsOf(id){var o=[];HYMNS.forEach(function(x,i){if(x.id===id)o.push(i)});return o}
+function partsBar(id,cols){var a=partsOf(id);if(!a.length)return '';return '<div class="prts"><small>أجزاء في هذا القسم:</small>'+a.map(function(i){return '<button data-hymn="'+i+'">'+esc(HYMNS[i].n)+'</button>'}).join("")+'</div>'}
 function hymnIdx(name){var n=norm(name);for(var i=0;i<HYMNS.length;i++){if(HYMNS[i].al.some(function(a){return norm(a)===n}))return i}return -1}
-function hymnGo(i){var h=HYMNS[i];if(!h)return;
+function hymnGo(i){var h=HYMNS[i];if(!h)return;try{closeIdx()}catch(e){}
   var go=function(){var nc=function(t){return String(t||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase()},mk=nc(h.m),us=unitsOf(h.id),u=-1;
     if(us)for(var k=0;k<us.length&&u<0;k++){if(us[k].items.some(function(it){return it.cop&&nc(it.cop).indexOf(mk)>=0}))u=k}
-    if(S.rm==="unit"&&u>=0){usave(h.id,u);location.hash="#/s/"+h.id}else location.hash="#/s/"+h.id+"?q="+encodeURIComponent(h.m)};
+    if(S.rm==="unit"&&u>=0){usave(h.id,u);if(location.hash==="#/s/"+h.id){reader(h.id,undefined,u);window.scrollTo(0,0)}else location.hash="#/s/"+h.id}else location.hash="#/s/"+h.id+"?q="+encodeURIComponent(h.m)};
   if(D.content[h.id])go();else ensureAll().then(go)}
 function hymnsView(){
   ctl(false);document.title="ألحان الطقس — الخولاجي";
@@ -1820,7 +1823,8 @@ var IXSN={raf:"البخور",canons:"القوانين",bas:"باسيلي",greg:"
 function plGroupOf(id){if(/^rd-/.test(id))return "قراءات اليوم";var b=BYID[id],g=b&&b.group&&b.group.id;if(g==='raf')return "رفع البخور";if(g==='dox')return "ذكصولوجيات";if(g==='tawzi')return "ألحان التوزيع";var m=(window.KS_DATA&&KS_DATA.stageOf&&KS_DATA.stageOf[g])||{},st=m[id];var N=(window.KS_DATA&&KS_DATA.stages)||[];if(st!==undefined&&N[st])return N[st][0];return b&&b.group?b.group.title:""}
 function plIdxHtml(){var l=dxc(),a=dxl().filter(function(x){return BYID[x]&&BYID[x].has}),seen=seenGet(),cur=CUR.id;
   var h='<div class="ixh"><b>'+esc(l.name)+'</b><span><button data-ixc="1" aria-label="إغلاق">✕</button></span></div><div class="ixm"><span>القداس كاملا: '+ar9(a.length)+' قسمًا بالترتيب</span></div><div id="ixl" class="plx">',last="";
-  a.forEach(function(id){var g=plGroupOf(id);if(g!==last){h+='<div class="plh">'+esc(g)+'</div>';last=g}h+='<button class="isec'+(id===cur?' cur':'')+(seen[id]?' dn':'')+'" data-plgo="'+id+'"><span>'+esc(BYID[id].title)+'</span>'+(seen[id]?'<small>✓</small>':'')+'</button>'});
+  a.forEach(function(id){var g=plGroupOf(id);if(g!==last){h+='<div class="plh">'+esc(g)+'</div>';last=g}h+='<button class="isec'+(id===cur?' cur':'')+(seen[id]?' dn':'')+'" data-plgo="'+id+'"><span>'+esc(BYID[id].title)+'</span>'+(seen[id]?'<small>✓</small>':'')+'</button>';
+    partsOf(id).forEach(function(i){h+='<button class="isec sub" data-hymn="'+i+'"><span>↳ '+esc(HYMNS[i].n)+'</span></button>'})});
   return h+'</div>'}
 function buildIdx(){
   var ix=idxEl(),g=ixGroup();
@@ -1841,7 +1845,7 @@ function idxList(){
   var us=(inSec&&S.rm==="unit")?unitsOf(cur):null;
   if(us&&!q){var uo=!!IXO.__u;h+='<div class="ixg'+(uo?' open':'')+'"><button class="ixgh" data-ig="__u"><span>قطع هذا الجزء ('+us.length+')</span><span class="ixc">▾</span></button><div class="ixb">';
     us.forEach(function(U,i){h+='<button class="isec'+(i===CUR.u?' cur':'')+'" data-uj="'+i+'"><span>'+(i+1)+'. '+esc(U.head)+'…</span><small>'+esc(U.who||'')+(U.med.length?' · 💭':'')+'</small></button>'});h+='</div></div>'}
-  var btn=function(x,kid){var b=BYID[x.id];return '<button class="isec'+(kid?' kid':' ihead')+(x.id===cur?' cur':'')+(b&&b.has?'':' soon')+'" data-igo="'+x.id+'"><span>'+esc(x.title)+'</span><small>'+(x.page?'ص '+x.page:'')+'</small></button>'};
+  var btn=function(x,kid){var b=BYID[x.id];return '<button class="isec'+(kid?' kid':' ihead')+(x.id===cur?' cur':'')+(b&&b.has?'':' soon')+'" data-igo="'+x.id+'"><span>'+esc(x.title)+'</span><small>'+(x.page?'ص '+x.page:'')+'</small></button>'+partsOf(x.id).map(function(i){return '<button class="isec sub" data-hymn="'+i+'"><span>↳ '+esc(HYMNS[i].n)+'</span></button>'}).join("")};
   var any=false;
   outline(g).forEach(function(e){
     var kids=e.kids.filter(function(k){return !q||norm(k.title).indexOf(q)>-1});
