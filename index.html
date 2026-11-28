@@ -969,13 +969,20 @@ function medHtml(it){var m=it.med;if(!m||!S.med)return'';
 /* ---------- نسخ الفقرة الموسمية (?alt في ملفات المحتوى) ---------- */
 var VGD={
  tish:{n:"الشورية",o:[["short","أيام السنة: تي شوري نوب تي تي بارثينوس"],["lent","الصوم الكبير: إنثو تي تي شوري"],["long","الطويلة: المجمرة الذهب النقي"]]},
+ dawra:{n:"ليلويا دورة الحمل",o:[["fai","أيام الإفطار والآحاد: ليلويا فاي بيه بي"],["fast","أيام الصوم: ليلويا چيه إفميڤي"],["lent","الصوم الكبير ونينوى: ليلويا إي إيه إي"]]},
  akee:{n:"آك إي",o:[["ord","أيام السنة: أك إي"],["nat","الميلاد: أكماسك"],["epi","الغطاس: أكتشيومس"],["cross","الصليب: أكتافوك"],["res","القيامة والخمسين: أكتونك"]]}};
 var VGO={};try{VGO=JSON.parse(sessionStorage.getItem("khulagi.vg")||"{}")}catch(e){}
 function vgCtx(){var dt=new Date(),k=[],c=null,wd=dt.getDay();
   try{var l=PL?dxc():null;if(l&&l.occ!==undefined)return {keys:l.occ?[l.occ]:[],c:null,wd:-1}}catch(e){}
-  try{k=KCAL.occasions(dt).keys;c=KCAL.coptic(dt)}catch(e){}
-  return {keys:k,c:c,wd:wd}}
+  var fs=false;
+  try{k=KCAL.occasions(dt).keys;c=KCAL.coptic(dt);var i=KCAL.dayInfo(dt);fs=!!i.weekly||i.seasons.some(function(z){return z.kind==="fast"||z.kind==="holy"})}catch(e){}
+  return {keys:k,c:c,wd:wd,fs:fs}}
 function vgDef(g,x){var K=function(a){return x.keys.indexOf(a)>=0},c=x.c;
+  if(g==="dawra"){
+    if(K("nineveh"))return "lent";
+    if(K("lent")||x.keys.some(function(a){return a.indexOf("lent-sun")===0}))return x.keys.some(function(a){return a.indexOf("lent-sun")===0})?"fast":"lent";
+    if(K("apostlesfast")||K("virginfast")||x.fs)return "fast";
+    return "fai"}
   if(g==="tish")return K("lent")?"lent":"short";
   if(g==="akee"){
     if(K("epiphany")||(c&&c.m===5&&c.d>=10&&c.d<=12))return "epi";
@@ -1489,7 +1496,9 @@ function riteMini(d,pr){
 var HYMNS=[
  {n:"تي شوري · طاي شوري",al:["تي شوري","طاي شوري","إنثو تيه تي شوري"],id:"bas-paul",m:"ϯϣⲟⲩⲣⲏ",d:"الشورية الذهب (تي شوري نوب) — داخل «سر البولس»"},
  {n:"الهيتنيات",al:["الهيتنيات","هيتنيات"],id:"bas-aspasmos",m:"ϩⲓⲧⲉⲛ ⲛⲓⲡⲣⲉⲥⲃⲓⲁ",d:"«هيتين ني بريسفيا» (بشفاعات…) — داخل «الأسبسمسات»"},
- {n:"ليلويا فاي بيه بي",al:["ليلويا فاي بيه بي"],id:"bas-dawra",m:"ⲫⲁⲓ ⲡⲉ ⲡⲓϩⲟⲟⲩ",d:"«هذا هو اليوم» — داخل «دورة الحمل»"},
+ {n:"ليلويا فاي بيه بي",al:["ليلويا فاي بيه بي"],id:"bas-dawra",m:"ⲫⲁⲓ ⲡⲉ ⲡⲓϩⲟⲟⲩ",vg:["dawra","fai"],d:"«هذا هو اليوم» — داخل «دورة الحمل»"},
+ {n:"ليلويا چيه إفميڤي",al:["ليلويا چيه إفميڤي","ليلويا جيه إفميفي","چيه إفميڤي"],id:"bas-dawra",m:"ϫⲉ ⲫⲙⲉⲩⲓ",vg:["dawra","fast"],d:"«إن فكر الإنسان يعترف لك» (أيام الصوم) — داخل «دورة الحمل»"},
+ {n:"ليلويا إي إيه إي",al:["ليلويا إي إيه إي","إي إيه إي"],id:"bas-dawra",m:"ⲉⲓⲉⲓ ⲉϩⲟⲩⲛ",vg:["dawra","lent"],d:"«أدخل إلى مذبح الله» (الصوم الكبير ونينوى) — داخل «دورة الحمل»"},
  {n:"چيه آك إي",al:["چيه آك إي","جيه آك إي"],id:"bas-paul",m:"ϯⲉⲛⲟⲩⲱϣⲧ",d:"«نسجد لك أيها المسيح… لأنك أتيت (آك إي)» — داخل «سر البولس»"}];
 function orderBar(id){
   var l=dxc(),ok=function(x){return BYID[x]&&BYID[x].has},a=dxl().filter(ok),i=a.indexOf(id),msg="",btn="";
@@ -1500,6 +1509,7 @@ function partsOf(id){var o=[];HYMNS.forEach(function(x,i){if(x.id===id)o.push(i)
 function partsBar(id,cols){var a=partsOf(id);if(!a.length)return '';return '<div class="prts"><small>أجزاء في هذا القسم:</small>'+a.map(function(i){return '<button data-hymn="'+i+'">'+esc(HYMNS[i].n)+'</button>'}).join("")+'</div>'}
 function hymnIdx(name){var n=norm(name);for(var i=0;i<HYMNS.length;i++){if(HYMNS[i].al.some(function(a){return norm(a)===n}))return i}return -1}
 function hymnGo(i){var h=HYMNS[i];if(!h)return;try{closeIdx()}catch(e){}
+  if(h.vg){VGO[h.vg[0]]=h.vg[1];try{sessionStorage.setItem("khulagi.vg",JSON.stringify(VGO))}catch(e){}UC={}}
   var go=function(){var nc=function(t){return String(t||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase()},mk=nc(h.m),us=unitsOf(h.id),u=-1;
     if(us)for(var k=0;k<us.length&&u<0;k++){if(us[k].items.some(function(it){return it.cop&&nc(it.cop).indexOf(mk)>=0}))u=k}
     if(S.rm==="unit"&&u>=0){usave(h.id,u);if(location.hash==="#/s/"+h.id){reader(h.id,undefined,u);window.scrollTo(0,0)}else location.hash="#/s/"+h.id}else location.hash="#/s/"+h.id+"?q="+encodeURIComponent(h.m)};
