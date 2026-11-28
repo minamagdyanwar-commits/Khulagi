@@ -968,30 +968,44 @@ function medHtml(it){var m=it.med;if(!m||!S.med)return'';
   h+='<small class="ms">'+(m.s==='reviewed'?'مراجَع':'مسوّدة — تحتاج مراجعة كنسية')+'</small></div></div>';return h}
 /* ---------- نسخ الفقرة الموسمية (?alt في ملفات المحتوى) ---------- */
 var VGD={
- tish:{n:"الشورية",o:[["short","أيام السنة: تي شوري نوب تي تي بارثينوس"],["lent","الصوم الكبير: إنثو تي تي شوري"],["long","الطويلة: المجمرة الذهب النقي"]]},
- dawra:{n:"ليلويا دورة الحمل",o:[["fai","أيام الإفطار والآحاد: ليلويا فاي بيه بي"],["fast","أيام الصوم: ليلويا چيه إفميڤي"],["lent","الصوم الكبير ونينوى: ليلويا إي إيه إي"]]},
+ tish:{n:"الشورية",o:[["short","الأربعاء والجمعة والأصوام وسبوت وآحاد الصوم الكبير: تي شوري"],["lent","أيام الصوم الكبير ويونان: إنثو تي تي شوري"],["long","الأعياد وأيام الإفطار: طاي شوري"]]},
+ dawra:{n:"ليلويا دورة الحمل",o:[["fai","الأعياد وأيام الإفطار: ليلويا فاي بيه بي"],["fast","الأربعاء والجمعة والأصوام وسبوت وآحاد الصوم الكبير: ليلويا چيه إفميڤي"],["lent","أيام الصوم الكبير ويونان: ليلويا إي إيه إيخون"]]},
  akee:{n:"آك إي",o:[["ord","أيام السنة: أك إي"],["nat","الميلاد: أكماسك"],["epi","الغطاس: أكتشيومس"],["cross","الصليب: أكتافوك"],["res","القيامة والخمسين: أكتونك"]]}};
 var VGO={};try{VGO=JSON.parse(sessionStorage.getItem("khulagi.vg")||"{}")}catch(e){}
-function vgCtx(){var dt=new Date(),k=[],c=null,wd=dt.getDay();
-  try{var l=PL?dxc():null;if(l&&l.occ!==undefined)return {keys:l.occ?[l.occ]:[],c:null,wd:-1}}catch(e){}
-  var fs=false;
-  try{k=KCAL.occasions(dt).keys;c=KCAL.coptic(dt);var i=KCAL.dayInfo(dt);fs=!!i.weekly||i.seasons.some(function(z){return z.kind==="fast"||z.kind==="holy"})}catch(e){}
-  return {keys:k,c:c,wd:wd,fs:fs}}
-function vgDef(g,x){var K=function(a){return x.keys.indexOf(a)>=0},c=x.c;
-  if(g==="dawra"){
-    if(K("nineveh"))return "lent";
-    if(K("lent")||x.keys.some(function(a){return a.indexOf("lent-sun")===0}))return x.keys.some(function(a){return a.indexOf("lent-sun")===0})?"fast":"lent";
-    if(K("apostlesfast")||K("virginfast")||x.fs)return "fast";
-    return "fai"}
-  if(g==="tish")return K("lent")?"lent":"short";
-  if(g==="akee"){
-    if(K("epiphany")||(c&&c.m===5&&c.d>=10&&c.d<=12))return "epi";
-    if(K("nativity")||(c&&((c.m===4&&c.d>=28)||(c.m===5&&c.d<=6))))return "nat";
-    if(K("cross")||K("joysat")||(K("holyweek")&&(x.wd===-1||x.wd>=4)))return "cross";
-    if(K("resurrection")||K("pascha")||K("ascension")||K("pentecost"))return "res";
-    if(c&&x.wd===0&&(K("apostlesfast")||c.m===11||c.m===12||c.m===13||c.m===1||c.m===2||c.m===10||(c.m===3&&c.d<=28)))return "res";
-    if(c&&c.d===29&&((c.m>=10&&c.m<=13)||c.m===1||c.m===2))return "res";
-    return "ord"}
+/* فئات اليوم (من «ملاحظات طقسية» في كتاب ألحان الطقس السنوي — أسامة لطفي):
+   F فرايحي/إفطار · W صوم أسبوعي (أربعاء وجمعة وأيام الأصوام الثلاثة) · L الصوم الكبير ونينوى (غير السبت والأحد)
+   LW سبت وأحد الصوم الكبير · X عيدا الصليب */
+var OCCP={nayrouz:["F","ord"],cross:["X","cross"],nativity:["F","nat"],kiahk:["W","ord"],epiphany:["F","epi"],nineveh:["L","ord"],lent:["L","ord"],lentfri:["L","ord"],lazarus:["F","ord"],palm:["F","ord"],holyweek:["L","cross"],joysat:["F","cross"],resurrection:["F","res"],pascha:["F","res"],thomas:["F","res"],ascension:["F","res"],pentecost:["F","res"],apostlesfast:["W","ord"],apostles:["F","ord"],annunciation:["F","res"],virgin:["F","ord"],michael:["F","ord"]};
+for(var q=1;q<=6;q++){OCCP["lent-sun"+q]=["LW","ord"];OCCP["pascha-sun"+q]=["F","res"]}
+for(var q2=1;q2<=4;q2++)OCCP["kiahk-sun"+q2]=["F","ord"];
+function vgCtx(){var dt=new Date(),wd=dt.getDay();
+  try{var l=PL?dxc():null;if(l&&l.occ!==undefined){var o=OCCP[l.occ]||["F","ord"];return {cat:o[0],ak:o[1]}}}catch(e){}
+  var k=[],c=null,i=null;
+  try{k=KCAL.occasions(dt).keys;c=KCAL.coptic(dt);i=KCAL.dayInfo(dt)}catch(e){return {cat:"F",ak:"ord"}}
+  var K=function(a){return k.indexOf(a)>=0},we=wd===0||wd===6,cat="F";
+  var lord=i&&i.feasts.some(function(f){return f.t!=="holy"&&!/ميخائيل|العذراء|الرسل/.test(f.n)});
+  if(K("cross"))cat="X";
+  else if(K("nineveh"))cat="L";
+  else if(K("lazarus")||K("palm")||K("joysat")||lord)cat="F";
+  else if(K("lent")||K("holyweek"))cat=K("holyweek")?"L":(we?"LW":"L");
+  else if(K("pascha"))cat="F";
+  else if(c&&c.m===1&&c.d<=16)cat="F";
+  else if(c&&((c.m===4&&c.d>=29)||(c.m===5&&c.d<=6)||(c.m===5&&c.d>=11&&c.d<=13)))cat="F";
+  else if(c&&c.d===29&&c.m!==5&&c.m!==6)cat="F";
+  else if(i&&i.seasons.some(function(z){return z.k==="adv"||z.k==="apostles"||z.k==="virgin"}))cat=we?"F":"W";
+  else if(i&&i.weekly)cat="W";
+  var ak="ord";
+  if(K("epiphany")||(c&&c.m===5&&c.d>=10&&c.d<=12))ak="epi";
+  else if(K("nativity")||(c&&((c.m===4&&c.d>=28)||(c.m===5&&c.d<=6))))ak="nat";
+  else if(K("cross")||K("joysat")||(K("holyweek")&&wd>=4))ak="cross";
+  else if(K("resurrection")||K("pascha")||K("ascension")||K("pentecost"))ak="res";
+  else if(c&&wd===0&&!K("palm")&&(K("apostlesfast")||c.m===11||c.m===12||c.m===13||c.m===1||c.m===2||c.m===10||(c.m===3&&c.d<=28)))ak="res";
+  else if(c&&c.d===29&&c.m!==5&&c.m!==6)ak="res";
+  return {cat:cat,ak:ak}}
+function vgDef(g,x){
+  if(g==="dawra")return x.cat==="L"?"lent":(x.cat==="W"||x.cat==="LW")?"fast":"fai";
+  if(g==="tish")return x.cat==="L"?"lent":(x.cat==="F")?"long":"short";
+  if(g==="akee")return x.ak;
   return ""}
 function vgSel(g){var x=VGD[g];if(!x)return "";var o=VGO[g];if(o&&x.o.some(function(q){return q[0]===o}))return o;return vgDef(g,vgCtx())}
 function vgSig(){return Object.keys(VGD).map(function(g){return vgSel(g)}).join("|")}
@@ -1413,8 +1427,10 @@ function massSeq(o){o=o||{};
   var lit=o.lit||S.lit||"bas",dt=o.dt||new Date(),occ=o.occ||"",sun=o.sun!==undefined?o.sun:dt.getDay()===0,both=!!o.both;
   var ok=function(id){return BYID[id]&&BYID[id].has},feast=!!occ&&occ!=="sunday";
   /* رفع البخور (عشية وباكر) مع إنجيليهما */
-  var lit1=both?["raf-musafirin","raf-qarabin"]:[(sun||feast)?"raf-qarabin":"raf-musafirin"];
-  var a=["raf-shukr","raf-after","raf-altar","raf-raqdin","raf-mardah"].concat(lit1,["raf-bakhur","raf-allahumma","raf-ewash-ing","raf-reading","rd-oshia","rd-bakr","raf-after-ing","raf-tahalil","raf-blessing"]);
+  var wdn=dt.getDay(),satd=wdn===6&&!occ&&o.sun===undefined;
+  var pasc=/^(resurrection|pascha|thomas|ascension|pentecost|pascha-sun\d)$/.test(occ);
+  var lit1=both?["raf-musafirin","raf-qarabin"]:[(sun||feast||satd)?"raf-qarabin":"raf-musafirin"];
+  var a=["raf-shukr","raf-after","raf-altar"].concat(pasc?[]:["raf-raqdin"],satd?[]:["raf-mardah"],lit1,["raf-bakhur","raf-allahumma","raf-ewash-ing","raf-reading","rd-oshia","rd-bakr","raf-after-ing","raf-tahalil","raf-blessing"]);
   /* ذكصولوجيات اليوم ثم ذكصولوجيات العذراء */
   var dx=o.dx?o.dx.slice():[],tz=[];
   if(occ&&occ!=="sunday")D.groups.forEach(function(g){g.sections.forEach(function(x){var ks=x.occ?x.occ.split(" "):[];if(ks.indexOf(occ)<0)return;if(g.id==="dox"){if(dx.indexOf(x.id)<0)dx.push(x.id)}else if(g.id==="tawzi")tz.push(x.id)})});
@@ -1498,7 +1514,7 @@ var HYMNS=[
  {n:"الهيتنيات",al:["الهيتنيات","هيتنيات"],id:"bas-aspasmos",m:"ϩⲓⲧⲉⲛ ⲛⲓⲡⲣⲉⲥⲃⲓⲁ",d:"«هيتين ني بريسفيا» (بشفاعات…) — داخل «الأسبسمسات»"},
  {n:"ليلويا فاي بيه بي",al:["ليلويا فاي بيه بي"],id:"bas-dawra",m:"ⲫⲁⲓ ⲡⲉ ⲡⲓϩⲟⲟⲩ",vg:["dawra","fai"],d:"«هذا هو اليوم» — داخل «دورة الحمل»"},
  {n:"ليلويا چيه إفميڤي",al:["ليلويا چيه إفميڤي","ليلويا جيه إفميفي","چيه إفميڤي"],id:"bas-dawra",m:"ϫⲉ ⲫⲙⲉⲩⲓ",vg:["dawra","fast"],d:"«إن فكر الإنسان يعترف لك» (أيام الصوم) — داخل «دورة الحمل»"},
- {n:"ليلويا إي إيه إي",al:["ليلويا إي إيه إي","إي إيه إي"],id:"bas-dawra",m:"ⲉⲓⲉⲓ ⲉϩⲟⲩⲛ",vg:["dawra","lent"],d:"«أدخل إلى مذبح الله» (الصوم الكبير ونينوى) — داخل «دورة الحمل»"},
+ {n:"ليلويا إي إيه إيخون",al:["ليلويا إي إيه إيخون","ليلويا إي إيه إي","إي إيه إي"],id:"bas-dawra",m:"ⲉⲓⲉⲓ ⲉϩⲟⲩⲛ",vg:["dawra","lent"],d:"«أدخل إلى مذبح الله» (الصوم الكبير ونينوى) — داخل «دورة الحمل»"},
  {n:"چيه آك إي",al:["چيه آك إي","جيه آك إي"],id:"bas-paul",m:"ϯⲉⲛⲟⲩⲱϣⲧ",d:"«نسجد لك أيها المسيح… لأنك أتيت (آك إي)» — داخل «سر البولس»"}];
 function orderBar(id){
   var l=dxc(),ok=function(x){return BYID[x]&&BYID[x].has},a=dxl().filter(ok),i=a.indexOf(id),msg="",btn="";
