@@ -278,3 +278,19 @@ html body .prts{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6p
 html body .prts small{font-size:.74rem;color:var(--mute);font-family:var(--e-ui)}
 html body .prts button{padding:3px 12px;border:1px solid var(--acc);border-radius:99px;background:none;color:var(--lk,var(--acc));font-family:var(--e-ui);font-size:.78rem}
 html body .plx .isec.sub{padding:4px 12px 4px 12px;border-top:0;color:var(--lk,var(--acc));font-size:.84rem}
+
+/* ترتيب القداس وأسفل القراءة */
+html body .ordb{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px var(--e-g);padding:5px 10px;border:1px solid var(--acc);border-radius:10px;font-family:var(--e-ui);font-size:.78rem;color:var(--ink);background:color-mix(in srgb,var(--acc) 10%,transparent)}
+html body .ordb button{flex:none;padding:2px 12px;border:1px solid var(--acc);border-radius:99px;background:none;color:var(--lk,var(--acc));font-size:.76rem}
+html body .fbar{position:fixed;inset-inline:0;bottom:0;z-index:28;display:flex;gap:8px;padding:6px var(--e-g) calc(6px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--e-line)}
+html body .fbar button{flex:1;padding:9px;border:1px solid var(--e-line);border-radius:12px;background:none;color:var(--ink);font-family:var(--e-ui);font-weight:600;font-size:.9rem}
+html body .fbar button:disabled{opacity:.35}
+html body .dtabs .dnav{display:grid;place-items:center;flex:none;width:34px;height:32px;padding:0}
+html body .dtabs .dnav:disabled{opacity:.3}
+html body .dtabs .dnav svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+html body .plx .isec.ped{display:flex;align-items:center;justify-content:space-between;padding:4px 12px;border-top:1px solid var(--e-line);font-size:.88rem}
+html body .plx .isec.ped b button{padding:2px 8px;border:1px solid var(--e-line);border-radius:8px;background:none;color:var(--ink);font-size:.8rem;margin-inline-start:3px}
+html body .ixm .ixmb button.on{background:var(--acc);color:var(--e-on)}
+html[data-pg="r"] #app{padding-bottom:70px}
+html body .plx .isec.ped>span{flex:1;min-width:0;text-align:start;padding-inline-end:8px}
+html body .plx .isec.ped>b{display:flex;flex:none;gap:2px}
