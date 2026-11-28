@@ -400,7 +400,9 @@ window.KHULAGI = {
       { id: "t7", title: "٧. ترتيب صلوات الصوم المقدس", page: 80 } ] },
     { id: "osama", title: "ألحان أسامة لطفي — الطقس السنوي (مسوّدة)", sections: [
       { id: "os-shukr-mard", title: "مردات صلاة الشكر", page: 16 },
-      { id: "os-arba", title: "أرباع الناقوس", page: 17 } ] },
+      { id: "os-arba", title: "أرباع الناقوس", page: 17 },
+      { id: "os-khitam-dox", title: "ختام الذكصولوجيات", page: 53 },
+      { id: "os-mard-ing", title: "مرد الإنجيل وقانون الختام (رفع البخور)", page: 58 } ] },
     { id: "app", title: "الملحق", sections: [
       { id: "a1", title: "دراسة حول تعمير الكأس", page: 941 },
       { id: "a2", title: "طقس تعمير الكأس", page: 975 },
