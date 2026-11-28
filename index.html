@@ -886,6 +886,7 @@ function trWord(w){var k=w.toLowerCase();if(TRW[k])return TRW[k];
     if(i===0){if(c==="ⲉ"){o+="إ";i++;continue}if(c==="ⲏ"){o+="إي";i++;continue}if(c==="ⲟ"||c==="ⲱ"){o+="أو";i++;continue}}
     o+=(TRM[c]!==undefined?TRM[c]:c);i++}
   return o}
+function trdNote(items,cols){return cols.indexOf('tr')>=0&&items.some(function(i){return i.trd})?'<div class="trdn"><span class="tag">مسوّدة</span> التعريب في هذا الجزء آلي (من قاموس بُني على النصوص المعرَّبة) ويحتاج مراجعة</div>':''}
 function trLine(t){return t.replace(/[\u2C80-\u2CFF\u03E2-\u03EF\u0300-\u036F]+/g,trWord)}
 function load(){try{var j=JSON.parse(localStorage.getItem("khulagi.settings")||"{}");S=Object.assign({},DEF,j)}catch(e){}}
 function save(){try{localStorage.setItem("khulagi.settings",JSON.stringify(S))}catch(e){}}
@@ -916,6 +917,7 @@ function parse(txt){
     if(l.indexOf("! ")===0){it=null;if(!who)sp="";cur.items.push({k:"r",t:l.slice(2)});return}
     if(l.indexOf("@ ")===0){who=l.slice(2);sp=who.indexOf("الكاهن")>=0?"pr":who.indexOf("الشماس")>=0?"di":who.indexOf("الشعب")>=0?"pe":"";return}
     if(l.indexOf("t: ")===0){if(it)it.tr=l.slice(3);return}
+    if(l.indexOf("T: ")===0){if(it){it.tr=l.slice(3);it.trd=1}return}
     if(l.indexOf("c: ")===0||l.indexOf("a: ")===0){
       var isC=l[0]==="c";
       if(!it||(isC&&it.cop!==undefined)||(!isC&&it.ar!==undefined)){it={k:"p",sp:sp};if(who){it.who=who;who=null};cur.items.push(it)}
@@ -1023,7 +1025,7 @@ function rowHtml(it,cols,isDox,st,q){
   if(it.who)h+='<div class="who">'+esc(it.who)+'</div>';
   cols.forEach(function(k){
     if(k==="ar")h+='<div class="cell ar">'+(it.ar?fnify(it.ar,q).replace(/ \/ /g,'<br>'):'')+'</div>';
-    else if(k==="tr")h+='<div class="cell tr">'+(it.tr?(q?hl(esc(it.tr),q):esc(it.tr)):(it.cop?esc(trLine(it.cop)):''))+'</div>';
+    else if(k==="tr")h+='<div class="cell tr'+(it.trd?' trd':'')+'">'+(it.tr?(q?hl(esc(it.tr),q):esc(it.tr)):(it.cop?esc(trLine(it.cop)):''))+'</div>';
     else h+='<div class="cell cop">'+(it.cop?(q?hl(esc(it.cop),q):esc(it.cop)):'')+'</div>'});
   return h+'</div>'}
 function cnt(n){return '<span class="cnt" dir="ltr">('+String(n).replace(/\d/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[d]})+')</span>'}
@@ -1045,7 +1047,7 @@ function unitParts(id,s,c,us,u,q,cols){
   if(window.KS)tabs.push(["g","📖","دليل"]);
   var tab=tabs.some(function(t){return t[0]===UT})?UT:"a";
   var th='<div class="dtabs" id="untabs" role="tablist">'+tabs.map(function(t){return '<button role="tab" data-ut="'+t[0]+'" class="'+(t[0]===tab?'on':'')+'" aria-selected="'+(t[0]===tab)+'" aria-label="'+t[2]+'" title="'+t[2]+'">'+t[1]+'</button>'}).join("")+'</div>';
-  var tx='<div class="rd" style="--n:'+Math.max(cols.length,1)+'">'+(st.vs&&u===0?'<div class="vt">'+esc(s.title)+'</div>'+(st.ref?'<div class="vrb"><small>الرد (يُقال بعد كل بيت)</small><b>'+esc(st.ref)+'</b></div>':''):'');
+  var tx=trdNote(U.items,cols)+'<div class="rd" style="--n:'+Math.max(cols.length,1)+'">'+(st.vs&&u===0?'<div class="vt">'+esc(s.title)+'</div>'+(st.ref?'<div class="vrb"><small>الرد (يُقال بعد كل بيت)</small><b>'+esc(st.ref)+'</b></div>':''):'');
   U.items.forEach(function(it){
     if(it.k==="pg"){if(S.pg)tx+='<div class="pgm">ص '+it.n+'</div>'}
     else if(it.k==="r"){if(S.rub)tx+='<button class="rubi" data-ut="c" title="اضغط لمعنى الحركة">'+esc(plain(it.t))+'</button>'}
@@ -1103,7 +1105,7 @@ function reader(id,q,u){
   if(!c){h+='<div class="empty"><b>هذا القسم لم يُنقل بعد</b>موضعه في الكتاب المطبوع صفحة '+s.page+'. يُضاف في الدفعات القادمة.</div>'}
   else{
     var art=c.items.every(function(i){return i.k!=="p"||isExp(i)});
-    h+='<div class="rd'+(art?' art':'')+'" style="--n:'+Math.max(cols.length,1)+'">';
+    h+=trdNote(c.items,cols)+'<div class="rd'+(art?' art':'')+'" style="--n:'+Math.max(cols.length,1)+'">';
     var st={alt:0},isDox=s.group.id==="dox";if(isVerse(s)){st.vs=1;st.vn=0;st.ref=refOf(c);h+='<div class="vt">'+esc(s.title)+'</div>'+(st.ref?'<div class="vrb"><small>الرد (يُقال بعد كل بيت)</small><b>'+esc(st.ref)+'</b></div>':'')}
     c.items.forEach(function(it){
       if(it.k==="pg"){if(S.pg)h+='<div class="pgm">ص '+it.n+'</div>'}

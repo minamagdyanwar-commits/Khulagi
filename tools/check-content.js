@@ -9,7 +9,7 @@ const strict=process.argv.includes('--strict');
 global.window={};eval(fs.readFileSync(path.join(ROOT,'data.js'),'utf8'));
 const groups=window.KHULAGI.groups;const defined={};groups.forEach(g=>g.sections.forEach(s=>{(defined[s.id]=defined[s.id]||[]).push(g.id)}));
 const errors=[],warns=[];const cov={};const orphanIds=new Set();const seen={};
-const PRE=/^(## |# |! |@ |c: |t: |a: |%$|\d+: |~[a-z]: ?)/;
+const PRE=/^(## |# |! |@ |c: |t: |T: |a: |%$|\d+: |~[a-z]: ?)/;
 fs.readdirSync(ROOT).filter(f=>/^content-.*\.txt$/.test(f)).sort().forEach(f=>{
   const gid=f.replace(/^content-|\.txt$/g,'');const lines=fs.readFileSync(path.join(ROOT,f),'utf8').split('\n');
   let cur=null,mode=0,notes={},refs={},st=null;
@@ -20,7 +20,7 @@ fs.readdirSync(ROOT).filter(f=>/^content-.*\.txt$/.test(f)).sort().forEach(f=>{
     if(unused.length)warns.push(`${f} ${cur}: نص هامش بلا إحالة: ${unused.join(',')}`);
     if(mode)errors.push(`${f} ${cur}: رمز % غير مغلق`)};
   const endSt=()=>{if(!st)return;c.stanzas++;
-    if(st.c){c.cop++;if(!st.t){c.copNoTr++;c.bad.push(cur)}if(!st.a)c.copNoAr++}
+    if(st.c){c.cop++;if(st.T)c.trDraft=(c.trDraft||0)+1;if(!st.t&&!st.T){c.copNoTr++;c.bad.push(cur)}if(!st.a)c.copNoAr++}
     st=null};
   lines.forEach((l,i)=>{
     if(l.startsWith('## ')){endSt();endSec();cur=l.slice(3).split('|')[0].trim();mode=0;notes={};refs={};c.sections++;
@@ -32,7 +32,7 @@ fs.readdirSync(ROOT).filter(f=>/^content-.*\.txt$/.test(f)).sort().forEach(f=>{
     if(l.trim()===''){endSt();return}
     if(!PRE.test(l)){errors.push(`${f}:${i+1} سطر ببادئة غير معروفة: ${l.slice(0,40)}`);return}
     for(const m of l.matchAll(/\[\^(\d+)\]/g))refs[m[1]]=1;
-    if(/^[cta]: /.test(l)){st=st||{};st[l[0]]=true}
+    if(/^[ctaT]: /.test(l)){st=st||{};st[l[0]]=true}
     const md=l.match(/^~([a-z]): ?(.*)$/);
     if(md){if(md[1]==='k')c.med++;if(md[1]==='p')c.whisper++;if(md[1]==='s'){if(/review/i.test(md[2]))c.reviewed++;else c.draft++}}
   });
@@ -47,10 +47,10 @@ orphanIds.forEach(x=>errors.push(`محتوى بلا تعريف في data.js: ${x
     if(cur&&!skip[cur]&&l.indexOf('a: ')===0){var n=l.slice(3).split(' / ').length;if(n!==3&&n!==4)errors.push('content-tawzi.txt:'+(i+1)+' '+cur+': بيت بعدد أشطر '+n+' (المطلوب ٤، أو ٣ مع ردّ)')}})})();
 const pad=(s,n)=>String(s).padEnd(n);
 console.log(pad('المجموعة',10),pad('أقسام',7),pad('مقاطع',7),pad('قبطي',7),pad('معرَّب آلي*',16),pad('بلا عربي',9),pad('تأمل',6),pad('همسة',6),'مسوّدة/مراجَع');
-let tot={s:0,st:0,c:0,n:0};
-Object.keys(cov).sort().forEach(g=>{const c=cov[g];tot.s+=c.sections;tot.st+=c.stanzas;tot.c+=c.cop;tot.n+=c.copNoTr;
+let tot={s:0,st:0,c:0,n:0,d:0};
+Object.keys(cov).sort().forEach(g=>{const c=cov[g];tot.s+=c.sections;tot.st+=c.stanzas;tot.c+=c.cop;tot.n+=c.copNoTr;tot.d+=(c.trDraft||0);
   console.log(pad(g,10),pad(c.sections,7),pad(c.stanzas,7),pad(c.cop,7),pad(c.copNoTr+(c.cop?' ('+Math.round(c.copNoTr/c.cop*100)+'٪)':''),16),pad(c.copNoAr,9),pad(c.med,6),pad(c.whisper,6),c.draft+'/'+c.reviewed)});
-console.log('\nالإجمالي:',tot.s,'قسما،',tot.st,'مقطعا،',tot.c,'قبطيا، منها',tot.n,'معرَّبها آلي من القبطي (بلا سطر t: يدوي)');
+console.log('\nالإجمالي:',tot.s,'قسما،',tot.st,'مقطعا،',tot.c,'قبطيا، منها',tot.d,'معرَّبها مسوّد آلي (سطر T:)، و',tot.n,'بلا أي معرَّب مخزَّن (يُولَّد وقت العرض)');
 console.log('* «معرَّب آلي»: مقاطع قبطية ليس لها سطر t: فيُولَّد معرَّبها تلقائيا في البرنامج؛ ليس خطأ، لكن اليدوي أدقّ.');
 if(soon.length)console.log('\nأقسام معرّفة وبلا محتوى بعد («قريبا»):',soon.join(', '));
 if(warns.length){console.log('\nتنبيهات ('+warns.length+'):');warns.slice(0,20).forEach(w=>console.log('  !',w))}
