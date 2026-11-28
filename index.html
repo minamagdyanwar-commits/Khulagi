@@ -629,6 +629,7 @@ html[data-pg="r"] #bgimg{display:none}
 #bgimg::after{content:"";position:absolute;inset:0;background:color-mix(in srgb,var(--bg) 80%,transparent);opacity:0;transition:opacity .5s}
 html[data-pg="l"] #bgimg,html.sheet-open #bgimg{filter:blur(18px) saturate(1.1);transform:scale(1.1)}html[data-pg="l"] #bgimg::after,html.sheet-open #bgimg::after{opacity:1}
 html[data-pg="h"] body,html[data-pg="l"] body{background:transparent}
+html[data-pg="r"] #btnHome{display:grid!important}
 html[data-pg="h"] #topbar{position:fixed;inset:0 0 auto 0;background:transparent;box-shadow:none;border:0;z-index:30}
 html[data-pg="h"] #topbar .banner{background:none!important;height:58px;box-shadow:none!important;border:0;border-radius:0}
 html[data-pg="h"] #topbar .banner .cr{display:none}
@@ -638,7 +639,7 @@ html[data-pg="h"] #topbar .banner{background:linear-gradient(180deg,rgba(10,8,6,
 .sgrab{position:absolute;inset-inline:0;bottom:0;pointer-events:auto;display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 0 calc(18px + env(safe-area-inset-bottom));color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.8);font-size:0.86rem}
 .sgrab i,.shd i{display:block;width:44px;height:5px;border-radius:5px;background:rgba(255,255,255,.75)}
 html.sheet-open .splash{display:none}
-.tsheet{position:fixed;inset-inline:0;bottom:0;height:90vh;max-width:980px;margin:0 auto;transform:translateY(105%);transition:transform .45s cubic-bezier(.2,.8,.2,1);background:color-mix(in srgb,var(--bg) 52%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:26px 26px 0 0;overflow-y:auto;padding-bottom:110px;z-index:20;border-top:1px solid rgba(235,185,106,.45)}
+.tsheet{position:fixed;inset-inline:0;bottom:0;height:calc(100vh - 78px);max-width:980px;margin:0 auto;transform:translateY(105%);transition:transform .45s cubic-bezier(.2,.8,.2,1);background:color-mix(in srgb,var(--bg) 52%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:26px 26px 0 0;overflow-y:auto;padding-bottom:110px;z-index:20;border-top:1px solid rgba(235,185,106,.45)}
 html.sheet-open .tsheet{transform:none}
 .shd{display:flex;justify-content:center;width:100%;padding:12px 0 4px;position:sticky;top:0;z-index:2}.shd i{background:rgba(255,255,255,.5)}
 html[data-pg="h"]:not(.sheet-open) .bnav{display:none}
@@ -693,7 +694,7 @@ html[data-pg="h"]:not(.sheet-open) #dxfab,html[data-pg="h"]:not(.sheet-open) #qf
 .pdm.lg{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;padding:8px}.pdm .lt{height:32px;border-radius:8px;border:1px solid var(--line);color:var(--ink)}.pdm .lt.cur{background:var(--acc);color:var(--onacc,#fff);font-weight:700;border-color:var(--acc)}
 .pdm .o{display:block;width:100%;padding:7px 10px;border-radius:8px;text-align:start;color:var(--ink);line-height:1.4}.pdm .o small{display:block;font-size:0.72rem;opacity:.7}.pdm .o.cur{background:var(--acc);color:var(--onacc,#fff);font-weight:700}
 .ddres{display:flex;align-items:center;gap:8px;margin:4px 14px 12px;padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:var(--card)}.ddres .t{flex:1;min-width:0;font-family:var(--fa,serif);font-size:1rem;line-height:1.5}.ddres .t small{display:block;font-family:var(--fu,inherit);font-size:0.72rem;opacity:.75}.ddres .go{flex:none;padding:8px 14px;border-radius:999px;background:var(--acc);color:var(--onacc,#fff);font-weight:700}
-html[data-pg="h"] #btnSet{display:none!important}
+
 .dxs.multi{flex-direction:column;align-items:stretch;gap:8px}.dxs .vs{display:flex;flex-wrap:wrap;gap:6px}
 .dxs .vs button{padding:5px 12px;border:1.5px solid var(--lk,var(--acc));border-radius:999px;color:var(--lk,var(--acc));font-size:0.86rem}
 .soon{opacity:.55}
@@ -835,7 +836,7 @@ html[data-mode="dark"] :root:root .exp .expl,html[data-mode="dark"] .exp .expl{c
 </head>
 <body>
 <div id="bgimg" aria-hidden="true"></div>
-<header id="topbar"><div class="banner"><span class="cr l">☩</span><span class="cr r">☩</span><span class="cr">☩</span><button class="burger" id="btnSet" aria-label="الإعدادات">☰</button><div class="bt"><h1 id="btl">الخولاجي المقدس</h1><div id="bsub" hidden></div></div></div>
+<header id="topbar"><div class="banner"><span class="cr l">☩</span><span class="cr r">☩</span><span class="cr">☩</span><button class="burger" id="btnSet" aria-label="الإعدادات">☰</button><button class="burger" id="btnHome" aria-label="الرئيسية" style="inset-inline-end:auto;inset-inline-start:14px;display:none">⌂</button><div class="bt"><h1 id="btl">الخولاجي المقدس</h1><div id="bsub" hidden></div></div></div>
 <div class="opts" id="opts" style="display:none"></div>
 <div class="selw" id="selw" style="display:none"><select id="pick" aria-label="اختر جزء القداس"></select></div></header>
 <main id="app"></main>
@@ -1135,6 +1136,7 @@ function stageSecs(lit,st){
   function pick(L){var g=D.groups.filter(function(x){return x.id===L})[0];return g?g.sections.filter(function(x){return m[L]&&m[L][x.id]===st&&BYID[x.id]&&BYID[x.id].has}):[]}
   var r=pick(lit);return r.length?r:(lit==="bas"?[]:pick("bas"))}
 function bnav(on){
+  if(!on){var hh=location.hash;on=/^#\/dxlist/.test(hh)?'lists':/^#\/(pre|lit)/.test(hh)?'lit':'lib'}
   return '<nav class="bnav" aria-label="التنقل"><button data-bn="home" class="'+(on==="home"?'on':'')+'"><b>☀</b>اليوم</button><button data-bn="lit" class="'+(on==="lit"?'on':'')+'"><b>⛪</b>القداس</button><button data-bn="lists" class="'+(on==="lists"?'on':'')+'"><b>☰</b>قوائمي</button><button data-bn="lib" class="'+(on==="lib"?'on':'')+'"><b>▤</b>المكتبة</button></nav>'}
 function litProg(L){var seen=seenGet(),n=0,d=0;for(var i=0;i<4;i++){var a=stageSecs(L,i);n+=a.length;d+=a.filter(function(x){return seen[x.id]}).length}return {n:n,d:d,p:n?Math.round(d/n*100):0}}
 function resumeId(){var l=lastGet();if(l&&BYID[l]&&BYID[l].has)return l;var f=stageSecs(S.lit||"bas",0)[0];return f?f.id:null}
@@ -1197,7 +1199,7 @@ function noteHtml(id,u){var t=(mnGet()[id]||{})[u]||"";return '<div class="mn"><
 function guideView(){
   ctl(false);document.title="دليل البرنامج — الخولاجي";
   var N=window.KG_NEWS||[],P=window.KG_PAGES||[];
-  var h='<div class="crumb"><button data-nav="#/">⌂ الرئيسية</button></div><div class="gh"><h2>📘 دليل البرنامج</h2></div><div class="gtoc"><button data-gs="g-new">الجديد</button><button data-gs="g-nav">التنقل</button>'+P.map(function(x){return '<button data-gs="g-'+x.id+'">'+esc(x.title)+'</button>'}).join("")+'</div>';
+  var h='<div class="gh"><h2>📘 دليل البرنامج</h2></div><div class="gtoc"><button data-gs="g-new">الجديد</button><button data-gs="g-nav">التنقل</button>'+P.map(function(x){return '<button data-gs="g-'+x.id+'">'+esc(x.title)+'</button>'}).join("")+'</div>';
   h+='<section class="gs" id="g-new"><h3>الجديد في البرنامج'+(window.KG_VERSION?' <small>· الإصدار '+esc(window.KG_VERSION)+'</small>':'')+'</h3>'+N.map(function(n,i){return '<div class="gn'+(i>4?' gx':'')+'"><b>'+esc(n.t)+'</b><small>'+esc(n.v)+'</small><p>'+esc(n.x)+'</p></div>'}).join("")+(N.length>5?'<button class="gmore" data-gmore="1">عرض كل ما سبق</button>':'')+'</section>';
   h+='<section class="gs" id="g-nav"><h3>كيف تتنقل بين الصفحات</h3><div class="gn"><ul><li><b>الشريط السفلي</b>: اليوم، القداس، قوائمي، المكتبة. هو الطريق الرئيسي بين الصفحات.</li><li><b>الشاشة الأولى</b>: صورة كاملة بالتاريخ فقط. اسحب لأعلى لتظهر ورقة اليوم، واسحب لتحت لتعود للصورة.</li><li><b>جوه القراءة</b>: «التالي» في آخر الصفحة أو السحب يمين ويسار ينقلانك بين الأجزاء، واسم القسم في البانر يفتح قائمة الأقسام، ومقبض الفهرس على الحافة.</li><li><b>الإعدادات</b>: زر ☰ أعلى الشاشة. فيها المظهر والخط وبداية التطبيق والنسخة الاحتياطية وهذا الدليل.</li><li><b>أزرار تظهر جوه القراءة فقط</b>: ＋ (القوائم) وأ+ أ− (الخط).</li></ul></div></section>';
   P.forEach(function(x){h+='<section class="gs" id="g-'+x.id+'"><h3>'+esc(x.title)+'</h3><p class="gsum">'+esc(x.summary)+'</p><img class="gimg" loading="lazy" src="'+x.img+'" alt="لقطة شاشة: '+esc(x.title)+'"><ol class="gl">'+x.items.map(function(i){return '<li><i>'+ar9(i[0])+'</i><div><b>'+esc(i[1])+'</b><span>'+esc(i[2])+'</span></div></li>'}).join("")+'</ol>'+(x.nav?'<p class="gnav">↔ '+esc(x.nav)+'</p>':'')+'</section>'});
@@ -1239,7 +1241,7 @@ function todayView(){
   h+='<div class="tdl">الآن</div><div class="tdp">'+[["m","باكر"],["e","العشية"],["n","نصف الليل"]].map(function(x){return '<button data-tp="'+x[0]+'" class="'+(TP===x[0]?'on':'')+'">'+x[1]+'</button>'}).join("")+'</div><div class="lst">'+TPL[TP].map(function(id){return li(id)}).join("")+'</div>';
   if(t.dx.length)h+='<div class="tdl">مقترحة لهذا اليوم</div><div class="lst">'+t.dx.map(function(x){return li(x.id,"ذكصولوجية")}).join("")+'</div>';
   h+='<button class="tdstart" data-nav="#/pre">ابدأ القداس ‹</button></div>'+bnav('home');
-  app.innerHTML=h;window.scrollTo(0,0);document.documentElement.classList.toggle("sheet-open",!!OPENHOME);OPENHOME=false}
+  app.innerHTML=h;window.scrollTo(0,0);document.documentElement.classList.add("sheet-open");OPENHOME=false}
 function litTab(){
   ctl(false);document.title="القداس — الخولاجي";
   var lit=S.lit||"bas",DT=window.KS_DATA||{},stg=DT.stages||[["الاستعداد"],["قداس الكلمة"],["قداس المؤمنين"],["القسمة والتناول"]],seen=seenGet(),l=lastGet(),lastSt=null;
@@ -1319,7 +1321,7 @@ function home(){
 var HS=0,LET={},SAINT={},VAR={},LORDER="ابتثجحخدذرزسشصضطظعغفقكلمنهوي".split("");
 function litView(){
   ctl(false);document.title="القداسات الثلاثة — الخولاجي";
-  var h='<div class="crumb"><button data-nav="#/">⌂ الرئيسية</button></div><div class="gh"><h2>القداسات الثلاثة</h2></div><div class="cards">';
+  var h='<div class="gh"><h2>القداسات الثلاثة</h2></div><div class="cards">';
   ["bas","greg","cyr"].forEach(function(id){var g=D.groups.filter(function(x){return x.id===id})[0];if(!g)return;
     h+='<button class="card big" data-nav="#/g/'+id+'"><span class="ic">⛪</span><b>'+esc(g.title)+'</b><small>'+g.sections.length+' قسمًا</small></button>'});
   app.innerHTML=h+'</div>';window.scrollTo(0,0)}
@@ -1468,7 +1470,7 @@ function calView(){
   if(!window.KCAL){app.innerHTML='<div class="empty"><b>التقويم غير متاح</b></div>';return}
   ctl(false);document.title="التقويم القبطي — الخولاجي";
   if(!KC.y){var t=kcT();KC.y=t.getFullYear();KC.m=t.getMonth();KC.yy=KC.y;KC.sel=t}
-  var h='<div class="crumb"><button data-nav="#/">⌂ الرئيسية</button></div><div class="gh"><h2>📅 التقويم القبطي</h2></div>';
+  var h='<div class="gh"><h2>📅 التقويم القبطي</h2></div>';
   h+='<div class="kctabs">'+[["u","القادم"],["m","الشهر"],["y","مواسم السنة"]].map(function(x){return '<button type="button" data-kct="'+x[0]+'" class="'+(KC.tab===x[0]?"on":"")+'">'+x[1]+'</button>'}).join("")+'</div>';
   h+=KC.tab==="u"?kcUpView():KC.tab==="m"?kcMonth():kcYear();
   app.innerHTML=h+bnav("");window.scrollTo(0,KC.keep||0);KC.keep=0}
@@ -1483,7 +1485,7 @@ document.addEventListener("click",function(e){if(location.hash!=="#/cal")return;
 document.addEventListener("change",function(e){if(e.target&&e.target.id==="kcys"){KC.yy=+e.target.value;calView()}});
 function dxView(){
   var keep=document.querySelector(".dxsec")?window.scrollY:0;
-  var d=dxd(),h='<div class="crumb"><button data-nav="#/">⌂ الرئيسية</button></div><div class="gh"><h2>📋 قوائمي</h2></div>';
+  var d=dxd(),h='<div class="gh"><h2>📋 قوائمي</h2></div>';
   var pr0=dxPresets();h+=riteMini(d,pr0);
   var t=dxToday(),tg=dxTgt(d);
   if(t.cd&&t.dx.length){var miss=tg?t.dx.filter(function(x){return tg.items.indexOf(x.id)<0}).length:0;
@@ -1513,7 +1515,7 @@ function occView(){
   ctl(false);document.title="ألحان المناسبات — الخولاجي";
   var now=null;try{now=window.KCAL?KCAL.occasions(new Date()):null}catch(e){}
   var tk=now?now.keys:[];
-  var h='<div class="crumb"><button data-nav="#/">⌂ الرئيسية</button></div><div class="gh"><h2>🎼 ألحان المناسبات</h2></div><p class="hint" style="margin:0 14px 10px">ذكصولوجيات ومدائح كل مناسبة، مرتبة بحسب السنة القبطية. مناسبات اليوم في الأعلى، وتبقى ضمن اقتراحات اليوم.</p>'+riteCard();
+  var h='<div class="gh"><h2>🎼 ألحان المناسبات</h2></div><p class="hint" style="margin:0 14px 10px">ذكصولوجيات ومدائح كل مناسبة، مرتبة بحسب السنة القبطية. مناسبات اليوم في الأعلى، وتبقى ضمن اقتراحات اليوم.</p>'+riteCard();
   var rows=OCCL.map(function(o){var list=[];D.groups.forEach(function(g){if(g.id!=="dox"&&g.id!=="tawzi")return;g.sections.forEach(function(x){if(x.occ&&x.occ.split(" ").indexOf(o[0])>=0)list.push({x:x,g:g.id})})});return {k:o[0],n:o[1],l:list,t:tk.indexOf(o[0])>=0}}).filter(function(r){return r.l.length});
   rows.sort(function(a,b){return (b.t?1:0)-(a.t?1:0)});
   rows.forEach(function(r){h+='<div class="h2"><span>'+esc(r.n)+(r.t?' · اليوم':'')+'</span><small>'+ar9(r.l.length)+'</small></div>'+r.l.map(function(i){return '<button class="sec" data-nav="#/s/'+i.x.id+'"><span>'+esc(i.x.title)+'</span><span class="pn">'+(i.g==='tawzi'?'توزيع':'')+'</span></button>'}).join("")});
@@ -1523,7 +1525,7 @@ function groupView(gid){
   if(gid==="occ")return occView();
   var g=D.groups.filter(function(x){return x.id===gid})[0];if(!g)return home();
   ctl(false);document.title=g.title+" — الخولاجي";
-  var h='<div class="crumb"><button data-nav="#/">⌂ الرئيسية</button></div><div class="gh"><h2>'+esc(g.title)+'</h2></div>';
+  var h='<div class="gh"><h2>'+esc(g.title)+'</h2></div>';
   var cur=LET[gid]||"";
   h+='<div class="dxbar"><button class="pri" data-nav="#/dxlist">📋 '+esc(shortN(dxc().name,18))+' ('+ar9(dxl().length)+') · قوائمي</button></div>';
   var useDD=g.sections.some(function(x){return x.l});
@@ -1592,7 +1594,7 @@ window.addEventListener("hashchange",route);
   function open(on){root.classList.toggle("sheet-open",on)}
   document.addEventListener("touchstart",function(e){y0=(root.getAttribute("data-pg")==="h")?e.touches[0].clientY:null},{passive:true});
   document.addEventListener("touchend",function(e){if(y0===null)return;var dy=y0-e.changedTouches[0].clientY,sh=document.getElementById("tsheet");y0=null;
-    if(!root.classList.contains("sheet-open")){if(dy>60)open(true)}else if(dy<-70&&sh&&sh.scrollTop<=2)open(false)},{passive:true});
+    if(!root.classList.contains("sheet-open")){if(dy>60)open(true)}},{passive:true});
   document.body.addEventListener("click",function(e){var b=e.target.closest("[data-sheet]");if(b)open(b.getAttribute("data-sheet")==="open")})})();
 document.addEventListener("change",function(e){if(e.target&&e.target.id==="startsel"){S.startPage=e.target.value;save();toast("تم الحفظ")}});
 document.body.addEventListener("click",function(e){
@@ -1711,7 +1713,7 @@ sh.addEventListener("click",function(e){
   var sv=e.target.closest("[data-set]");if(sv){S[sv.dataset.set]=sv.dataset.v;save();apply();settings();route();return}
   var r=e.target.closest("[data-res]");if(r){close();location.hash="#/s/"+r.dataset.res+"?q="+encodeURIComponent(r.dataset.q)}
 });
-$("#btnSet").addEventListener("click",settings);
+$("#btnSet").addEventListener("click",settings);$("#btnHome").addEventListener("click",function(e){e.stopPropagation();OPENHOME=true;if(location.hash==="#/"||location.hash===""||location.hash==="#")todayView();else location.hash="#/"});
 
 /* ---------- الفهرس الجانبي (يُفتح بالسحب من حافة اليمين أو بزر العنوان) ---------- */
 var IXO={},IXK={},IXQ="";
