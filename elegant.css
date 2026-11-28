@@ -127,4 +127,18 @@ html body .prc .chk b{font-weight:700}
 html body .list{border:1px solid var(--e-line);border-radius:16px;background:var(--e-card);padding:0 14px;overflow:hidden}
 html body .list .sec{padding:12px 0}
 html body .dxi .mv,html body .rtb2 .mv,html body .li .dxp{width:auto;min-width:64px;height:auto;padding:5px 14px;text-align:center}
-html body .pn{opacity:.7;font-size:.74rem}
+html body .pn{font-size:.76rem}
+
+/* التباين: لون ثانوي أغمق وإلغاء الشفافية عن النصوص الصغيرة */
+html:root:root{--mute:color-mix(in srgb,var(--ink) 76%,var(--bg))}
+html body small,html body .pn,html body .sub,html body .hint,html body .rts,html body .kcn small{opacity:1}
+html body .tdc,html body .tdc b{color:var(--ink)}
+html body .tdc small{color:var(--mute)}
+html body .sbox{background:rgba(10,8,6,.74)}
+html body .sbox .sse{color:#f6d38e}
+html body .sgrab,html body .sgrab span{color:#fff}
+html[data-pg="h"] #topbar .banner{background:linear-gradient(180deg,rgba(10,8,6,.82),rgba(10,8,6,.45) 70%,transparent)!important;height:92px}
+html[data-pg="h"] #topbar .banner h1,html[data-pg="h"] #topbar .burger{color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.7)}
+html body .gn small,html body .gx small,html body .gsum small,html body .gs small{color:var(--mute)!important;opacity:1}
+html body .tdc small,html body .tdc b{display:block;line-height:1.6}
+html body .tdc b{font-size:1.15rem;margin:2px 0}
