@@ -1836,13 +1836,11 @@ function ixGroup(){
   return null}
 var IXSN={raf:"البخور",canons:"القوانين",bas:"باسيلي",greg:"غريغوري",cyr:"كيرلسي",qisam:"القسمة",misc:"متنوعة",dox:"ذكصولوجيات",tawzi:"التوزيع",bless:"التبريك",taqs:"الطقس",app:"الملحق"};
 function plGroupOf(id){if(/^rd-/.test(id))return "قراءات اليوم";var b=BYID[id],g=b&&b.group&&b.group.id;if(g==='raf')return "رفع البخور";if(g==='dox')return "ذكصولوجيات";if(g==='tawzi')return "ألحان التوزيع";var m=(window.KS_DATA&&KS_DATA.stageOf&&KS_DATA.stageOf[g])||{},st=m[id];var N=(window.KS_DATA&&KS_DATA.stages)||[];if(st!==undefined&&N[st])return N[st][0];return b&&b.group?b.group.title:""}
-var PLED=false;
 function plIdxHtml(){var l=dxc(),a=dxl().filter(function(x){return BYID[x]&&BYID[x].has}),seen=seenGet(),cur=CUR.id;
-  var h='<div class="ixh"><b>'+esc(l.name)+'</b><span><button data-ixc="1" aria-label="إغلاق">✕</button></span></div><div class="ixm"><span>'+ar9(a.length)+' قسمًا بالترتيب</span><span class="ixmb"><button data-plren="1">اسم</button><button data-plcopy="1">نسخ</button><button data-plmore="1">إدارة</button><button data-pledit="1" class="'+(PLED?'on':'')+'">'+(PLED?'تم':'ترتيب')+'</button></span></div><div id="ixl" class="plx">',last="";
-  a.forEach(function(id,k){var g=plGroupOf(id);if(g!==last){h+='<div class="plh">'+esc(g)+'</div>';last=g}
-    if(PLED){h+='<div class="isec ped'+(id===cur?' cur':'')+'"><span>'+esc(BYID[id].title)+'</span><b><button data-plmv="'+id+'|-1" '+(k?'':'disabled')+'>▲</button><button data-plmv="'+id+'|1" '+(k<a.length-1?'':'disabled')+'>▼</button><button data-pldel="'+id+'">✕</button></b></div>'}
-    else h+='<button class="isec'+(id===cur?' cur':'')+(seen[id]?' dn':'')+'" data-plgo="'+id+'"><span>'+esc(BYID[id].title)+'</span>'+(seen[id]?'<small>✓</small>':'')+'</button>';
-    if(!PLED)partsOf(id).forEach(function(i){h+='<button class="isec sub" data-hymn="'+i+'"><span>↳ '+esc(HYMNS[i].n)+'</span></button>'})});
+  var h='<div class="ixh"><b>'+esc(l.name)+'</b><span><button data-ixc="1" aria-label="إغلاق">✕</button></span></div><div class="ixm"><span>'+ar9(a.length)+' قسمًا بالترتيب</span><span class="ixmb"><button data-plmore="1">قوائمي ‹</button></span></div><div id="ixl" class="plx">',last="";
+  a.forEach(function(id){var g=plGroupOf(id);if(g!==last){h+='<div class="plh">'+esc(g)+'</div>';last=g}
+    h+='<button class="isec'+(id===cur?' cur':'')+(seen[id]?' dn':'')+'" data-plgo="'+id+'"><span>'+esc(BYID[id].title)+'</span>'+(seen[id]?'<small>✓</small>':'')+'</button>';
+    partsOf(id).forEach(function(i){h+='<button class="isec sub" data-hymn="'+i+'"><span>↳ '+esc(HYMNS[i].n)+'</span></button>'})});
   return h+'</div>'}
 function buildIdx(){
   var ix=idxEl(),g=ixGroup();
@@ -1886,12 +1884,7 @@ document.addEventListener("click",function(e){
   if(!ix.contains(e.target))return;
   var g=e.target.closest("[data-ig]");if(g){var k=g.getAttribute("data-ig");IXO[k]=!(g.parentNode.classList.contains("open"));g.parentNode.classList.toggle("open",IXO[k]);return}
   var igg=e.target.closest("[data-igg]");if(igg){closeIdx();location.hash="#/g/"+igg.getAttribute("data-igg");return}
-  var plm=e.target.closest("[data-plmv]");if(plm){var q9=plm.getAttribute("data-plmv").split("|"),a9=dxl().slice(),i9=a9.indexOf(q9[0]),j9=i9+ +q9[1];while(j9>=0&&j9<a9.length&&!(BYID[a9[j9]]&&BYID[a9[j9]].has))j9+=+q9[1];if(i9>=0&&j9>=0&&j9<a9.length){var t9=a9[i9];a9[i9]=a9[j9];a9[j9]=t9;dxs(a9)}buildIdx();return}
-  var pld=e.target.closest("[data-pldel]");if(pld){var rid9=pld.getAttribute("data-pldel");dxs(dxl().filter(function(x){return x!==rid9}));buildIdx();return}
-  if(e.target.closest("[data-pledit]")){PLED=!PLED;buildIdx();return}
-  if(e.target.closest("[data-plren]")){var d8=dxd(),c8=dxc(),rn8=prompt("اسم القائمة",c8.name);if(rn8&&rn8.trim()){d8.lists.forEach(function(x){if(x.id===d8.cur){x.name=rn8.trim();if(x.fixed)dxOv(d8,x.id,"name",x.name)}});dxw(d8)}buildIdx();return}
-  if(e.target.closest("[data-plcopy]")){var d10=dxd(),c10=dxc(),id10="l"+Date.now();d10.lists.push({id:id10,name:c10.name+" (نسخة)",items:c10.items.slice()});d10.cur=id10;dxw(d10);buildIdx();toast("نُسخت القائمة وصارت الحالية");return}
-  if(e.target.closest("[data-plmore]")){var d11=dxd();DXSEL=d11.cur;DXO.__edit=true;closeIdx();location.hash="#/dxlist";return}
+            if(e.target.closest("[data-plmore]")){var d11=dxd();DXSEL=d11.cur;DXO.__edit=true;closeIdx();location.hash="#/dxlist";return}
   var pgo=e.target.closest("[data-plgo]");if(pgo){var pid=pgo.getAttribute("data-plgo");closeIdx();usave(pid,0);location.hash="#/s/"+pid;return}
   var ie=e.target.closest("[data-ie]");if(ie){var kk=ie.getAttribute("data-ie"),box=ie.parentNode.nextElementSibling;var op=!(box&&box.classList.contains("ik")&&box.classList.contains("open"));IXK[kk]=op;if(box&&box.classList.contains("ik"))box.classList.toggle("open",op);ie.setAttribute("aria-expanded",op);ie.textContent=op?"▴":"▾";return}
   var go_=e.target.closest("[data-igo]");if(go_){closeIdx();var id=go_.getAttribute("data-igo");if(BYID[id])location.hash="#/s/"+id;return}
