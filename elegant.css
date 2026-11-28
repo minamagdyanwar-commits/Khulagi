@@ -270,3 +270,6 @@ html body .plx .plh{margin:12px 12px 2px;font-family:var(--e-ui);font-size:.74re
 html body .plx .isec{display:flex;justify-content:space-between;align-items:center;width:100%;padding:8px 12px;border:0;border-top:1px solid var(--e-line);background:none;text-align:start;color:var(--ink);font-size:.92rem}
 html body .plx .isec.cur{color:var(--lk,var(--acc));font-weight:700}
 html body .plx .isec.dn{color:var(--mute)}
+
+html body button.rtch.rtl{color:var(--lk,var(--acc));border-color:var(--acc);cursor:pointer}
+html body .list .sec small{display:block}
