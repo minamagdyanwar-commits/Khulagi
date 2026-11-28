@@ -263,3 +263,10 @@ html body .ddres{display:flex;align-items:center;gap:8px;margin:10px 0 0;padding
 html body .ddres .t{flex:1;min-width:0;font-weight:700;font-size:.96rem;line-height:1.45}
 html body .ddres .t small{display:block;font-weight:400;font-size:.74rem;color:var(--mute)}
 html body .ddres .go{flex:none;padding:5px 14px;border:1px solid var(--acc);border-radius:99px;background:none;color:var(--lk,var(--acc));font-size:.8rem}
+
+/* القداس الكامل */
+html body .rdp{margin:8px 12px;line-height:2;font-size:calc(var(--fs)*.95);text-align:justify;font-family:var(--ff-ar,"Amiri",serif)}
+html body .plx .plh{margin:12px 12px 2px;font-family:var(--e-ui);font-size:.74rem;font-weight:700;color:var(--mute)}
+html body .plx .isec{display:flex;justify-content:space-between;align-items:center;width:100%;padding:8px 12px;border:0;border-top:1px solid var(--e-line);background:none;text-align:start;color:var(--ink);font-size:.92rem}
+html body .plx .isec.cur{color:var(--lk,var(--acc));font-weight:700}
+html body .plx .isec.dn{color:var(--mute)}

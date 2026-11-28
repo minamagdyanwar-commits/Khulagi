@@ -76,5 +76,5 @@ document.addEventListener("click",function(e){
   var o=e.target.closest("[data-kdo]");if(o){var v=+o.getAttribute("data-kdo");OFF=v===0?0:OFF+v;view(/^#\/syn/.test(location.hash)?"syn":"read");return}
   var t=e.target.closest("[data-kdt]");if(t){location.hash="#/"+t.getAttribute("data-kdt");return}
 });
-window.KD={view:view,fillHome:fillHome,load:need};
+window.KD={view:view,fillHome:fillHome,load:need,readingsFor:readingsFor,synFor:synFor,dateOf:dateOf};
 })();
