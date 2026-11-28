@@ -142,3 +142,16 @@ html[data-pg="h"] #topbar .banner h1,html[data-pg="h"] #topbar .burger{color:#ff
 html body .gn small,html body .gx small,html body .gsum small,html body .gs small{color:var(--mute)!important;opacity:1}
 html body .tdc small,html body .tdc b{display:block;line-height:1.6}
 html body .tdc b{font-size:1.15rem;margin:2px 0}
+/* القراءات: عناوين واضحة، والمحتوى مطوي افتراضيا */
+html body .kdnav button{display:grid;place-items:center;width:44px;height:44px;padding:0;border-radius:50%}
+html body .kdnav button svg{width:22px;height:22px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+html body .kdd>summary{display:flex;align-items:center;justify-content:space-between;gap:10px;list-style:none;padding:14px 16px;cursor:pointer}
+html body .kdd>summary>div{display:flex;flex-direction:column;gap:2px;min-width:0}
+html body .kdd>summary b{font-family:var(--e-head);font-size:1.12rem;font-weight:700;color:var(--ink)}
+html body .kdd>summary span{font-family:var(--e-ui);font-size:.86rem;color:var(--mute)}
+html body .kdd>summary::after{content:"‹";font-size:1.4rem;color:var(--mute);transition:transform .2s}
+html body .kdd[open]>summary{border-bottom:1px solid var(--e-line)}
+html body .kdd[open]>summary::after{transform:rotate(-90deg)}
+html body .kdd[open]>summary b{color:var(--lk,var(--acc))}
+html body .kdx{padding:10px 16px 14px}
+html body .kdl{display:inline-block;margin:6px 0 2px;padding:1px 10px;border-radius:99px;background:var(--e-soft);font-family:var(--e-ui);font-size:.8rem;font-weight:700;color:var(--lk,var(--acc))}

@@ -49,7 +49,7 @@ function fillHome(){
 function view(mode){
   K.ctl(false);document.title=(mode==="syn"?"السنكسار":"القراءات")+" — الخولاجي";
   var dt=dateOf(OFF),d=dateStr(dt);
-  var h='<div class="kdpg"><div class="kdnav"><button data-kdo="-1" aria-label="اليوم السابق">›</button><div><b>'+d.cop+'</b><small>'+d.gre+'</small></div><button data-kdo="1" aria-label="اليوم التالي">‹</button></div>';
+  var h='<div class="kdpg"><div class="kdnav"><button data-kdo="-1" aria-label="اليوم السابق"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><div><b>'+d.cop+'</b><small>'+d.gre+'</small></div><button data-kdo="1" aria-label="اليوم التالي"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button></div>';
   if(OFF)h+='<button class="kdtoday" data-kdo="0">العودة إلى اليوم</button>';
   h+='<div class="seg"><button data-kdt="read" class="'+(mode==="read"?'on':'')+'">القراءات</button><button data-kdt="syn" class="'+(mode==="syn"?'on':'')+'">السنكسار</button></div><div id="kdbody"><p class="kdp kdm" style="padding:14px">جارٍ التحميل…</p></div></div>'+K.bnav("read");
   K.app.innerHTML=h;window.scrollTo(0,0);
@@ -60,7 +60,7 @@ function readBody(dt){
   var h='<h2 class="kdt">'+esc(rd.t||"")+'</h2>'+(rd.sunday?'<p class="kdp kdm" style="padding:0 14px">قراءات الأحد من القطمارس السنوي.</p>':'');
   rd.r.forEach(function(x,i){
     var ref=x.gr||x.sr||"";
-    h+='<details class="kdd"'+(i<2?' open':'')+'><summary><b>'+LAB[x.k]+'</b><span>'+esc(ref)+'</span></summary><div class="kdx">';
+    h+='<details class="kdd"><summary><div><b>'+LAB[x.k]+'</b><span>'+esc(ref)+'</span></div></summary><div class="kdx">';
     if(x.gr)h+='<div class="kdl">'+esc(x.pr||"")+'</div><p>'+esc(x.p||"")+'</p><div class="kdl">'+esc(x.gr)+'</div><p>'+esc(x.g||"")+'</p>';
     else h+=(x.rr?'<div class="kdl">'+esc(x.rr)+'</div>':'')+'<p>'+esc(x.p||"")+'</p>';
     h+='</div></details>'});
