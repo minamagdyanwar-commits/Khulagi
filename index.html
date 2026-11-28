@@ -1118,7 +1118,7 @@ function reader(id,q,u){
   }
   var i=SECS.indexOf(s),nx=SECS[i+1]?SECS[i+1].id:'',pv=SECS[i-1]?SECS[i-1].id:'';
   if(PL&&dxl().indexOf(id)>=0){nx=dxNb(id,1)||'';pv=dxNb(id,-1)||''}
-  h+='<div class="pager"><button data-go="'+nx+'" '+(nx?'':'disabled')+'>‹ التالي</button><button data-go="'+pv+'" '+(pv?'':'disabled')+'>السابق ›</button></div>';
+  h+='<div class="pager"><button data-go="'+pv+'" '+(pv?'':'disabled')+'>→ السابق</button><button data-go="'+nx+'" '+(nx?'':'disabled')+'>التالي ←</button></div>';
   app.innerHTML=h;window.scrollTo(0,0);
   if(q){var m=$("mark");if(m)m.scrollIntoView({block:"center"})}
 }
