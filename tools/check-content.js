@@ -9,7 +9,7 @@ const strict=process.argv.includes('--strict');
 global.window={};eval(fs.readFileSync(path.join(ROOT,'data.js'),'utf8'));
 const groups=window.KHULAGI.groups;const defined={};groups.forEach(g=>g.sections.forEach(s=>{(defined[s.id]=defined[s.id]||[]).push(g.id)}));
 const errors=[],warns=[];const cov={};const orphanIds=new Set();const seen={};
-const PRE=/^(## |# |! |@ |c: |t: |T: |a: |%$|\d+: |~[a-z]: ?)/;
+const PRE=/^(\?alt|## |# |! |@ |c: |t: |T: |a: |%$|\d+: |~[a-z]: ?)/;
 fs.readdirSync(ROOT).filter(f=>/^content-.*\.txt$/.test(f)).sort().forEach(f=>{
   const gid=f.replace(/^content-|\.txt$/g,'');const lines=fs.readFileSync(path.join(ROOT,f),'utf8').split('\n');
   let cur=null,mode=0,notes={},refs={},st=null;

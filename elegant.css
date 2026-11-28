@@ -323,3 +323,7 @@ html body .plh,html body .plx .plh{margin:10px 0 2px;font-size:.72rem}
 html body .idx .isec.cur,html body .idx .ie .isec.cur,html body .idx .ik .isec.cur{background:color-mix(in srgb,var(--acc) 16%,transparent)!important;color:var(--ink)!important}
 html body .idx .isec.cur span{color:var(--lk,var(--acc))!important}
 html body .idx .isec.cur small{color:var(--mute)!important;opacity:1}
+html body .vgb{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px var(--e-g);padding:8px 10px;border:1px dashed var(--acc);border-radius:10px}
+html body .vgb small{flex:0 0 100%;font-size:.74rem;color:var(--mute);font-family:var(--e-ui)}
+html body .vgb button{padding:3px 12px;border:1px solid var(--acc);border-radius:99px;background:none;color:var(--lk,var(--acc));font-family:var(--e-ui);font-size:.78rem}
+html body .vgb button.on{background:var(--acc);color:#fff}
