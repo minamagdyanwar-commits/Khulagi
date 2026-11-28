@@ -398,6 +398,9 @@ window.KHULAGI = {
       { id: "t5", title: "٥. الاعتراف والتناول والصرف", page: 67 },
       { id: "t6", title: "٦. البركة الختامية", page: 75 },
       { id: "t7", title: "٧. ترتيب صلوات الصوم المقدس", page: 80 } ] },
+    { id: "osama", title: "ألحان أسامة لطفي — الطقس السنوي (مسوّدة)", sections: [
+      { id: "os-shukr-mard", title: "مردات صلاة الشكر", page: 16 },
+      { id: "os-arba", title: "أرباع الناقوس", page: 17 } ] },
     { id: "app", title: "الملحق", sections: [
       { id: "a1", title: "دراسة حول تعمير الكأس", page: 941 },
       { id: "a2", title: "طقس تعمير الكأس", page: 975 },
