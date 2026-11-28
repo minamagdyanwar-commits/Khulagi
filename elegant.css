@@ -237,3 +237,7 @@ html body .dtabs{padding:0 6px 4px;gap:4px}
 html body .dtabs button{padding:3px 0;border-width:1px;border-radius:9px;line-height:1;display:grid;place-items:center;height:32px;font-size:.9rem}
 html body .dtabs button svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 html body .dtabs .dnav{width:30px;height:32px}
+
+/* سبعة أزرار في الشريط السفلي */
+html body .bnav button{min-width:0;padding-inline:0;font-size:.62rem;white-space:nowrap}
+html body .gsub{margin:8px 0 0;font-size:.84rem;line-height:1.6;color:var(--mute);font-family:var(--e-ui)}

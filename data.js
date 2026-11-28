@@ -201,7 +201,7 @@ window.KHULAGI = {
       { id: "dox_george_muzahim", l: "م", title: "الشهيد مار جرجس المزاحم" },
       { id: "dox_george_muzahim_2", l: "م", title: "مار جرجس المزاحم (ذكصولوجية ثانية)" },
       { id: "dox_sidhim_beshay", l: "س", title: "القديس الشهيد سيدهم بيشاي" },
-      { id: "dox_template_female_saint", l: "ق", title: "قالب عام لأي قديسة (يُستخدم بوضع اسمها بدل النقاط)" },
+      { id: "dox_template_female_saint", l: "template", title: "قالب عام لأي قديسة (يُستخدم بوضع اسمها بدل النقاط)" },
       { id: "dox_yaqub_farsi", l: "ي", title: "القديس الشهيد أبا يعقوب الفارسي", sub: "تقال في ٣٠ برمهات" },
       { id: "dox_sergius_bacchus", l: "س", title: "القديسان سرجيوس وواخس" },
       { id: "dox_qazman", l: "ق", title: "الشهداء قزمان وإخوته وأمه ثيؤدوتي" },
