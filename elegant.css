@@ -225,3 +225,8 @@ html body .dxbar button.pri{width:100%;border:1px solid var(--acc);padding:8px}
 /* التعريب الآلي المسوّد */
 html body .trdn{margin:6px var(--e-g) 2px;padding:4px 10px;border:1px dashed var(--e-line);border-radius:10px;font-family:var(--e-ui);font-size:.74rem;color:var(--mute)}
 html body .cell.tr.trd{border-inline-start:2px dotted color-mix(in srgb,var(--acc) 55%,transparent);padding-inline-start:6px}
+/* أيقونات الشريط السفلي أصغر */
+html body .bnav button b{height:18px}
+html body .bnav button b svg{width:17px;height:17px;stroke-width:1.7}
+html body .bnav button{font-size:.66rem;gap:1px}
+html body .bnav{padding:3px 6px calc(3px + env(safe-area-inset-bottom))}
