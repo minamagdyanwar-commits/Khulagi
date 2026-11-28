@@ -845,6 +845,7 @@ html[data-mode="dark"] :root:root .exp .expl,html[data-mode="dark"] .exp .expl{c
 .pend{margin:18px 14px 8px;text-align:center;color:var(--mute);font-size:0.86rem}
 @media (prefers-reduced-motion:reduce){.fin svg circle,.fin svg path{animation:none;stroke-dashoffset:0}}
 </style>
+<link rel="stylesheet" href="elegant.css">
 </head>
 <body>
 <div id="bgimg" aria-hidden="true"></div>
@@ -1149,7 +1150,9 @@ function stageSecs(lit,st){
   var r=pick(lit);return r.length?r:(lit==="bas"?[]:pick("bas"))}
 function bnav(on){
   if(!on){var hh=location.hash;on=/^#\/(read|syn)/.test(hh)?'read':/^#\/dxlist/.test(hh)?'lists':/^#\/(pre|lit)/.test(hh)?'lit':'lib'}
-  return '<nav class="bnav" aria-label="التنقل"><button data-bn="home" class="'+(on==="home"?'on':'')+'"><b>☀</b>اليوم</button><button data-bn="read" class="'+(on==="read"?'on':'')+'"><b>📖</b>القراءات</button><button data-bn="lit" class="'+(on==="lit"?'on':'')+'"><b>⛪</b>القداس</button><button data-bn="lists" class="'+(on==="lists"?'on':'')+'"><b>☰</b>قوائمي</button><button data-bn="lib" class="'+(on==="lib"?'on':'')+'"><b>▤</b>المكتبة</button></nav>'}
+  var IC={home:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"/></svg>',read:'<svg viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5zM12 6.5v13"/></svg>',lit:'<svg viewBox="0 0 24 24"><path d="M12 2.5v4M10 4.5h4M5 21V11l7-4 7 4v10zM10 21v-5h4v5"/></svg>',lists:'<svg viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>',lib:'<svg viewBox="0 0 24 24"><path d="M4 4v16M9 4v16M14 6l4 13.5M4 20h6"/></svg>'};
+  var bt=function(k,l){return '<button data-bn="'+k+'" class="'+(on===k?'on':'')+'"><b>'+IC[k]+'</b>'+l+'</button>'};
+  return '<nav class="bnav" aria-label="التنقل">'+bt("home","اليوم")+bt("read","القراءات")+bt("lit","القداس")+bt("lists","قوائمي")+bt("lib","المكتبة")+'</nav>'}
 function litProg(L){var seen=seenGet(),n=0,d=0;for(var i=0;i<4;i++){var a=stageSecs(L,i);n+=a.length;d+=a.filter(function(x){return seen[x.id]}).length}return {n:n,d:d,p:n?Math.round(d/n*100):0}}
 function resumeId(){var l=lastGet();if(l&&BYID[l]&&BYID[l].has)return l;var f=stageSecs(S.lit||"bas",0)[0];return f?f.id:null}
 function resumeInfo(){var l=lastGet();if(l&&BYID[l]&&BYID[l].has){var us=unitsOf(l),uu=umap()[l];return {id:l,title:BYID[l].title,sub:us&&typeof uu==="number"&&S.rm==="unit"?'القطعة '+ar9((uu<0?us.length-1:uu)+1)+' من '+ar9(us.length):BYID[l].group.title}}var f=stageSecs(S.lit||"bas",0)[0];return f?{id:f.id,title:f.title,sub:"ابدأ من أول القداس"}:null}
@@ -1288,7 +1291,7 @@ function preView(){
   var mine=d.lists.filter(function(x){return !x.fixed&&!x.tmp});
   h+='<div class="chk"><div class="c">٣</div><div class="prlst"><b>قوائمي الخاصة</b>'+(mine.length?mine.map(function(x){return opt(x.id,x.name,cnt(x))}).join(""):'<small>لا توجد قوائم خاصة بعد. <button class="lnk" data-nav="#/dxlist">أنشئ من «قوائمي» ‹</button></small>')+'</div></div>';
   var others=d.lists.filter(function(x){return x.fixed&&x.id!==bid}).map(function(x){return opt(x.id,x.name,cnt(x))}).join("")+pr.filter(function(x){return "pre:"+x.k!==bid}).map(function(x){return opt("pre:"+x.k,x.n,ar9(x.ids.length)+' قسمًا')}).join("");
-  h+='<div class="chk"><div class="c">٤</div><div><details class="prmore"><summary><b>قوائم أخرى</b> <small>('+ar9(d.lists.filter(function(x){return x.fixed&&x.id!==bid}).length+pr.filter(function(x){return "pre:"+x.k!==bid}).length)+')</small></summary><div class="prlst">'+others+'</div></details></div></div>';
+  h+='<div class="chk"><div class="c">٤</div><div><details class="prmore"><summary><b>قوائم أخرى</b></summary><div class="prlst">'+others+'</div></details></div></div>';
   h+='<details class="prset"><summary>⚙ إعدادات القداس</summary><div class="prsb">'
     +'<div class="stl">الأعمدة</div><div class="sw">'+[["ar","عربي"],["tr","معرّب"],["cop","قبطي"]].map(function(c){return '<button data-tg="'+c[0]+'" class="'+(S[c[0]]?'on':'')+'">'+c[1]+'</button>'}).join("")+'</div>'
     +'<div class="stl">الإضافات داخل القراءة</div><div class="sw">'+[["rub","الإرشادات"],["med","التأملات"]].map(function(c){return '<button data-tg="'+c[0]+'" class="'+(S[c[0]]?'on':'')+'">'+c[1]+'</button>'}).join("")+'</div>'
@@ -1540,7 +1543,7 @@ function groupView(gid){
   ctl(false);document.title=g.title+" — الخولاجي";
   var h='<div class="gh"><h2>'+esc(g.title)+'</h2></div>';
   var cur=LET[gid]||"";
-  h+='<div class="dxbar"><button class="pri" data-nav="#/dxlist">📋 '+esc(shortN(dxc().name,18))+' ('+ar9(dxl().length)+') · قوائمي</button></div>';
+  h+='<div class="dxbar"><button class="pri" data-nav="#/dxlist">القائمة: '+esc(shortN(dxc().name,18))+' · '+ar9(dxl().length)+'</button></div>';
   var useDD=g.sections.some(function(x){return x.l});
   var cur=LET[gid]||"",sn=SAINT[gid]||"",vr=VAR[gid]||"";
   if(useDD){
@@ -1603,6 +1606,14 @@ function route(){
   dxFab();dmBar();tbh();setTimeout(tbh,300)
 }
 function go(id){location.hash="#/s/"+id}
+
+(function(){var EMO=/[\u{1F000}-\u{1FAFF}\u2600-\u2612\u2614-\u2628\u262A-\u271C\u271E-\u2721\u2722-\u27BF\u2B50\u2B55\u25B6\u25C0\uFE0F\u200D]/gu,busy=0;
+  function clean(t){return t.replace(EMO,"").replace(/^\s+(?=\S)/,function(m){return m.length>1?" ":m})}
+  function run(){busy=0;var a=document.getElementById("app");if(!a||/^#\/s\//.test(location.hash))return;
+    var w=document.createTreeWalker(a,NodeFilter.SHOW_TEXT,null),n,ch=[];while(n=w.nextNode()){var p=n.parentNode&&n.parentNode.nodeName;if(p==="SCRIPT"||p==="STYLE")continue;var v=n.nodeValue;if(EMO.test(v)||/^\s*[٠-٩0-9]+[.\-]\s+/.test(v)&&p!=="SPAN"&&p!=="B"){ch.push(n)}EMO.lastIndex=0}
+    ch.forEach(function(n){var v=clean(n.nodeValue);var par=n.parentNode;if(par&&(par.nodeName==="SUMMARY"||par.closest&&par.closest("summary"))){v=v.replace(/^\s*[٠-٩0-9]+[.\-]\s*/,"").replace(/\s*\([٠-٩0-9]+\)\s*$/,"")}n.nodeValue=v});
+    a.querySelectorAll("[placeholder]").forEach(function(e){var v=e.getAttribute("placeholder"),c=clean(v);if(c!==v)e.setAttribute("placeholder",c.trim())})}
+  var app=document.getElementById("app");if(!app)return;new MutationObserver(function(){if(!busy){busy=1;requestAnimationFrame(run)}}).observe(app,{childList:true,subtree:true});run()})();
 window.addEventListener("hashchange",route);
 (function(){var y0=null,root=document.documentElement;
   function open(on){root.classList.toggle("sheet-open",on)}
@@ -1647,7 +1658,7 @@ app.addEventListener("click",function(e){
   var dgo=e.target.closest("[data-dmgo]");if(dgo){dmGo(dgo.getAttribute("data-dmgo"));return}
   if(e.target.closest("[data-postsave]")){var nt=document.getElementById("pnote"),lg=logGet();lg.push({t:Date.now(),n:sessGet().length,ids:sessGet(),note:nt?nt.value.trim():""});try{localStorage.setItem("khulagi.log",JSON.stringify(lg));localStorage.setItem("khulagi.sess","[]")}catch(x){}toast("تم الحفظ في سجلك");postView();return}
   var da=e.target.closest("[data-dxadd]");if(da){var id=da.getAttribute("data-dxadd"),a=dxl(),k=a.indexOf(id);if(k>=0)a.splice(k,1);else a.push(id);dxs(a);
-    document.querySelectorAll('[data-dxadd="'+id+'"]').forEach(function(b){if(b.id==="dxfab")return;var on=a.indexOf(id)>=0;b.classList.toggle("on",on);b.textContent=on?"✓":"＋"});var cb=document.querySelector('.dxbar [data-nav="#/dxlist"]');if(cb)cb.textContent='📋 '+shortN(dxc().name,18)+' ('+ar9(a.length)+') · قوائمي';dxFab();return}
+    document.querySelectorAll('[data-dxadd="'+id+'"]').forEach(function(b){if(b.id==="dxfab")return;var on=a.indexOf(id)>=0;b.classList.toggle("on",on);b.textContent=on?"✓":"＋"});var cb=document.querySelector('.dxbar [data-nav="#/dxlist"]');if(cb)cb.textContent='القائمة: '+shortN(dxc().name,18)+' · '+ar9(a.length);dxFab();return}
   var ps=e.target.closest("[data-psel]");if(ps){PSEL=ps.getAttribute("data-psel");preView();return}
   if(e.target.closest("[data-qset]")){settings();return}
   var li=e.target.closest("[data-lid]");if(li){var dq=dxd();dq.cur=li.getAttribute("data-lid");dxw(dq)}
