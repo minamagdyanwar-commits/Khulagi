@@ -249,3 +249,11 @@ html[data-pg="r"] .vgb.vgi{display:flex;flex-wrap:wrap;align-items:baseline;gap:
 html[data-pg="r"] .vgb.vgi small{flex:none;font-size:.7rem}
 html[data-pg="r"] .vgb.vgi b{font-weight:700;color:var(--ink)}
 html[data-pg="r"] .vgb.vgi i{flex:0 0 100%;font-style:normal;font-size:.68rem;color:var(--mute);line-height:1.5}
+/* مستعرض كل الأقسام داخل محرر القوائم */
+html body .dxbr{margin:10px 0}
+html body .dxbh{font:700 .85rem var(--e-ui);color:var(--mute);margin:6px 2px}
+html body .dxbg{display:flex;justify-content:space-between;align-items:center;width:100%;padding:11px 12px;margin-top:5px;border:1px solid var(--e-line);border-radius:12px;background:var(--card);color:var(--ink);font:600 .92rem var(--e-ui);text-align:start}
+html body .dxbg.on{border-color:var(--acc);color:var(--acc)}
+html body .dxbg small{color:var(--mute);font-weight:400}
+html body .dxbl{margin:2px 0 6px;max-height:60vh;overflow:auto;border-inline-start:3px solid var(--acc);padding-inline-start:6px}
+html body .dxbl .mv.on{background:color-mix(in srgb,var(--acc) 18%,var(--card));color:var(--acc)}
