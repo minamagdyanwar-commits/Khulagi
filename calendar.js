@@ -89,6 +89,10 @@ function D(y,m,d){ return new Date(y,m,d,12,0,0); }          /* ظهرًا لت�
         if(!out.seasons.some(function(z){return z.k===k})) out.seasons.push({k:k,name:s.name,kind:s.kind,day:n-dnum(s.from)+1,len:dnum(s.to)-dnum(s.from)+1,note:s.note});
       }});
     });
+    /* صوم الميلاد: جزءان في التقويم الميلادي (نوفمبر–ديسمبر ثم ١–٦ يناير) فيُحسب يومه وطوله على الصوم كله */
+    out.seasons.forEach(function(z){if(z.k!=='adv')return;
+      var yy=dt.getMonth()===0?y-1:y,A=seasons(yy).filter(function(q){return q.id==='advA'})[0];
+      if(A){var endAll=D(yy+1,0,6);z.day=n-dnum(A.from)+1;z.len=dnum(endAll)-dnum(A.from)+1}});
     var E=easter(y), rel=n-dnum(E);
     FIXED.forEach(function(f){ if(f[0]===c.m&&f[1]===c.d) out.feasts.push({n:f[2],t:f[3]}); });
     movFeasts(y).forEach(function(f){ if(same(f.d,dt)) out.feasts.push({n:f.n,t:f.t}); });
