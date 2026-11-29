@@ -914,7 +914,7 @@ function spInfer(t){var n=String(t).replace(/[\u064b-\u065f\u0670\u0640]/g,"").r
   while((m=re.exec(n)))w=m[1];
   if(!w)return "";return w==="الشماس"||w==="الشمامسه"?"di":w==="الشعب"?"pe":"pr"}
 /* المتكلم الافتراضي حسب نوع القسم حين لا يُذكر: صلوات الكاهن في القداسات، وألحان الشعب في المردات */
-function defSp(id){var g=BYID[id]&&BYID[id].group,gid=g?g.id:"";if(/^(raf|bas|greg|cyr|qisam|misc|bless|canons)$/.test(gid))return "pr";if(/^(tawzi|mrd|arb|tmj|o[a-z])$/.test(gid))return "pe";return ""}
+function defSp(id){var g=BYID[id]&&BYID[id].group,gid=g?g.id:"";if(/^(raf|bas|greg|cyr|qisam|misc|bless|canons)$/.test(gid))return "pr";if(/^(tawzi|mrd|tmj|o[a-z])$/.test(gid))return "pe";return ""}
 function parse(txt){
   var cur=null,mode=0,who=null,it=null,sp="",va="",ptr="",ptrd=0,dsp="";
   txt.split("\n").forEach(function(l){
@@ -1109,7 +1109,7 @@ function rowHtml(it,cols,isDox,st,q){
 function cnt(n){return '<span class="cnt" dir="ltr">('+String(n).replace(/\d/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[d]})+')</span>'}
 function plain(t){return String(t).replace(/<[^>]*>/g,"").replace(/\[\^\d+\]/g,"")}
 function unitParts(id,s,c,us,u,q,cols){
-  var U=us[u],n=us.length,isDox=s.group.id==="dox",st={alt:0,dr:S.ex==="drawer"},pct=Math.round((u+1)/n*100);if(isVerse(s)){st.vs=1;st.vn=verseCount(us,u);st.ref=refOf(c)}
+  var U=us[u],n=us.length,isDox=/^(dox|arb)$/.test(s.group.id),st={alt:0,dr:S.ex==="drawer"},pct=Math.round((u+1)/n*100);if(isVerse(s)){st.vs=1;st.vn=verseCount(us,u);st.ref=refOf(c)}
   var si=(S.story!==false&&window.KST)?storyIdx(id):-1,few=U.med.length<=2;
   var syo=window.KS?KS.syncOthers(id):null,syb=syo?syo.map(function(x){return x.id?'<button data-syncgo="'+x.id+'" data-sl="'+x.lit+'" class="syb" aria-label="انتقل إلى '+KS.lname[x.lit]+'" title="'+esc(x.title)+' — اضغط مطولا لكل المقابلات">⇄ '+KS.lshort[x.lit]+'</button>':'<button class="syb off" disabled aria-label="لا مقابل في '+KS.lname[x.lit]+'">⇄ '+KS.lshort[x.lit]+'</button>'}).join(""):'';
   var inner=(si>=0?stripHtml(si):'')+'<div class="unh"><span>القطعة '+ar9(u+1)+' من '+ar9(n)+(U.who?' · '+esc(U.who):'')+'</span><span class="unhb"><button data-more="1" aria-label="خيارات القراءة" title="الهمسات ووضع الكنيسة">⋯</button>'+syb+'<button data-uidx="1" aria-label="فهرس القطع" title="فهرس القطع">☰</button></span></div><div class="unb"><i style="width:'+pct+'%"></i></div>';
@@ -1187,7 +1187,7 @@ function reader(id,q,u){
   else{
     var art=c.items.every(function(i){return i.k!=="p"||isExp(i)});
     h+=orderBar(id)+partsBar(id)+vgBar(c)+trdNote(c.items,cols)+'<div class="rd'+(art?' art':'')+'" style="--n:'+Math.max(cols.length,1)+'">';
-    var st={alt:0},isDox=s.group.id==="dox";if(isVerse(s)){st.vs=1;st.vn=0;st.ref=refOf(c);h+='<div class="vt">'+esc(s.title)+'</div>'+(st.ref?'<div class="vrb"><small>الرد (يُقال بعد كل بيت)</small><b>'+esc(st.ref)+'</b></div>':'')}
+    var st={alt:0},isDox=/^(dox|arb)$/.test(s.group.id);if(isVerse(s)){st.vs=1;st.vn=0;st.ref=refOf(c);h+='<div class="vt">'+esc(s.title)+'</div>'+(st.ref?'<div class="vrb"><small>الرد (يُقال بعد كل بيت)</small><b>'+esc(st.ref)+'</b></div>':'')}
     vitems(c).forEach(function(it){
       if(it.k==="pg"){if(S.pg)h+='<div class="pgm">ص '+it.n+'</div>'}
       else if(it.k==="r"){if(S.rub)h+=(window.KS?KS.rub(it.t,fnify(it.t,q)):'<div class="rub">'+fnify(it.t,q)+'</div>');h+=medHtml(it)}
