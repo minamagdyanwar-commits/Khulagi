@@ -92,3 +92,19 @@ html[data-pg="r"] .prts{margin:8px var(--e-g)}
 html[data-pg="r"] .pager{margin:14px var(--e-g) 8px;gap:10px}
 html[data-pg="r"] .pager button,html[data-pg="r"] .nsec{border-radius:14px;border:1px solid var(--e-line);background:var(--card);color:var(--ink);font-weight:700;padding:13px}
 html[data-pg="r"] .pager button:last-child,html[data-pg="r"] .pager .nx{background:var(--acc);border-color:var(--acc);color:var(--onacc,#fff)}
+
+/* تمييز المتكلم بوضوح: خلفية خفيفة لكل متكلم + اسمه فوق أول فقرة في كل مرة يتغيّر فيها */
+html[data-pg="r"] .rd .row.sp-pr{background:color-mix(in srgb,#c9a14a 13%,var(--card))}
+html[data-pg="r"] .rd .row.sp-di{background:color-mix(in srgb,#5b8fd6 12%,var(--card))}
+html[data-pg="r"] .rd .row.sp-pe{background:color-mix(in srgb,#4fa273 12%,var(--card))}
+html[data-pg="r"] .rd .row.sp-pr .who,html[data-pg="r"] .rd>:not(.row.sp-pr)+.row.sp-pr:not(:has(.who))::before,html[data-pg="r"] .rd>.row.sp-pr:first-child:not(:has(.who))::before{color:#9a7418}
+html[data-pg="r"] .rd .row.sp-di .who,html[data-pg="r"] .rd>:not(.row.sp-di)+.row.sp-di:not(:has(.who))::before,html[data-pg="r"] .rd>.row.sp-di:first-child:not(:has(.who))::before{color:#2f63ad}
+html[data-pg="r"] .rd .row.sp-pe .who,html[data-pg="r"] .rd>:not(.row.sp-pe)+.row.sp-pe:not(:has(.who))::before,html[data-pg="r"] .rd>.row.sp-pe:first-child:not(:has(.who))::before{color:#2c7a52}
+:root[data-theme=ink] html[data-pg="r"] .rd .row.sp-pr .who{color:#e2b85b}
+html[data-pg="r"] .rd>:not(.row.sp-pr)+.row.sp-pr:not(:has(.who))::before{content:"الكاهن"}
+html[data-pg="r"] .rd>:not(.row.sp-di)+.row.sp-di:not(:has(.who))::before{content:"الشماس"}
+html[data-pg="r"] .rd>:not(.row.sp-pe)+.row.sp-pe:not(:has(.who))::before{content:"الشعب"}
+html[data-pg="r"] .rd>.row.sp-pr:first-child:not(:has(.who))::before{content:"الكاهن"}
+html[data-pg="r"] .rd>.row.sp-di:first-child:not(:has(.who))::before{content:"الشماس"}
+html[data-pg="r"] .rd>.row.sp-pe:first-child:not(:has(.who))::before{content:"الشعب"}
+html[data-pg="r"] .rd>:not(.row.sp-pr)+.row.sp-pr:not(:has(.who))::before,html[data-pg="r"] .rd>:not(.row.sp-di)+.row.sp-di:not(:has(.who))::before,html[data-pg="r"] .rd>:not(.row.sp-pe)+.row.sp-pe:not(:has(.who))::before,html[data-pg="r"] .rd>.row.sp-pr:first-child:not(:has(.who))::before,html[data-pg="r"] .rd>.row.sp-di:first-child:not(:has(.who))::before,html[data-pg="r"] .rd>.row.sp-pe:first-child:not(:has(.who))::before{grid-column:1/-1;display:block;font-size:.74rem;font-weight:700;letter-spacing:.02em;padding:6px 10px 0;text-align:right}
