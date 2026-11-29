@@ -1374,21 +1374,19 @@ function partOf(x,gid){var t=x.title||"";if(gid==="dox"||/ذكصولوجي/.test
 function seasonSecs(k){var S0=SEAS.filter(function(x){return x[0]===k})[0];if(!S0)return [];var out=[];
   D.groups.forEach(function(g){g.sections.forEach(function(x){var ks=x.occ?x.occ.split(" "):[];var hit=S0[4].indexOf(g.id)>=0||ks.some(function(o){return S0[3].indexOf(o)>=0});if(hit)out.push({x:x,g:g.id,part:partOf(x,g.id)})})});return out}
 function seasonNow(){var o="";try{o=todayOcc()}catch(e){}if(!o)return "";for(var i=0;i<SEAS.length;i++)if(SEAS[i][3].indexOf(o)>=0)return SEAS[i][0];return ""}
+var SSTR=[["dox","الذكصولوجيات"],["mrd","المردات"],["arb","أرباع الناقوس"],["tmj","التمجيدات"],["eps","الإبصاليات"],["mdk","مدائح كيهك"],["mdd","مدائح الدرة"],["psl","تسبحة نصف الليل"],["tawzi","ألحان التوزيع"],["raf","رفع البخور"],["occ","المناسبات"]];
+function secStrip(cur){return '<div class="sst" role="tablist">'+SSTR.filter(function(x){return x[0]==="occ"||D.groups.some(function(g){return g.id===x[0]})}).map(function(x){return '<button class="'+(x[0]===cur?'on':'')+'" data-nav="#/g/'+x[0]+'">'+x[1]+'</button>'}).join("")+'</div>'}
+function sstFix(){var a=document.querySelector(".sst .on");if(a&&a.scrollIntoView)try{a.scrollIntoView({inline:"center",block:"nearest"})}catch(e){}}
+var MONS=["توت","بابه","هاتور","كيهك","طوبة","أمشير","برمهات","برمودة","بشنس","بؤونة","أبيب","مسرى"];
+function monOf(t){var T=String(t).replace(/طوبه/g,"طوبة").replace(/بابة/g,"بابه").replace(/بئونة|بؤونه|بونة/g,"بؤونة");for(var i=0;i<MONS.length;i++)if(new RegExp("(^|[^\\u0621-\\u064a])"+MONS[i]).test(T)&&/\d/.test(T))return MONS[i];return ""}
+function genSub(x){var t=x.title||"";if(/أوشية|اوشية/.test(t))return "الأواشي";if(/^(لحن|ألحان|اسبسمس|إسبسمس)/.test(t)||/ لحن /.test(t))return "ألحان";if(/^(مقدمة|ختام|الختام)/.test(t))return "مقدمات وختامات";if(/تفسير|قراءة|الإنجيل|البولس|الكاثوليكون|الإبركسيس/.test(t))return "قراءات وتفاسير";if(/^(صلوا|اطلبوا|أطلبوا|اسجدوا|قفوا|انصتوا|ننصت|احنوا|قبِّلوا|قبلوا|يا رب)/.test(t))return "نداءات الشماس";return "أخرى"}
 function libView(){
   ctl(false);document.title="المكتبة — الخولاجي";
   var n=0;D.groups.forEach(function(g){n+=g.sections.length});
   var IC={occ:'<svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg>',saint:'<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M5 21c0-4 3-6 7-6s7 2 7 6"/></svg>',part:'<svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>',book:'<svg viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg>'};
   var h='<div class="hd" style="padding:6px 14px 0">المكتبة</div><p class="hint" style="margin:2px 14px 0">'+ar9(n)+' قطعة في '+ar9(D.groups.length)+' مجموعة</p><button class="search lib" data-bn="search">🔎 ابحث بالعربي أو القبطي…</button>';
   var cnt=function(id){var g=D.groups.filter(function(y){return y.id===id})[0];return g?g.sections.length:0};
-  h+='<div class="hsh" style="margin:14px 14px 0"><b>الأنواع</b><small>كل نوع في قسم مستقل</small></div><div class="doors">'+
-   '<button class="door" data-nav="#/g/dox"><b>الذكصولوجيات</b><small>'+ar9(cnt("dox"))+' · بالحرف الأول من القديس</small></button>'+
-   '<button class="door" data-nav="#/g/mrd"><b>المردات</b><small>'+ar9(cnt("mrd"))+' · إبركسيس وإنجيل ومزمور</small></button>'+
-   '<button class="door" data-nav="#/g/arb"><b>أرباع الناقوس</b><small>'+ar9(cnt("arb"))+' · بالمناسبات</small></button>'+
-   '<button class="door" data-nav="#/g/tmj"><b>التمجيدات</b><small>'+ar9(cnt("tmj"))+' · أسبسمس وبرلكس وغيرها</small></button>'+
-   '<button class="door" data-nav="#/g/eps"><b>الإبصاليات</b><small>'+ar9(cnt("eps"))+' · واطس وآدام بالمناسبات والقديسين</small></button>'+
-   '<button class="door" data-nav="#/g/mdk"><b>مدائح كيهك</b><small>'+ar9(cnt("mdk"))+' · دلال شهر كيهك</small></button>'+
-   '<button class="door" data-nav="#/g/mdd"><b>مدائح الدرة الأرثوذكسية</b><small>'+ar9(cnt("mdd"))+' · تمجيدات وقطع ومدائح</small></button>'+
-   '<button class="door" data-nav="#/g/psl"><b>تسبحة نصف الليل</b><small>'+ar9(cnt("psl"))+' · هوسات وثيؤطوكيات وإبصاليات</small></button></div>';
+  h+=secStrip("")+'<p class="hint" style="margin:10px 14px 0">اختر قسما من الشريط أعلاه، فيفتح صفحته المستقلة مصنّفة بالمواسم والقديسين.</p>';
   h+='<div class="hsh" style="margin:18px 14px 0"><b>تصفّح بـ</b></div>';
   h+='<div class="doors">'+
    '<button class="door" data-nav="#/g/occ">'+IC.occ+'<b>المناسبة</b><small>الأعياد والأصوام والمواسم</small></button>'+
@@ -1396,6 +1394,7 @@ function libView(){
    '<button class="door" data-nav="#/parts">'+IC.part+'<b>الجزء من الصلاة</b><small>رفع بخور · قداس · توزيع · أرباع</small></button>'+
    '<button class="door" data-nav="#/src">'+IC.book+'<b>الكتاب</b><small>الخولاجي · أسامة لطفي · الأنبا تكلا</small></button></div>';
 
+  setTimeout(sstFix,0);
   h+='<div class="tdl">أدوات</div><div class="chips"><button data-bn="map">☰ الفهرس</button><button data-bn="med">💭 تأملاتي</button><button data-bn="study">🔎 دراسة</button><button data-nav="#/hymns">🎼 ألحان الطقس</button><button data-opensettings="1">⚙ الإعدادات</button></div>'+bnav('lib');
   app.innerHTML=h;window.scrollTo(0,0)}
 function moreView(){
@@ -1816,27 +1815,30 @@ function groupView(gid){
     h+='</div>';
     h+=bnav('');app.innerHTML=h;window.scrollTo(0,0);return;
   }
-  if(g.chooser){var CH=CHS[gid]=CHS[gid]||{k:"",c:"",s:""};if(CH.k===undefined)CH.k="";
-    var cn={occ:"المناسبات والأعياد",saint:"القديسون والشهداء والآباء",gen:"ألحان عامة"};
+  if(g.chooser){var CH=CHS[gid]=CHS[gid]||{k:"",c:"",s:""};
+    var CN={occ:"المناسبات",mon:"حسب الشهر",saint:"القديسون",gen:"عامة"};
     var kinds=[],kc={};g.sections.forEach(function(x){if(x.kind){if(!(x.kind in kc)){kc[x.kind]=0;kinds.push(x.kind)}kc[x.kind]++}});
-    if(CH.k&&!(CH.k in kc)){CH.k="";CH.c="";CH.s=""}
-    var pool=g.sections.filter(function(x){return !CH.k||x.kind===CH.k});
-    var cs=["occ","saint","gen"].filter(function(k){return pool.some(function(x){return x.cat===k})});
-    if(CH.c&&cs.indexOf(CH.c)<0){CH.c="";CH.s=""}
-    var subs={},sl=[];pool.forEach(function(x){if(CH.c&&x.cat!==CH.c)return;if(!(x.sub in subs)){subs[x.sub]=[];sl.push(x.sub)}subs[x.sub].push(x)});
+    if(kinds.length>1&&(!CH.k||!(CH.k in kc))){CH.k=kinds[0];CH.c="";CH.s=""}
+    var pool=g.sections.filter(function(x){return kinds.length<2||x.kind===CH.k});
+    var catsOf=function(x){var r=[x.cat==="occ"?"occ":x.cat==="saint"?"saint":"gen"];if(monOf(x.title))r.push("mon");return r};
+    var cs=["occ","mon","saint","gen"].filter(function(k){return pool.some(function(x){return catsOf(x).indexOf(k)>=0})});
+    if(!CH.c||cs.indexOf(CH.c)<0){var best=-1;cs.forEach(function(k){var n=pool.filter(function(x){return catsOf(x).indexOf(k)>=0}).length;if(n>best){best=n;CH.c=k}});if(!cs.length)CH.c="";CH.s=""}
+    var subOf=function(x){return CH.c==="mon"?monOf(x.title):CH.c==="gen"?(x.sub==="ألحان عامة"?genSub(x):x.sub):x.sub};
+    var inCat=pool.filter(function(x){return catsOf(x).indexOf(CH.c)>=0});
+    var subs={},sl=[];inCat.forEach(function(x){var n=subOf(x);if(!n)return;if(!(n in subs)){subs[n]=[];sl.push(n)}subs[n].push(x)});
+    var oi=function(n){var m=subs[n][0],i=-1;if(CH.c==="mon")return MONS.indexOf(n);if(CH.c==="occ"){var ks=(m.occ||"").split(" ");OCCL.forEach(function(o,j){if(i<0&&ks.indexOf(o[0])>=0)i=j});return i<0?999:i}return 0};
+    if(CH.c==="occ"||CH.c==="mon")sl.sort(function(a,b){return oi(a)-oi(b)||a.localeCompare(b,"ar")});else{var WD=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"],wi=function(n){var i=WD.indexOf(n);return i<0?9:i};sl.sort(function(a,b){return wi(a)-wi(b)||a.localeCompare(b,"ar")})}
     if(CH.s&&!subs[CH.s])CH.s="";
-    var cho=function(lab,cur,btns){return '<div class="dds"><div class="ddh"><small>'+lab+'</small></div><div class="ddr">'+btns+'</div></div>'};
-    h+='<div class="ddw">';
-    if(kinds.length>1)h+=cho("النوع",CH.k,'<button class="'+(!CH.k?'cur':'')+'" data-gk="'+gid+'|"><span>الكل</span><small>'+ar9(g.sections.length)+'</small></button>'+kinds.map(function(k){return '<button class="'+(k===CH.k?'cur':'')+'" data-gk="'+gid+'|'+esc(k)+'"><span>'+esc(k)+'</span><small>'+ar9(kc[k])+'</small></button>'}).join(""));
-    h+=cho("مناسبة أم قديس",CH.c,cs.map(function(k){return '<button class="'+(k===CH.c?'cur':'')+'" data-gc="'+gid+'|'+k+'"><span>'+cn[k]+'</span><small>'+ar9(pool.filter(function(x){return x.cat===k}).length)+'</small></button>'}).join(""));
-    if(CH.c)h+=cho(CH.c==="saint"?"القديس":CH.c==="occ"?"المناسبة":"النوع",CH.s,sl.map(function(n){return '<button class="'+(n===CH.s?'cur':'')+'" data-gs="'+gid+'|'+esc(n)+'"><span>'+esc(n)+'</span>'+(subs[n].length>1?'<small>'+ar9(subs[n].length)+'</small>':'')+'</button>'}).join(""));
-    h+='</div>';
-    var shown=CH.s&&subs[CH.s]?subs[CH.s]:[];
-    if(!CH.s&&CH.k&&!CH.c)shown=pool;else if(!CH.s&&CH.c==="gen")shown=pool.filter(function(x){return x.cat==="gen"})
+    h=secStrip(gid)+h;
+    var tab=function(attr,cur,arr){return '<div class="cht">'+arr.map(function(x){return '<button class="'+(x[0]===cur?'on':'')+'" '+attr+'="'+gid+'|'+esc(x[0])+'"><span>'+esc(x[1])+'</span><small>'+ar9(x[2])+'</small></button>'}).join("")+'</div>'};
+    if(kinds.length>1)h+=tab("data-gk",CH.k,kinds.map(function(k){return [k,k,kc[k]]}));
+    h+=tab("data-gc",CH.c,cs.map(function(k){return [k,CN[k],pool.filter(function(x){return catsOf(x).indexOf(k)>=0}).length]}));
     h+='<div class="list">';
-    shown.forEach(function(x){h+='<div class="dxr"><button class="sec'+(x.has?'':' soon')+'" data-nav="#/s/'+x.id+'"><span>'+esc(x.title)+(x.has?'':' — قريبًا')+'</span><span class="pn">'+(x.page?'ص '+x.page:'')+'</span></button>'+(x.has?dxBtn(x.id):'')+'</div>'});
-    if(!shown.length)h+='<div class="empty"><b>'+(CH.c?'اختر '+(CH.c==="saint"?'القديس':'المناسبة')+' من الأعلى':'اختر مناسبة أو قديسا')+'</b>'+ar9(g.sections.length)+' قطعة في هذا القسم.</div>';
-    h+='</div>'+bnav('');app.innerHTML=h;window.scrollTo(0,0);return}
+    if(!CH.s){sl.forEach(function(n){h+='<button class="sec cat" data-gs="'+gid+'|'+esc(n)+'"><span>'+esc(n)+'</span><span class="pn">'+ar9(subs[n].length)+' ‹</span></button>'})}
+    else{h+='<button class="sec back" data-gs="'+gid+'|">‹ '+esc(CN[CH.c])+'</button><div class="hsh"><b>'+esc(CH.s)+'</b><small>'+ar9(subs[CH.s].length)+' قطعة</small></div>';
+      subs[CH.s].slice().sort(function(a,b){return (a.page||0)-(b.page||0)}).forEach(function(x){h+='<div class="dxr"><button class="sec'+(x.has?'':' soon')+'" data-nav="#/s/'+x.id+'"><span>'+esc(x.title)+(x.has?'':' — قريبًا')+'</span><span class="pn">'+(x.page&&x.page<900?'ص '+x.page:'')+'</span></button>'+(x.has?dxBtn(x.id):'')+'</div>'})}
+    if(!sl.length&&!CH.s)h+='<div class="empty"><b>لا توجد قطع في هذا التصنيف</b></div>';
+    h+='</div>'+bnav('');app.innerHTML=h;window.scrollTo(0,0);sstFix();return}
   h+='<div class="list">';
   var row=function(x,kid){return '<div class="dxr">'+rowB(x,kid)+(x.has?dxBtn(x.id):'')+'</div>'},rowB=function(x,kid){return '<button class="sec'+(kid?' kid':'')+(x.has?'':' soon')+'" data-nav="#/s/'+x.id+'"><span>'+esc(x.title)+(x.has?'':' — قريبًا')+(x.sub?'<small class="sub">'+esc(x.sub)+'</small>':'')+'</span><span class="pn">'+(x.page?'ص '+x.page:'')+'</span></button>'};
   outline(g).forEach(function(e){h+=row(e.s,false);e.kids.forEach(function(k){h+=row(k,true)})});

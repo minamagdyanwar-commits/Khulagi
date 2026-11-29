@@ -180,3 +180,15 @@ html body .rubi,html body .rub,html body .rub *{font-family:var(--ff-rub,"Amiri"
 html body .exp,html body .exp *{font-family:var(--ff-exp,"Amiri",serif)!important}
 html body .wh,html body .wh *{font-family:var(--ff-wh,"Tajawal",sans-serif)!important}
 html body .medc,html body .medc *,html body .med .mt{font-family:var(--ff-med,"Tajawal",sans-serif)!important}
+/* ===== شريط الأقسام والتصنيف داخل القسم ===== */
+html body .sst{display:flex;gap:8px;overflow-x:auto;padding:10px var(--e-g) 8px;margin:6px 0 4px;scrollbar-width:none;position:sticky;top:0;z-index:6;background:var(--bg)}
+html body .sst::-webkit-scrollbar{display:none}
+html body .sst button{flex:none;border:1px solid var(--e-line);background:var(--card);color:var(--ink);border-radius:99px;padding:8px 16px;font:600 .88rem var(--e-ui);white-space:nowrap}
+html body .sst button.on{background:var(--acc);border-color:var(--acc);color:var(--onacc,#fff)}
+html body .cht{display:flex;gap:0;margin:8px var(--e-g) 0;border:1px solid var(--e-line);border-radius:12px;overflow:hidden;background:var(--card)}
+html body .cht button{flex:1;border:0;background:none;color:var(--mute);padding:9px 4px;font:600 .85rem var(--e-ui);display:flex;flex-direction:column;align-items:center;gap:1px}
+html body .cht button small{font-size:.68rem;opacity:.7}
+html body .cht button.on{background:var(--acc);color:var(--onacc,#fff)}
+html body .cht+.cht{margin-top:6px}
+html body .list .sec.cat{padding:14px 12px;font-size:1.02rem}
+html body .list .sec.back{color:var(--acc);font-weight:700}
