@@ -991,8 +991,8 @@ function medHtml(it){var m=it.med;if(!m||!S.med)return'';
   h+='<small class="ms">'+(m.s==='reviewed'?'مراجَع':'مسوّدة — تحتاج مراجعة كنسية')+'</small></div></div>';return h}
 /* ---------- نسخ الفقرة الموسمية (?alt في ملفات المحتوى) ---------- */
 var VGD={
- tish:{n:"الشورية",o:[["short","الأربعاء والجمعة والأصوام وسبوت وآحاد الصوم الكبير: تي شوري"],["lent","أيام الصوم الكبير ويونان: إنثو تي تي شوري"],["long","الأعياد وأيام الإفطار: طاي شوري"]]},
- dawra:{n:"ليلويا دورة الحمل",o:[["fai","الأعياد وأيام الإفطار: ليلويا فاي بيه بي"],["fast","الأربعاء والجمعة والأصوام وسبوت وآحاد الصوم الكبير: ليلويا چيه إفميڤي"],["lent","أيام الصوم الكبير ويونان: ليلويا إي إيه إيخون"]]},
+ tish:{n:"الشورية",o:[["short","الأربعاء والجمعة وأصوام الميلاد والرسل والعذراء، وسبوت وآحاد الصوم الكبير، وعيدا الصليب: تي شوري"],["lent","الصوم الكبير (غير السبت والأحد) وصوم يونان: إنثو تي تي شوري"],["long","الأعياد وأيام الإفطار: طاي شوري"]]},
+ dawra:{n:"ليلويا دورة الحمل",o:[["fai","الأعياد وأيام الإفطار: ليلويا فاي بيه بي"],["fast","الأربعاء والجمعة وأصوام الميلاد والرسل والعذراء، وسبوت وآحاد الصوم الكبير: ليلويا چيه إفميڤي"],["lent","الصوم الكبير (غير السبت والأحد) وصوم يونان: ليلويا إي إيه إيخون"]]},
  akee:{n:"آك إي",o:[["ord","أيام السنة: أك إي"],["nat","الميلاد: أكماسك"],["epi","الغطاس: أكتشيومس"],["cross","الصليب: أكتافوك"],["res","القيامة والخمسين: أكتونك"]]}};
 var CHS={};var VGO={};try{VGO=JSON.parse(sessionStorage.getItem("khulagi.vg")||"{}")}catch(e){}
 /* فئات اليوم (من «ملاحظات طقسية» في كتاب ألحان الطقس السنوي — أسامة لطفي):
@@ -1030,12 +1030,13 @@ function vgDef(g,x){
   if(g==="tish")return x.cat==="L"?"lent":(x.cat==="F")?"long":"short";
   if(g==="akee")return x.ak;
   return ""}
-function vgSel(g){var x=VGD[g];if(!x)return "";var o=VGO[g];if(o&&x.o.some(function(q){return q[0]===o}))return o;return vgDef(g,vgCtx())}
+function vgSel(g){var x=VGD[g];if(!x)return "";return vgDef(g,vgCtx())}
 function vgSig(){return Object.keys(VGD).map(function(g){return vgSel(g)}).join("|")}
 function vitems(c){return c.items.filter(function(it){if(!it.va)return true;var a=it.va.split(":");return vgSel(a[0])===a[1]})}
 function vgBar(c){var gs=[];c.items.forEach(function(it){if(it.va){var g=it.va.split(":")[0];if(VGD[g]&&gs.indexOf(g)<0)gs.push(g)}});
   if(!gs.length)return "";
-  return gs.map(function(g){var cur=vgSel(g),d=vgDef(g,vgCtx()),cl="";VGD[g].o.forEach(function(o){if(o[0]===cur)cl=o[1]});return '<details class="vgb vgd"><summary><small>'+esc(VGD[g].n)+'</small><b>'+esc(cl)+(cur===d?' ✓':'')+'</b><i>تغيير ▾</i></summary><div class="vgo"><small>النسخة المعروضة (✓ = المناسبة لليوم):</small>'+VGD[g].o.map(function(o){return '<button data-vg="'+g+'" data-vo="'+o[0]+'"'+(o[0]===cur?' class="on"':'')+'>'+esc(o[1])+(o[0]===d?' ✓':'')+'</button>'}).join("")+'</div></details>'}).join("")}
+  return gs.map(function(g){var cur=vgSel(g),o=VGD[g].o.filter(function(q){return q[0]===cur})[0]||["",""],pt=o[1].split(": ");
+    return '<div class="vgb vgi"><small>'+esc(VGD[g].n)+' — اليوم:</small><b>'+esc(pt[1]||pt[0])+'</b><i>'+esc(pt[1]?pt[0]:"")+'</i></div>'}).join("")}
 /* ---------- وضع المتابعة: قطعة قطعة ---------- */
 var CUR={id:null,u:0},UT="a",SH=1,UC={};
 function wc(t){return (t||"").split(/\s+/).filter(Boolean).length}
@@ -1327,7 +1328,7 @@ var TPL={m:["raf-shukr","raf-after","raf-ewash-ing"],e:["raf-shukr","raf-after",
 function li(id,sub){var x=BYID[id];return x&&x.has?'<div class="li"><button class="x" data-nav="#/s/'+id+'">'+esc(x.title)+(sub?'<small>'+esc(sub)+'</small>':'')+'</button>'+dxBtn(id)+'</div>':''}
 var HSVG='<svg viewBox="0 -62 360 292" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="hs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#52687a"/><stop offset=".55" stop-color="#b3a493"/><stop offset="1" stop-color="#f3c47e"/></linearGradient><radialGradient id="hg" cx=".5" cy=".62" r=".6"><stop offset="0" stop-color="#fff6dc"/><stop offset=".45" stop-color="#ffd27c"/><stop offset="1" stop-color="#ffd27c" stop-opacity="0"/></radialGradient><linearGradient id="hp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9bb7a"/><stop offset="1" stop-color="#7a5230"/></linearGradient><linearGradient id="hk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a6a4c"/><stop offset="1" stop-color="#3a2a1d"/></linearGradient></defs><rect y="-62" width="360" height="292" fill="url(#hs)"/><ellipse cx="180" cy="150" rx="150" ry="70" fill="url(#hg)" opacity=".85"/><path d="M0 150L55 112 105 98 150 122 205 96 255 116 300 102 360 128V230H0Z" fill="#6c6a6c" opacity=".78"/><g fill="#3b2b22" opacity=".9"><rect x="252" y="60" width="3" height="42"/><rect x="244" y="70" width="19" height="3"/><rect x="226" y="80" width="2" height="24"/><rect x="221" y="86" width="12" height="2"/><rect x="284" y="82" width="2" height="22"/><rect x="279" y="88" width="12" height="2"/><rect x="298" y="94" width="3" height="8" rx="1"/><rect x="304" y="93" width="3" height="9" rx="1"/><rect x="310" y="94" width="3" height="8" rx="1"/></g><rect x="128" y="132" width="104" height="100" fill="url(#hg)"/><path fill-rule="evenodd" d="M0 230V158C46 150 92 160 128 138L132 132C150 134 170 134 190 134C210 134 226 136 232 138C262 148 314 130 360 150V230ZM146 190V150C146 134 214 134 214 150V190Z" fill="url(#hk)"/><path d="M146 190V152C146 136 214 136 214 152V190Z" fill="#ffe3a2"/><path d="M146 190H214L318 230H48Z" fill="url(#hp)"/><g fill="#7a5532"><rect x="176" y="150" width="8" height="30" rx="4"/><circle cx="180" cy="146" r="4.5"/><rect x="161" y="164" width="5" height="18" rx="2.5"/><circle cx="163.5" cy="161" r="3"/><rect x="195" y="163" width="5" height="19" rx="2.5"/><circle cx="197.5" cy="160" r="3"/></g><g fill="#4a3424" opacity=".85"><ellipse cx="100" cy="212" rx="22" ry="12"/><ellipse cx="268" cy="206" rx="26" ry="14"/><ellipse cx="305" cy="224" rx="34" ry="14"/><ellipse cx="62" cy="226" rx="30" ry="12"/></g></svg>';
 function vgRow(g,lab,link){var k=vgSel(g),o=(VGD[g].o.filter(function(x){return x[0]===k})[0]||["",""])[1],pt=o.split(": ");
-  return '<div class="hvr"><span class="k">'+lab+'</span><span class="v">'+esc(pt[1]||pt[0])+'<small>'+esc(pt[1]?pt[0]:"")+'</small></span><button data-nav="'+link+'">بدّل</button></div>'}
+  return '<div class="hvr"><span class="k">'+lab+'</span><span class="v">'+esc(pt[1]||pt[0])+'<small>'+esc(pt[1]?pt[0]:"")+'</small></span><button data-nav="'+link+'">افتح</button></div>'}
 function todayView(){
   ctl(false);document.title="اليوم — الخولاجي";
   var t=dxToday(),now=new Date(),hr=now.getHours(),per=hr>=23||hr<4?"n":hr<11?"m":"e";if(!TP)TP=per;
@@ -1669,7 +1670,8 @@ function orderBar(id){
   if(PL&&i>=0){msg="في ترتيب «"+l.name+"» — الفقرة "+ar9(i+1)+" من "+ar9(a.length);btn='<button data-plopen="1">فهرس القائمة</button>'}
   else{var d=dxd(),t=d.lists.filter(function(x){return x.id==="fx-today"})[0];if(t){var b=t.items.filter(ok),j=b.indexOf(id);if(j>=0){msg="هذه الفقرة في ترتيب القداس («"+t.name+"») — "+ar9(j+1)+" من "+ar9(b.length);btn='<button data-plstart="fx-today">اقرأ بالترتيب</button>'}}}
   return rb+(msg?'<div class="ordb"><span>'+esc(msg)+'</span>'+btn+'</div>':'')}
-function partsOf(id){var o=[];HYMNS.forEach(function(x,i){if(x.id===id)o.push(i)});return o}
+function partsOf(id){var o=[],vn={},an={};try{Object.keys(VGD).forEach(function(g){VGD[g].o.forEach(function(q){var nm=(q[1].split(": ")[1]||"").trim();if(nm)vn[nm]=1});var cur=vgSel(g);VGD[g].o.forEach(function(q){if(q[0]===cur){var nm=(q[1].split(": ")[1]||"").trim();if(nm)an[nm]=1}})})}catch(e){}
+  HYMNS.forEach(function(x,i){if(x.id===id){var n=String(x.n).trim();if(vn[n]&&!an[n])return;o.push(i)}});return o}
 function partsBar(id,cols){var a=partsOf(id);if(!a.length)return '';return '<div class="prts"><small>أجزاء في هذا القسم:</small>'+a.map(function(i){return '<button data-hymn="'+i+'">'+esc(HYMNS[i].n)+'</button>'}).join("")+'</div>'}
 function hymnIdx(name){var n=norm(name);for(var i=0;i<HYMNS.length;i++){if(HYMNS[i].al.some(function(a){return norm(a)===n}))return i}return -1}
 function hymnGo(i){var h=HYMNS[i];if(!h)return;try{closeIdx()}catch(e){}

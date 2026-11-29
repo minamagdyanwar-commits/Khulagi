@@ -245,3 +245,7 @@ html[data-pg="r"] .vgb.vgd summary i{flex:none;font-style:normal;font-size:.7rem
 html[data-pg="r"] .vgb.vgd .vgo{display:flex;flex-direction:column;gap:6px;padding:4px 10px 10px}
 html[data-pg="r"] .vgb.vgd .vgo small{font-size:.7rem;color:var(--mute)}
 html[data-pg="r"] #opts{padding-top:4px;padding-bottom:4px}
+html[data-pg="r"] .vgb.vgi{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;padding:5px 10px;margin:4px var(--e-g);font-size:.78rem}
+html[data-pg="r"] .vgb.vgi small{flex:none;font-size:.7rem}
+html[data-pg="r"] .vgb.vgi b{font-weight:700;color:var(--ink)}
+html[data-pg="r"] .vgb.vgi i{flex:0 0 100%;font-style:normal;font-size:.68rem;color:var(--mute);line-height:1.5}
