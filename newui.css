@@ -1,0 +1,51 @@
+/* التصميم الجديد (1.14): ثيمان افتراضيان «حجر» و«حبر»، وتنقّل بخمسة أبواب، ومكتبة بأربعة مداخل وصفحات مواسم.
+   يُحمَّل بعد elegant.css، ويعتمد على نفس المتغيّرات فيعمل مع بقية الثيمات أيضا. */
+:root[data-theme=stone]{--bg:#eef1f0;--card:#ffffff;--card2:#f4f6f5;--ink:#16222a;--mute:#5d6c75;--acc:#15616b;--acc2:#15616b;--rub:#a63128;--line:#dbe2e3;--cop:#243a52;--c-tr:#15616b;--c-ar:#111d24;--c-cop:#243a52;--bnA:#15616b;--bnB:#0f4750;--onacc:#ffffff;--lk:#15616b;--za:rgba(0,0,0,.02);--zb:rgba(20,60,70,.12);--sp-pr:#EDCB6B;--sp-prb:#7A5A10;--sp-di:#A9C7F2;--sp-dib:#1F4E9E;--sp-pe:#A5DDB4;--sp-peb:#1B6B3F}
+:root[data-theme=ink]{--bg:#0d1519;--card:#152127;--card2:#1b2a31;--ink:#e7eef0;--mute:#93a4ac;--acc:#5cc0c9;--acc2:#2d8e98;--rub:#f0897f;--line:#263840;--cop:#c9e6ea;--c-tr:#7fd0d8;--bnA:#1b3a41;--bnB:#2d6a73;--onacc:#071316;--lk:#5cc0c9;--za:rgba(255,255,255,.02);--zb:rgba(255,255,255,.1);--e-on:#071316;--sp-pr:#EDCB6B;--sp-prb:#7A5A10;--sp-di:#A9C7F2;--sp-dib:#1F4E9E;--sp-pe:#A5DDB4;--sp-peb:#1B6B3F}
+:root[data-theme=ink]{--e-on:#071316}
+/* شريط الأبواب */
+html body .bnav{max-width:520px;border:0;border-top:1px solid var(--e-line);border-radius:0;padding:6px 6px calc(6px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--card) 94%,transparent);backdrop-filter:blur(10px)}
+html body .bnav button{padding:5px 0;border-radius:12px;font-size:.7rem;font-weight:600}
+html body .bnav button b{font-size:inherit}
+html body .bnav button svg{width:24px;height:24px}
+html body .bnav button.on{color:var(--acc)}
+html body .bnav button.on b{background:color-mix(in srgb,var(--acc) 14%,transparent);border-radius:99px;display:inline-block;padding:2px 14px}
+/* مداخل المكتبة */
+html body .doors{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px var(--e-g)}
+html body .door{display:flex;flex-direction:column;gap:5px;align-items:flex-start;text-align:right;background:var(--card);border:1px solid var(--e-line);border-radius:18px;padding:14px;min-height:112px;color:var(--ink);font:inherit}
+html body .door svg{width:27px;height:27px;stroke:var(--acc);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+html body .door b{font-family:var(--e-head);font-size:1.02rem}
+html body .door small{color:var(--mute);font-size:.76rem;line-height:1.5}
+html body .door:active{border-color:var(--acc)}
+html body .newc{display:flex;gap:12px;align-items:center;width:calc(100% - 2*var(--e-g));margin:12px var(--e-g);text-align:right;border:1px solid color-mix(in srgb,var(--acc) 45%,var(--e-line));background:color-mix(in srgb,var(--acc) 8%,var(--card));border-radius:16px;padding:12px 14px;color:var(--ink);font:inherit}
+html body .newc b{display:block}html body .newc small{color:var(--mute);font-size:.78rem}
+html body .newc i{font-style:normal;font-size:1.5rem;color:var(--acc)}
+/* المواسم */
+html body .seasons{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px var(--e-g)}
+html body .season{position:relative;overflow:hidden;text-align:right;background:var(--card);border:1px solid var(--e-line);border-radius:16px;padding:14px 16px;color:var(--ink);font:inherit}
+html body .season::before{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:5px;background:var(--c,var(--acc))}
+html body .season b{display:block;font-family:var(--e-head);font-size:1.12rem;line-height:1.4}
+html body .season small{color:var(--mute);font-size:.76rem}
+html body .season.now{border-color:var(--acc)}
+html body .season.now small::after{content:" · اليوم";color:var(--acc);font-weight:700}
+/* صفحة الموسم والمقاطع */
+html body .tabs2{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:12px var(--e-g) 8px}
+html body .tabs2::-webkit-scrollbar{display:none}
+html body .tabs2 button{flex:0 0 auto;padding:7px 14px;border-radius:10px;background:var(--card);border:1px solid var(--e-line);font:inherit;font-size:.86rem;color:var(--ink)}
+html body .tabs2 button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+html body .tabs2 button span{opacity:.6;margin-inline-start:4px;font-size:.76rem}
+html body .sq{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--e-line);border-radius:14px;padding:9px 14px;margin:10px var(--e-g) 0}
+html body .sq input{flex:1;min-width:0;border:0;outline:0;background:none;color:var(--ink);font:inherit}
+html body .rowx{display:flex;align-items:center;gap:8px;border-top:1px solid var(--e-line);background:var(--card)}
+html body .rowx:first-child{border-top:0}
+html body .rowx>button.sec{flex:1;min-width:0;border:0;background:none;border-radius:0;margin:0;box-shadow:none}
+html body .lst{margin:4px var(--e-g);border:1px solid var(--e-line);border-radius:16px;overflow:hidden;background:var(--card)}
+html body .bdg{font-size:.68rem;border-radius:6px;padding:1px 7px;background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--acc);margin-inline-start:6px;white-space:nowrap}
+html body .bdg.o{background:color-mix(in srgb,#b58a2a 18%,transparent);color:#9a7418}
+:root[data-theme=ink] .bdg.o{color:#e2b85b}
+html body .actb{position:sticky;bottom:calc(66px + env(safe-area-inset-bottom));z-index:8;margin:14px var(--e-g) 0;background:var(--ink);color:var(--bg);border-radius:16px;padding:10px 12px 10px 16px;display:flex;align-items:center;gap:10px;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+html body .actb b{flex:1;font-size:.9rem}html body .actb small{display:block;opacity:.7;font-weight:400}
+html body .actb button{background:var(--bg);color:var(--ink);border:0;border-radius:11px;padding:8px 14px;font:inherit;font-weight:700;font-size:.86rem}
+/* المزيد */
+html body .more .sec span:first-child{display:flex;gap:12px;align-items:center}
+html body .more .sec svg{width:22px;height:22px;stroke:var(--acc);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
