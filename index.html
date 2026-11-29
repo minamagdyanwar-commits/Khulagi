@@ -1126,7 +1126,7 @@ function unitParts(id,s,c,us,u,q,cols){
   var tab=tabs.some(function(t){return t[0]===UT})?UT:"a";
   var sp0=stepPos(-1),sn0=stepPos(1),CH='<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>',CH2='<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>';
   var th='<div class="dtabs" id="untabs" role="tablist"><button class="dnav" data-ustep="-1" aria-label="السابق" '+(sp0?'':'disabled')+'>'+CH+'</button>'+tabs.map(function(t){return '<button role="tab" data-ut="'+t[0]+'" class="'+(t[0]===tab?'on':'')+'" aria-selected="'+(t[0]===tab)+'" aria-label="'+t[2]+'" title="'+t[2]+'">'+(DTI[t[0]]||t[1])+'</button>'}).join("")+'<button class="dnav" data-ustep="1" aria-label="التالي" '+(sn0?'':'disabled')+'>'+CH2+'</button></div>';
-  var tx=orderBar(id)+partsBar(id)+vgBar(c)+trdNote(U.items,cols)+'<div class="rd" style="--n:'+Math.max(cols.length,1)+'">'+(st.vs&&u===0?'<div class="vt">'+esc(s.title)+'</div>'+(st.ref?'<div class="vrb"><small>الرد (يُقال بعد كل بيت)</small><b>'+esc(st.ref)+'</b></div>':''):'');
+  var tx=orderBar(id)+partsBar(id)+vgBar(c)+trdNote(U.items,cols)+'<div class="rd'+(isDox?' rdz':'')+'" style="--n:'+Math.max(cols.length,1)+'">'+(st.vs&&u===0?'<div class="vt">'+esc(s.title)+'</div>'+(st.ref?'<div class="vrb"><small>الرد (يُقال بعد كل بيت)</small><b>'+esc(st.ref)+'</b></div>':''):'');
   U.items.forEach(function(it){
     if(it.k==="pg"){if(S.pg)tx+='<div class="pgm">ص '+it.n+'</div>'}
     else if(it.k==="r"){if(S.rub)tx+='<button class="rubi" data-ut="c" title="اضغط لمعنى الحركة">'+esc(plain(it.t))+'</button>'}
@@ -1186,7 +1186,7 @@ function reader(id,q,u){
   if(!c){h+='<div class="empty"><b>هذا القسم لم يُنقل بعد</b>موضعه في الكتاب المطبوع صفحة '+s.page+'. يُضاف في الدفعات القادمة.</div>'}
   else{
     var art=c.items.every(function(i){return i.k!=="p"||isExp(i)});
-    h+=orderBar(id)+partsBar(id)+vgBar(c)+trdNote(c.items,cols)+'<div class="rd'+(art?' art':'')+'" style="--n:'+Math.max(cols.length,1)+'">';
+    h+=orderBar(id)+partsBar(id)+vgBar(c)+trdNote(c.items,cols)+'<div class="rd'+(art?' art':'')+(isDox?' rdz':'')+'" style="--n:'+Math.max(cols.length,1)+'">';
     var st={alt:0},isDox=/^(dox|arb)$/.test(s.group.id);if(isVerse(s)){st.vs=1;st.vn=0;st.ref=refOf(c);h+='<div class="vt">'+esc(s.title)+'</div>'+(st.ref?'<div class="vrb"><small>الرد (يُقال بعد كل بيت)</small><b>'+esc(st.ref)+'</b></div>':'')}
     vitems(c).forEach(function(it){
       if(it.k==="pg"){if(S.pg)h+='<div class="pgm">ص '+it.n+'</div>'}

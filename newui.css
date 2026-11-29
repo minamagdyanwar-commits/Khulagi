@@ -212,3 +212,11 @@ html[data-pg="r"] .rd .row.dxq .dql .cell{border-radius:0!important;background:n
 html[data-pg="r"] .rd .row.dxq.za{background:color-mix(in srgb,var(--card) 100%,#fff 0%)!important}
 html[data-pg="r"] .rd .row.dxq.zb{background:color-mix(in srgb,var(--acc) 22%,var(--card))!important}
 html[data-pg="r"] .rd .row.dxq{border:1px solid color-mix(in srgb,var(--acc) 30%,transparent)!important}
+/* الذكصولوجيات وأرباع الناقوس: صندوق واحد، والتمييز بين الأرباع بالخلفية المتناوبة فقط */
+html[data-pg="r"] .rd.rdz{border:1px solid color-mix(in srgb,var(--acc) 30%,transparent);border-radius:16px;overflow:hidden;margin:10px 12px!important;padding:0!important;background:var(--card)}
+html[data-pg="r"] .rd.rdz .row{margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+html[data-pg="r"] .rd.rdz .row.dxq{margin:0!important;padding:0;border:0!important;border-radius:0}
+html[data-pg="r"] .rd.rdz .row.dxq .dql{border-bottom:1px dotted color-mix(in srgb,var(--ink) 16%,transparent)}
+html[data-pg="r"] .rd.rdz .row.dxq:last-child .dql:last-child{border-bottom:0}
+html[data-pg="r"] .rd.rdz .row.za{background:var(--card)!important}
+html[data-pg="r"] .rd.rdz .row.zb{background:color-mix(in srgb,var(--acc) 15%,var(--card))!important}
