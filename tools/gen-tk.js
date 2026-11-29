@@ -3,14 +3,14 @@
    كل مجموعة تقرأ content-tk.txt (file:"tk") وتُعرض باختيار المناسبة أو القديس (chooser). */
 const fs=require('fs');
 const R=JSON.parse(fs.readFileSync('tools/tk-index.json','utf8'));
-const GT={ibx:'مردات الإبركسيس',arb:'أرباع الناقوس',tmj:'تمجيدات'};
+const GT={mrd:'مردات',arb:'أرباع الناقوس',tmj:'تمجيدات وألحان القديسين والمناسبات'};
 const KO={occ:0,saint:1,gen:2};
 const q=s=>JSON.stringify(s);
 let out='/*TK-START*/\n';
-for(const g of ['ibx','arb','tmj']){
+for(const g of ['mrd','arb','tmj']){
   const L=R.filter(x=>x.g===g).sort((a,b)=>KO[a.cat]-KO[b.cat]||a.sub.localeCompare(b.sub,'ar')||a.page-b.page);
   out+='    { id: '+q(g)+', file: "tk", chooser: true, title: '+q(GT[g]+' — موقع الأنبا تكلا (مسوّدة)')+', sections: [\n'+
-    L.map(x=>'      { id: '+q(x.id)+', title: '+q(x.title)+', page: '+x.page+', cat: '+q(x.cat)+', sub: '+q(x.sub)+(x.occ?', occ: '+q(x.occ):'')+' }').join(',\n')+' ] },\n';
+    L.map(x=>'      { id: '+q(x.id)+', title: '+q(x.title)+', page: '+x.page+', cat: '+q(x.cat)+(x.kind?', kind: '+q(x.kind):'')+', sub: '+q(x.sub)+(x.occ?', occ: '+q(x.occ):'')+' }').join(',\n')+' ] },\n';
 }
 out+='/*TK-END*/\n';
 let d=fs.readFileSync('data.js','utf8');
