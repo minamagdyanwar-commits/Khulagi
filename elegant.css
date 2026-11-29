@@ -327,3 +327,4 @@ html body .vgb{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px
 html body .vgb small{flex:0 0 100%;font-size:.74rem;color:var(--mute);font-family:var(--e-ui)}
 html body .vgb button{padding:3px 12px;border:1px solid var(--acc);border-radius:99px;background:none;color:var(--lk,var(--acc));font-family:var(--e-ui);font-size:.78rem}
 html body .vgb button.on{background:var(--acc);color:#fff}
+html body .cell.tr .mis{display:block;font-family:var(--e-ui);font-size:.72rem;color:var(--mute);border:1px dashed var(--mute);border-radius:8px;padding:2px 8px;opacity:.8}

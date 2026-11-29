@@ -920,6 +920,7 @@ function parse(txt){
     if(l.indexOf("@ ")===0){who=l.slice(2);sp=who.indexOf("الكاهن")>=0?"pr":who.indexOf("الشماس")>=0?"di":who.indexOf("الشعب")>=0?"pe":"";return}
     if(l.indexOf("t: ")===0){if(it)it.tr=l.slice(3);return}
     if(l.indexOf("T: ")===0){if(it){it.tr=l.slice(3);it.trd=1}return}
+    if(l.indexOf("h: ")===0){it={k:"p",sp:sp,ar:l.slice(3),hy:1};if(va)it.va=va;if(who){it.who=who;who=null};cur.items.push(it);return}
     if(l.indexOf("c: ")===0||l.indexOf("a: ")===0){
       var isC=l[0]==="c";
       if(!it||(isC&&it.cop!==undefined)||(!isC&&it.ar!==undefined)){it={k:"p",sp:sp};if(va)it.va=va;if(who){it.who=who;who=null};cur.items.push(it)}
@@ -1044,7 +1045,7 @@ function unitsOf(id){
     var f=u.items.filter(function(i){return i.k==="p"})[0];u.head=f?plain(f.ar||f.cop||"").split(/\s+/).slice(0,7).join(" "):"";
     var sn={pr:"الكاهن",di:"الشماس",pe:"الشعب"};var ss=[];u.sps.forEach(function(x){if(x&&ss.indexOf(sn[x])<0)ss.push(sn[x])});u.who=ss.join(" · ")});
   UC[id]=out;return out}
-function isExp(it){return it&&it.k==="p"&&!!it.ar&&!it.cop&&!it.tr&&!it.rd}
+function isExp(it){return it&&it.k==="p"&&!!it.ar&&!it.cop&&!it.tr&&!it.rd&&!it.hy}
 function expHtml(it,q,n){var nl=n?' '+ar9(n):'';var b=fnify(it.ar,q).replace(/ \/ /g,'<br>');
   if(S.ex!=="fold")return '<div class="exp"><span class="expl">شرح'+nl+'</span>'+b+'</div>';
   var lead=plain(it.ar||"").split(/\s+/).slice(0,8).join(" ");
@@ -1076,7 +1077,7 @@ function rowHtml(it,cols,isDox,st,q){
   if(it.who)h+='<div class="who">'+esc(it.who)+'</div>';
   cols.forEach(function(k){
     if(k==="ar")h+='<div class="cell ar">'+(it.ar?fnify(it.ar,q).replace(/ \/ /g,'<br>'):'')+'</div>';
-    else if(k==="tr")h+='<div class="cell tr'+(it.trd?' trd':'')+'">'+(it.tr?(q?hl(esc(it.tr),q):esc(it.tr)):(it.cop?esc(trLine(it.cop)):''))+'</div>';
+    else if(k==="tr")h+='<div class="cell tr'+(it.trd?' trd':'')+'">'+(it.tr?(q?hl(esc(it.tr),q):esc(it.tr)):(it.cop?esc(trLine(it.cop)):(it.hy?'<span class="mis">المعرّب لم يُضف بعد</span>':'')))+'</div>';
     else h+='<div class="cell cop">'+(it.cop?(q?hl(esc(it.cop),q):esc(it.cop)):'')+'</div>'});
   return h+'</div>'}
 function cnt(n){return '<span class="cnt" dir="ltr">('+String(n).replace(/\d/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[d]})+')</span>'}
