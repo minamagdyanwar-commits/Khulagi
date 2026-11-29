@@ -112,3 +112,12 @@ html[data-ui="4"][data-pg="r"] .dsheet .dgrab::after{content:"";position:absolut
 html[data-ui="4"][data-pg="r"] .dsheet:not([data-h="0"]) .dgrab{bottom:calc(106px + env(safe-area-inset-bottom))}
 html[data-ui="4"][data-pg="r"] .dsheet{z-index:21!important}
 html[data-ui="4"][data-pg="r"] #topbar{z-index:22}
+/* الفواصل: حد أيمن فعلي (لا منطقي) فيظهر بين كل عمودين حتى مع اتجاه القبطي LTR */
+html[data-ui="4"][data-pg="r"] .rd .row .cell+.cell{border-inline-start:0!important;border-left:0!important;border-right:1px solid color-mix(in srgb,var(--gd) 55%,transparent)!important}
+/* أزرار اللغات: أعلى النص (جزء من الشريط العلوي الثابت) لا أسفل الشاشة */
+html[data-ui="4"][data-pg="r"] #opts{position:static!important;inset:auto!important;width:auto!important;margin:0!important;background:var(--nv)!important;border-top:1px solid color-mix(in srgb,var(--gd) 60%,transparent);border-bottom:0}
+html[data-ui="4"][data-pg="r"] #opts label span{padding:7px 0!important}
+html[data-ui="4"][data-pg="r"] .dsheet .dgrab{bottom:calc(64px + env(safe-area-inset-bottom))!important}
+html[data-ui="4"][data-pg="r"] .dsheet .dbody{padding-bottom:14px!important}
+html[data-ui="4"][data-pg="r"] #dxfab,html[data-ui="4"][data-pg="r"] #qfs{bottom:84px!important}
+html[data-ui="4"][data-pg="r"] .rd{padding-bottom:130px!important}
