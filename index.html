@@ -1358,13 +1358,13 @@ function litTab(){
   var lit=S.lit||"bas",DT=window.KS_DATA||{},stg=DT.stages||[["الاستعداد"],["قداس الكلمة"],["قداس المؤمنين"],["القسمة والتناول"]],seen=seenGet(),l=lastGet(),lastSt=null;
   if(l&&BYID[l]&&DT.stageOf){var gm=DT.stageOf[BYID[l].group.id];if(gm&&gm[l]!==undefined)lastSt=gm[l]}
   var h='<div class="hd" style="padding:6px 14px 0">القداس</div><div class="seg">'+["bas","greg","cyr"].map(function(k){return '<button data-lt="'+k+'" class="'+(lit===k?'on':'')+'">'+LNAME[k]+'</button>'}).join("")+'</div>';
-  var P=litProg(lit);h+='<div class="lprog"><i style="width:'+P.p+'%"></i></div><p class="hint" style="margin:4px 14px 0">قداس '+LNAME[lit]+' — '+ar9(P.d)+' من '+ar9(P.n)+' فقرة مقروءة</p><div class="tl">';
-  stg.forEach(function(sg,i){var secs=stageSecs(lit,i),n=secs.length,done=secs.filter(function(x){return seen[x.id]}).length,first=secs.filter(function(x){return !seen[x.id]})[0]||secs[0],cls=n&&done===n?'dn':(lastSt===i?'cur':''),open=lastSt===i||(lastSt===null&&i===0);
-    var own=secs.filter(function(x){return x.group.id===lit||BYID[x.id].group.id===lit}).length;
-    h+='<details class="st '+cls+'"'+(open?' open':'')+'><summary><b>'+esc(sg[0])+'</b><small>'+(n?(cls==='cur'?'أنت هنا · ':'')+ar9(done)+' من '+ar9(n)+(cls==='dn'?' ✓':''):'—')+'</small></summary>'+
-     (sg[1]?'<div class="stsub">'+esc(sg[1])+'</div>':'')+'<div class="stl">'+secs.map(function(x){var b=BYID[x.id],sh=b.group.id!==lit;return '<button data-nav="#/s/'+x.id+'" class="'+(seen[x.id]?'rd':'')+'"><span>'+esc(x.title)+'</span>'+(sh?'<em>مشترك · '+LNAME[b.group.id]+'</em>':'<em class="own">خاص</em>')+'</button>'}).join("")+(n?'':'<p class="hint">لا توجد فقرات</p>')+'</div></details>'});
+  var P=litProg(lit);h+='<div class="lprog"><i style="width:'+P.p+'%"></i></div><p class="hint" style="margin:4px 14px 0">قداس '+LNAME[lit]+' بترتيبه الكامل — '+ar9(P.d)+' من '+ar9(P.n)+' فقرة مقروءة. تفتح أي فقرة من هنا فتبقى داخل القداس: السابق والتالي والفهرس كلها للقداس.</p>';
+  var fx=dxd().lists.filter(function(x){return x.id==="fx-today"})[0],ids=fx?fx.items.filter(function(i){return BYID[i]&&BYID[i].has}):[],lastH="",n=0;
+  h+='<div class="mlist">';
+  ids.forEach(function(id){var g=plGroupOf(id);if(g!==lastH){h+='<div class="mh">'+esc(g)+'</div>';lastH=g}n++;var cur=l===id;h+='<button class="mr'+(seen[id]?' dn':'')+(cur?' cur':'')+'" data-mgo="'+id+'"><i>'+ar9(n)+'</i><span>'+esc(BYID[id].title)+'</span><u>'+(cur?'●':(seen[id]?'✓':'‹'))+'</u></button>'});
+  h+='</div>';
   /* مقارنة بين القداسات الثلاثة */
-  h+='</div><div class="hsh" style="margin:16px 14px 0"><b>مقارنة القداسات</b><small>الخاص بكل قداس، والباقي مشترك</small></div><div class="cmpt"><div class="r h"><i></i>'+["bas","greg","cyr"].map(function(k){return '<b>'+LNAME[k]+'</b>'}).join("")+'</div>'+
+  h+='<div class="hsh" style="margin:16px 14px 0"><b>مقارنة القداسات</b><small>الخاص بكل قداس، والباقي مشترك</small></div><div class="cmpt"><div class="r h"><i></i>'+["bas","greg","cyr"].map(function(k){return '<b>'+LNAME[k]+'</b>'}).join("")+'</div>'+
    stg.map(function(sg,i){return '<div class="r"><i>'+esc(sg[0])+'</i>'+["bas","greg","cyr"].map(function(k){var a=stageSecs(k,i),o=a.filter(function(x){return BYID[x.id].group.id===k}).length;return '<span class="'+(k===lit?'on':'')+'">'+ar9(o)+' خاص'+(a.length>o?' <small>+'+ar9(a.length-o)+' مشترك</small>':'')+'</span>'}).join("")+'</div>'}).join("")+'</div>';
   h+='<button class="tdstart" data-nav="#/pre">ابدأ القداس ‹</button><button class="tdalt" data-nav="#/g/'+lit+'">كل أقسام «'+LNAME[lit]+'» ‹</button>'+bnav('lit');
   app.innerHTML=h;window.scrollTo(0,0)}
@@ -1538,7 +1538,10 @@ function litView(){
   ["bas","greg","cyr"].forEach(function(id){var g=D.groups.filter(function(x){return x.id===id})[0];if(!g)return;
     h+='<button class="card big" data-nav="#/g/'+id+'"><span class="ic">⛪</span><b>'+esc(g.title)+'</b><small>'+g.sections.length+' قسمًا</small></button>'});
   app.innerHTML=h+'</div>';window.scrollTo(0,0)}
-var PL=false;
+var PL=false;try{PL=sessionStorage.getItem('khulagi.pl')==='1'}catch(e){}
+function mret(){try{return sessionStorage.getItem('khulagi.mr')||''}catch(e){return ''}}
+function setMret(v){try{if(v)sessionStorage.setItem('khulagi.mr',v);else sessionStorage.removeItem('khulagi.mr')}catch(e){}}
+function retBar(){var r=mret();if(!r||!BYID[r]||PL)return '';return '<div class="retb"><button data-resume="'+r+'">↩ العودة إلى القداس · <b>'+esc(shortN(BYID[r].title,24))+'</b></button><button data-retx="1" aria-label="إخفاء">×</button></div>'}
 function dxw(d){try{localStorage.setItem("khulagi.dxlists",JSON.stringify(d))}catch(e){}}
 /* ===== القداس الكامل: من رفع بخور العشية إلى نهاية القداس بترتيب اليوم ===== */
 var RDG={id:"rdg",title:"قراءات اليوم",sections:[]},RDDONE=false;
@@ -1655,10 +1658,11 @@ var HYMNS=[
  {n:"ليلويا إي إيه إيخون",al:["ليلويا إي إيه إيخون","ليلويا إي إيه إي","إي إيه إي"],id:"bas-dawra",m:"ⲉⲓⲉⲓ ⲉϩⲟⲩⲛ",vg:["dawra","lent"],d:"«أدخل إلى مذبح الله» (الصوم الكبير ونينوى) — داخل «دورة الحمل»"},
  {n:"چيه آك إي",al:["چيه آك إي","جيه آك إي"],id:"bas-paul",m:"ϯⲉⲛⲟⲩⲱϣⲧ",d:"«نسجد لك أيها المسيح… لأنك أتيت (آك إي)» — داخل «سر البولس»"}];
 function orderBar(id){
+  var rb=retBar();
   var l=dxc(),ok=function(x){return BYID[x]&&BYID[x].has},a=dxl().filter(ok),i=a.indexOf(id),msg="",btn="";
   if(PL&&i>=0){msg="في ترتيب «"+l.name+"» — الفقرة "+ar9(i+1)+" من "+ar9(a.length);btn='<button data-plopen="1">فهرس القائمة</button>'}
   else{var d=dxd(),t=d.lists.filter(function(x){return x.id==="fx-today"})[0];if(t){var b=t.items.filter(ok),j=b.indexOf(id);if(j>=0){msg="هذه الفقرة في ترتيب القداس («"+t.name+"») — "+ar9(j+1)+" من "+ar9(b.length);btn='<button data-plstart="fx-today">اقرأ بالترتيب</button>'}}}
-  return (msg?'<div class="ordb"><span>'+esc(msg)+'</span>'+btn+'</div>':'')}
+  return rb+(msg?'<div class="ordb"><span>'+esc(msg)+'</span>'+btn+'</div>':'')}
 function partsOf(id){var o=[];HYMNS.forEach(function(x,i){if(x.id===id)o.push(i)});return o}
 function partsBar(id,cols){var a=partsOf(id);if(!a.length)return '';return '<div class="prts"><small>أجزاء في هذا القسم:</small>'+a.map(function(i){return '<button data-hymn="'+i+'">'+esc(HYMNS[i].n)+'</button>'}).join("")+'</div>'}
 function hymnIdx(name){var n=norm(name);for(var i=0;i<HYMNS.length;i++){if(HYMNS[i].al.some(function(a){return norm(a)===n}))return i}return -1}
@@ -1804,7 +1808,7 @@ function groupView(gid){
   var g=D.groups.filter(function(x){return x.id===gid})[0];if(!g)return home();
   var fk=fKey();if(fk)g=Object.assign({},g,{sections:g.sections.filter(function(x){return secOk(x,g.id,fk)})});
   ctl(false);document.title=g.title+" — الخولاجي";
-  var h='<div class="gh"><h2>'+(g.id==="dox"?'أكسيوس وأكسية':esc(g.title))+'</h2>'+(g.id==="dox"?'<p class="gsub">ذكصولوجيات القديسين والشهداء: اختر الحرف الأول من الاسم ثم القديس. وإن لم تجد اسمه فاختر «قوالب» لصيغة عامة تصلح لأي قديس أو قديسة أو شهيد.</p>':'')+'</div>'+ctxBar();
+  var h='<div class="gh"><h2>'+(g.id==="dox"?'أكسيوس وأكسية':esc(g.title))+'</h2>'+(g.id==="dox"?'<p class="gsub">ذكصولوجيات القديسين والشهداء: اختر الحرف الأول من الاسم ثم القديس. وإن لم تجد اسمه فاختر «قوالب» لصيغة عامة تصلح لأي قديس أو قديسة أو شهيد.</p>':'')+'</div>'+retBar()+ctxBar();
   if(fk&&!g.sections.length){app.innerHTML=h+'<div class="empty"><b>لا يوجد في هذا القسم ما يخص التصفية الحالية</b>غيّر الموسم أو ألغِ التصفية من الأعلى.</div>'+bnav('');window.scrollTo(0,0);return}
   var cur=LET[gid]||"";
   h+='<div class="dxbar"><button class="pri" data-nav="#/dxlist">القائمة: '+esc(shortN(dxc().name,18))+' · '+ar9(dxl().length)+'</button></div>';
@@ -1894,7 +1898,7 @@ function route(){
   else if(h==="post")postView();
   else if(h.indexOf("g/")===0)groupView(h.slice(2));
   else home();
-  if(h.indexOf("s/")!==0&&!DM)PL=false;
+  if(h.indexOf("s/")!==0&&!DM)PL=false;try{sessionStorage.setItem("khulagi.pl",PL?"1":"")}catch(e){}
   if(h!==""&&h!=="/")document.documentElement.classList.remove("sheet-open");
   if(h.indexOf("s/")===0)sessAdd(h.slice(2).split("?")[0]);
   dxFab();dmBar();tbh();setTimeout(tbh,300)
@@ -1931,7 +1935,9 @@ app.addEventListener("click",function(e){
   var us1=e.target.closest("[data-ustep]");if(us1&&!us1.disabled){var pp=stepPos(parseInt(us1.getAttribute("data-ustep"),10));if(pp){goPos(pp);window.scrollTo(0,0)}return}
   if(e.target.closest("[data-plopen]")){openIdx();return}
   var pst=e.target.closest("[data-plstart]");if(pst){var d12=dxd();d12.cur=pst.getAttribute("data-plstart");dxw(d12);PL=true;reader(CUR.id,undefined,CUR.u);return}
-  var rsm=e.target.closest("[data-resume]");if(rsm){var rid=rsm.getAttribute("data-resume"),d0=dxd(),t0=d0.lists.filter(function(x){return x.id==="fx-today"})[0];if(t0&&t0.items.indexOf(rid)>=0){d0.cur="fx-today";dxw(d0);PL=true}location.hash="#/s/"+rid;return}
+  var mg=e.target.closest("[data-mgo]");if(mg){var dm0=dxd();dm0.cur="fx-today";dxw(dm0);PL=true;setMret("");location.hash="#/s/"+mg.getAttribute("data-mgo");return}
+  var rx=e.target.closest("[data-retx]");if(rx){setMret("");route();return}
+  var rsm=e.target.closest("[data-resume]");if(rsm){setMret("");var rid=rsm.getAttribute("data-resume"),d0=dxd(),t0=d0.lists.filter(function(x){return x.id==="fx-today"})[0];if(t0&&t0.items.indexOf(rid)>=0){d0.cur="fx-today";dxw(d0);PL=true}location.hash="#/s/"+rid;return}
   var stb=e.target.closest("[data-stab]");if(stb){var q0=stb.getAttribute("data-stab").split("|");SES[q0[0]].tab=q0[1];seasonList(q0[0]);return}
   var ssb=e.target.closest("[data-sstart]");if(ssb){var sk=ssb.getAttribute("data-sstart"),S1=SEAS.filter(function(x){return x[0]===sk})[0],ids=seasonSecs(sk).filter(function(i){return i.x.has}).sort(function(a,b){var o={mass:0,incense:1,tawzi:2,dox:3};return (o[a.part]-o[b.part])||(a.x.page||0)-(b.x.page||0)}).map(function(i){return i.x.id});
     if(!ids.length){toast("لا توجد قطع جاهزة في هذا الموسم بعد");return}
@@ -2064,7 +2070,7 @@ function ixGroup(){
 var IXSN={raf:"البخور",canons:"القوانين",bas:"باسيلي",greg:"غريغوري",cyr:"كيرلسي",qisam:"القسمة",misc:"متنوعة",dox:"ذكصولوجيات",tawzi:"التوزيع",bless:"التبريك",taqs:"الطقس",app:"الملحق"};
 function plGroupOf(id){if(/^rd-/.test(id))return "قراءات اليوم";var b=BYID[id],g=b&&b.group&&b.group.id;if(g==='raf')return "رفع البخور";if(g==='dox')return "ذكصولوجيات";if(g==='tawzi')return "ألحان التوزيع";var m=(window.KS_DATA&&KS_DATA.stageOf&&KS_DATA.stageOf[g])||{},st=m[id];var N=(window.KS_DATA&&KS_DATA.stages)||[];if(st!==undefined&&N[st])return N[st][0];return b&&b.group?b.group.title:""}
 function plIdxHtml(){var l=dxc(),a=dxl().filter(function(x){return BYID[x]&&BYID[x].has}),seen=seenGet(),cur=CUR.id;
-  var h='<div class="ixh"><b>'+esc(l.name)+'</b><span><button data-ixc="1" aria-label="إغلاق">✕</button></span></div><div class="ixm"><span>'+ar9(a.length)+' قسمًا بالترتيب</span><span class="ixmb"><button data-plmore="1">قوائمي ‹</button></span></div><div id="ixl" class="plx">',last="";
+  var h='<div class="ixh"><b>'+esc(l.name)+'</b><span><button data-ixc="1" aria-label="إغلاق">✕</button></span></div><div class="ixqj" aria-label="روابط سريعة"><button class="on"><i>⛪</i><span>القداس الحالي</span></button>'+[["الذكصولوجيات","#/g/dox","🌟"],["التوزيع","#/g/tawzi","🎶"],["المردات","#/g/mrd","📜"],["القراءات","#/read","📖"],["المكتبة","#/lib","📚"],["الرئيسية","#/","⌂"]].map(function(x){return '<button data-plout="'+x[1]+'"><i>'+x[2]+'</i><span>'+x[0]+'</span></button>'}).join("")+'</div><div class="ixm"><span>'+ar9(a.length)+' قسمًا بالترتيب</span><span class="ixmb"><button data-plmore="1">قوائمي ‹</button></span></div><div id="ixl" class="plx">',last="";
   a.forEach(function(id){var g=plGroupOf(id);if(g!==last){h+='<div class="plh">'+esc(g)+'</div>';last=g}
     h+='<button class="isec'+(id===cur?' cur':'')+(seen[id]?' dn':'')+'" data-plgo="'+id+'"><span>'+esc(BYID[id].title)+'</span>'+(seen[id]?'<small>✓</small>':'')+'</button>';
     partsOf(id).forEach(function(i){h+='<button class="isec sub" data-hymn="'+i+'"><span>↳ '+esc(HYMNS[i].n)+'</span></button>'})});
@@ -2111,6 +2117,7 @@ document.addEventListener("click",function(e){
   if(e.target.closest("#idxh")){openIdx();return}
   if(!ix.contains(e.target))return;
   var g=e.target.closest("[data-ig]");if(g){var k=g.getAttribute("data-ig");IXO[k]=!(g.parentNode.classList.contains("open"));g.parentNode.classList.toggle("open",IXO[k]);return}
+  var plo=e.target.closest("[data-plout]");if(plo){setMret(CUR.id||"");PL=false;closeIdx();location.hash=plo.getAttribute("data-plout");return}
   var igg=e.target.closest("[data-igg]");if(igg){closeIdx();location.hash="#/g/"+igg.getAttribute("data-igg");return}
             if(e.target.closest("[data-plmore]")){var d11=dxd();DXSEL=d11.cur;DXO.__edit=true;closeIdx();location.hash="#/dxlist";return}
   var pgo=e.target.closest("[data-plgo]");if(pgo){var pid=pgo.getAttribute("data-plgo");closeIdx();usave(pid,0);location.hash="#/s/"+pid;return}

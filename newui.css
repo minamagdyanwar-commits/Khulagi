@@ -206,3 +206,15 @@ html[data-pg="r"] .rd.rdz{border:1px solid color-mix(in srgb,var(--acc) 30%,tran
 html[data-pg="r"] .rd.rdz .row{margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important}
 html[data-pg="r"] .rd.rdz .row.za{background:var(--card)!important}
 html[data-pg="r"] .rd.rdz .row.zb{background:color-mix(in srgb,var(--acc) 15%,var(--card))!important}
+/* قائمة القداس الكاملة وشريط العودة للقداس */
+html body .mlist{margin:8px var(--e-g,14px) 0}
+html body .mlist .mh{margin:18px 0 4px;padding:6px 10px;border-radius:10px;background:color-mix(in srgb,var(--acc) 12%,transparent);color:var(--acc);font:700 .85rem var(--e-ui)}
+html body .mlist .mr{display:flex;align-items:center;gap:10px;width:100%;padding:12px 4px;border:0;border-bottom:1px solid var(--e-line);background:none;color:var(--ink);text-align:start;font:inherit}
+html body .mlist .mr i{flex:none;width:26px;text-align:center;font-style:normal;color:var(--mute);font-size:.78rem}
+html body .mlist .mr span{flex:1;line-height:1.5}
+html body .mlist .mr u{text-decoration:none;color:var(--mute)}
+html body .mlist .mr.dn span{opacity:.55}html body .mlist .mr.dn u{color:#2fa36b}
+html body .mlist .mr.cur{background:color-mix(in srgb,var(--acc) 12%,transparent);border-radius:12px;padding-inline:10px}html body .mlist .mr.cur u{color:var(--acc)}
+html body .retb{display:flex;gap:6px;margin:8px var(--e-g,14px) 0}
+html body .retb button:first-child{flex:1;text-align:start;border:1px solid var(--acc);background:color-mix(in srgb,var(--acc) 10%,var(--card));color:var(--acc);border-radius:14px;padding:9px 14px;font:700 .88rem var(--e-ui)}
+html body .retb button:last-child{flex:none;width:40px;border:1px solid var(--e-line);background:var(--card);color:var(--mute);border-radius:14px;font-size:1.3rem}
