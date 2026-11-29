@@ -175,21 +175,3 @@ details.st summary small{margin-inline-start:auto}
 .stl button.rd span{opacity:.55}.stl button em{font-style:normal;font-size:11px;opacity:.6;white-space:nowrap}.stl button em.own{color:var(--ac,#8a6a1f);opacity:1}
 .cmpt{margin:8px 14px 0;font-size:12.5px}.cmpt .r{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:4px;padding:7px 0;border-top:1px solid rgba(128,128,128,.2);align-items:center}
 .cmpt .r.h{border:0;font-weight:700}.cmpt i{font-style:normal;font-weight:600}.cmpt span.on{color:var(--ac,#8a6a1f);font-weight:700}.cmpt small{display:block;opacity:.6;font-weight:400}
-/* ===== تخطيط الشاشات العريضة (حاسوب/لوحي): شريط جانبي بدل الشريط السفلي ===== */
-@media (min-width:900px){
- html body{padding-right:96px}
- html body .bnav{inset:0 0 0 auto;width:96px;max-width:none;height:100vh;margin:0;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:8px;padding:84px 8px 16px;border:0;border-inline-start:1px solid var(--e-line);border-top:0;box-shadow:none;z-index:40}
- html body .bnav button{padding:10px 0;font-size:.78rem}
- html body .bnav button b{display:grid;place-items:center;margin:0 auto 3px}
- html body .bnav button.on b{padding:4px 14px}
- html body .bnav button{display:flex;flex-direction:column;align-items:center}
- html body .bnav::before{content:"✝";position:absolute;top:22px;inset-inline:0;text-align:center;font-size:30px;color:var(--acc);opacity:.85}
- html body main{max-width:1120px;padding-bottom:40px}
- html body .doors,html body .seasons{grid-template-columns:repeat(3,1fr)}
- html body .dsheet,html body .tsheet{inset-inline:0 96px;max-width:1000px}
- html body .sheet,html body .toast{margin-right:96px}
- html body #selw{right:auto}
- html body .cmpt{max-width:760px}
- html body .tdstart,html body .tdalt{max-width:420px;margin-inline:var(--e-g)}
-}
-@media (min-width:1300px){html body .doors,html body .seasons{grid-template-columns:repeat(4,1fr)}}
