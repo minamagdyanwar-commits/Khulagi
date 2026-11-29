@@ -201,22 +201,8 @@ html body .ctxb button b{font-size:.92rem;color:var(--acc);white-space:nowrap;ov
 html body .ctxb button.x{flex:none;width:44px;align-items:center;justify-content:center;color:var(--rub);font-size:1.6rem;line-height:1;background:color-mix(in srgb,var(--rub) 10%,var(--card))}
 html body .sheet .sec.cur{background:color-mix(in srgb,var(--acc) 14%,transparent)}
 
-/* الذكصولوجيات: كل ربع بخلفية مغايرة، وكل سطر بثلاث لغات في صف واحد متحاذٍ */
-html[data-pg="r"] .rd .row.dxq{display:block;padding:4px 0;margin:10px 0;border-radius:14px;overflow:hidden}
-html[data-pg="r"] .rd .row.dxq .dql{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));border-bottom:1px dotted color-mix(in srgb,var(--ink) 22%,transparent)}
-html[data-pg="r"] .rd .row.dxq .dql:last-child{border-bottom:0}
-html[data-pg="r"] .rd .row.dxq .dql .cell{padding:6px 10px;border-inline-start:1px solid color-mix(in srgb,var(--ink) 14%,transparent)}
-html[data-pg="r"] .rd .row.dxq .dql .cell:first-child{border-inline-start:0}
-html[data-pg="r"] .rd .row.dxq .dql .cell.ar{line-height:1.7}
-html[data-pg="r"] .rd .row.dxq .dql .cell{border-radius:0!important;background:none!important;box-shadow:none!important;border-top:0!important;border-bottom:0!important;margin:0!important}
-html[data-pg="r"] .rd .row.dxq.za{background:color-mix(in srgb,var(--card) 100%,#fff 0%)!important}
-html[data-pg="r"] .rd .row.dxq.zb{background:color-mix(in srgb,var(--acc) 22%,var(--card))!important}
-html[data-pg="r"] .rd .row.dxq{border:1px solid color-mix(in srgb,var(--acc) 30%,transparent)!important}
 /* الذكصولوجيات وأرباع الناقوس: صندوق واحد، والتمييز بين الأرباع بالخلفية المتناوبة فقط */
 html[data-pg="r"] .rd.rdz{border:1px solid color-mix(in srgb,var(--acc) 30%,transparent);border-radius:16px;overflow:hidden;margin:10px 12px!important;padding:0!important;background:var(--card)}
 html[data-pg="r"] .rd.rdz .row{margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important}
-html[data-pg="r"] .rd.rdz .row.dxq{margin:0!important;padding:0;border:0!important;border-radius:0}
-html[data-pg="r"] .rd.rdz .row.dxq .dql{border-bottom:1px dotted color-mix(in srgb,var(--ink) 16%,transparent)}
-html[data-pg="r"] .rd.rdz .row.dxq:last-child .dql:last-child{border-bottom:0}
 html[data-pg="r"] .rd.rdz .row.za{background:var(--card)!important}
 html[data-pg="r"] .rd.rdz .row.zb{background:color-mix(in srgb,var(--acc) 15%,var(--card))!important}
