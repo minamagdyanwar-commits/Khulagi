@@ -1404,6 +1404,11 @@ function litTab(){
   ctl(false);document.title="القداس — الخولاجي";
   var lit=S.lit||"bas",DT=window.KS_DATA||{},stg=DT.stages||[["الاستعداد"],["قداس الكلمة"],["قداس المؤمنين"],["القسمة والتناول"]],seen=seenGet(),l=lastGet(),lastSt=null;
   if(l&&BYID[l]&&DT.stageOf){var gm=DT.stageOf[BYID[l].group.id];if(gm&&gm[l]!==undefined)lastSt=gm[l]}
+  if(S.ui==="3"){var P3=litProg(lit),n3=0,ri3=resumeInfo(),h3='<div class="m3"><div class="m3h"><h1>القداس</h1><div class="seg">'+["bas","greg","cyr"].map(function(k){return '<button data-lt="'+k+'" class="'+(lit===k?'on':'')+'">'+LNAME[k]+'</button>'}).join("")+'</div><div class="m3p"><i style="width:'+P3.p+'%"></i></div><small>'+ar9(P3.d)+' من '+ar9(P3.n)+' فقرة</small></div><div class="m3l">';
+    stg.forEach(function(sg,i){var secs=stageSecs(lit,i);if(!secs.length)return;h3+='<div class="m3s"><b>'+ar9(i+1)+'</b><span>'+esc(sg[0])+'</span><small>'+esc(sg[1]||'')+'</small></div>';
+      secs.forEach(function(x){n3++;var b=BYID[x.id],cur=l===x.id;h3+='<button class="m3r'+(seen[x.id]?' dn':'')+(cur?' cur':'')+'" data-nav="#/s/'+x.id+'"><i>'+ar9(n3)+'</i><span>'+esc(x.title)+(b.group.id!==lit?'<em>مشترك</em>':'')+'</span><u>'+(cur?'●':(seen[x.id]?'✓':'‹'))+'</u></button>'})});
+    h3+='</div><div class="m3f"><button class="p" '+(ri3&&ri3.id&&l&&BYID[l]?'data-resume="'+ri3.id+'"':'data-nav="#/pre"')+'>'+(l&&BYID[l]?'تابع من «'+esc(shortN(BYID[l].title,18))+'»':'ابدأ القداس')+'</button><button data-nav="#/compare">مقارنة</button></div></div>'+bnav('lit');
+    app.innerHTML=h3;window.scrollTo(0,0);return}
   var h='<div class="hd" style="padding:6px 14px 0">القداس</div><div class="seg">'+["bas","greg","cyr"].map(function(k){return '<button data-lt="'+k+'" class="'+(lit===k?'on':'')+'">'+LNAME[k]+'</button>'}).join("")+'</div>';
   var P=litProg(lit);h+='<div class="lprog"><i style="width:'+P.p+'%"></i></div><p class="hint" style="margin:4px 14px 0">قداس '+LNAME[lit]+' — '+ar9(P.d)+' من '+ar9(P.n)+' فقرة مقروءة</p><div class="tl">';
   stg.forEach(function(sg,i){var secs=stageSecs(lit,i),n=secs.length,done=secs.filter(function(x){return seen[x.id]}).length,first=secs.filter(function(x){return !seen[x.id]})[0]||secs[0],cls=n&&done===n?'dn':(lastSt===i?'cur':''),open=lastSt===i||(lastSt===null&&i===0);
