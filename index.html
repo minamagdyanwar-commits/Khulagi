@@ -914,7 +914,7 @@ function spInfer(t){var n=String(t).replace(/[\u064b-\u065f\u0670\u0640]/g,"").r
   while((m=re.exec(n)))w=m[1];
   if(!w)return "";return w==="الشماس"||w==="الشمامسه"?"di":w==="الشعب"?"pe":"pr"}
 /* المتكلم الافتراضي حسب نوع القسم حين لا يُذكر: صلوات الكاهن في القداسات، وألحان الشعب في المردات */
-function defSp(id){var g=BYID[id]&&BYID[id].group,gid=g?g.id:"";if(/^(raf|bas|greg|cyr|qisam|misc|bless|canons)$/.test(gid))return "pr";if(/^(dox|tawzi|mrd|arb|tmj|o[a-z])$/.test(gid))return "pe";return ""}
+function defSp(id){var g=BYID[id]&&BYID[id].group,gid=g?g.id:"";if(/^(raf|bas|greg|cyr|qisam|misc|bless|canons)$/.test(gid))return "pr";if(/^(tawzi|mrd|arb|tmj|o[a-z])$/.test(gid))return "pe";return ""}
 function parse(txt){
   var cur=null,mode=0,who=null,it=null,sp="",va="",ptr="",ptrd=0,dsp="";
   txt.split("\n").forEach(function(l){
@@ -953,7 +953,8 @@ function groupTurns(){
       ["ar","tr","cop"].forEach(function(t){var cells=run.map(function(r){return r.querySelector(":scope>.cell."+t)}).filter(Boolean);if(!cells.length)return;var c=document.createElement("div");c.className=cells[0].className;c.innerHTML=cells.map(function(x){return x.innerHTML}).join(" ");if(cells.some(function(x){return x.classList.contains("trd")}))c.classList.add("trd");nr.appendChild(c)});
       run[0].parentNode.insertBefore(nr,run[0]);run.forEach(function(r){r.parentNode.removeChild(r)})}run=[]}
     [].slice.call(rd.children).forEach(function(el){
-      if(el.classList&&el.classList.contains("row")){var m=el.className.match(/sp-(\w+)/),sp=m?m[1]:"",hw=!!el.querySelector(":scope>.who");
+      if(el.classList&&el.classList.contains("row")&&(el.classList.contains("dxq")||el.classList.contains("za")||el.classList.contains("zb"))){merge();cs=null}
+      else if(el.classList&&el.classList.contains("row")){var m=el.className.match(/sp-(\w+)/),sp=m?m[1]:"",hw=!!el.querySelector(":scope>.who");
         if(run.length&&(sp!==cs||hw))merge();run.push(el);cs=sp}
       else{merge();cs=null}});
     merge()})}
@@ -1094,6 +1095,10 @@ function rowHtml(it,cols,isDox,st,q){
   if(st.vs&&it.k==="p"&&it.ar&&!it.cop&&!it.tr&&S.ar)return verseHtml(it,st,q);
   if(isExp(it)){st.ex=(st.ex||0)+1;if(st.dr)return '<button class="exm" data-ut="e" data-exn="'+st.ex+'" aria-label="شرح '+ar9(st.ex)+' في الدرج السفلي">📝 شرح '+ar9(st.ex)+'</button>';return expHtml(it,q,st.ex)}
   var zc="";if(isDox&&!it.sp){zc=(st.alt++%2)?' zb':' za'}
+  if(isDox&&!it.sp&&it.ar){var spl=function(t){return t?String(t).split(/\s*:\s+(?=\S)/):[]},al=it.ar.split(" / "),n=al.length,tl=spl(it.tr||(it.cop?trLine(it.cop):"")),cl=spl(it.cop||"");
+    if(n>1&&(cols.indexOf("tr")<0||tl.length===n)&&(cols.indexOf("cop")<0||cl.length===n)){var h2='<div class="row dxq'+zc+'">';
+      for(var i=0;i<n;i++){h2+='<div class="dql">'+cols.map(function(k){return k==="ar"?'<div class="cell ar">'+fnify(al[i],q)+'</div>':k==="tr"?'<div class="cell tr'+(it.trd?' trd':'')+'">'+(q?hl(esc(tl[i]||""),q):esc(tl[i]||""))+'</div>':'<div class="cell cop">'+(q?hl(esc(cl[i]||""),q):esc(cl[i]||""))+'</div>'}).join("")+'</div>'}
+      return h2+'</div>'}}
   var h='<div class="row'+(it.sp?' sp-'+it.sp:'')+zc+'">';
   if(it.who)h+='<div class="who">'+esc(it.who)+'</div>';
   cols.forEach(function(k){
@@ -1673,7 +1678,7 @@ function hymnsView(){
   HYMNS.forEach(function(x,i){var b=BYID[x.id];h+='<button class="sec" data-hymn="'+i+'"><span>'+esc(x.n)+'<small>'+esc(x.d)+'</small></span><span class="pn">‹</span></button>'});
   app.innerHTML=h+'</div>'+bnav('lib');window.scrollTo(0,0)}
 function dxRows(x,own){var a=x.items.filter(function(id){return BYID[id]});if(!a.length)return '<div class="empty"><b>القائمة فارغة</b>أضف أقساما من مربع البحث أعلاه.</div>';
-  return '<div class="dxl">'+a.map(function(id,i){return '<div class="dxi"><span class="n">'+ar9(i+1)+'</span><button class="go" data-lid="'+x.id+'" data-dxgo="'+id+'">'+esc(BYID[id].title)+'<small>'+esc(BYID[id].group.title)+'</small></button>'+(own?'<button class="mv" data-lid="'+x.id+'" data-dxmv="'+id+'" data-d="-1" '+(i?'':'disabled')+' aria-label="أعلى">▲</button><button class="mv" data-lid="'+x.id+'" data-dxmv="'+id+'" data-d="1" '+(i<a.length-1?'':'disabled')+' aria-label="أسفل">▼</button><button class="mv" data-lid="'+x.id+'" data-dxdel="'+id+'" aria-label="حذف">✕</button>':'')+'</div>'}).join("")+'</div>'}
+  return '<div class="dql">'+a.map(function(id,i){return '<div class="dxi"><span class="n">'+ar9(i+1)+'</span><button class="go" data-lid="'+x.id+'" data-dxgo="'+id+'">'+esc(BYID[id].title)+'<small>'+esc(BYID[id].group.title)+'</small></button>'+(own?'<button class="mv" data-lid="'+x.id+'" data-dxmv="'+id+'" data-d="-1" '+(i?'':'disabled')+' aria-label="أعلى">▲</button><button class="mv" data-lid="'+x.id+'" data-dxmv="'+id+'" data-d="1" '+(i<a.length-1?'':'disabled')+' aria-label="أسفل">▼</button><button class="mv" data-lid="'+x.id+'" data-dxdel="'+id+'" aria-label="حذف">✕</button>':'')+'</div>'}).join("")+'</div>'}
 function dxEditHtml(d,pr){
   var opts='<optgroup label="القوائم الجاهزة">'+d.lists.filter(function(x){return x.fixed}).map(function(x){return '<option value="'+x.id+'"'+(DXSEL===x.id?' selected':'')+'>'+esc(x.name)+'</option>'}).join("")+pr.map(function(x){return '<option value="pre:'+x.k+'"'+(DXSEL==="pre:"+x.k?' selected':'')+'>'+esc(x.n)+'</option>'}).join("")+'</optgroup><optgroup label="قوائمي الخاصة">'+d.lists.filter(function(x){return !x.fixed}).map(function(x){return '<option value="'+x.id+'"'+(DXSEL===x.id?' selected':'')+'>'+esc(x.name)+'</option>'}).join("")+'</optgroup>';
   var h='<select id="dxsel" aria-label="اختر القائمة"><option value="">— اختر قائمة لتعديلها أو نسخها —</option>'+opts+'</select>';

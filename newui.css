@@ -78,7 +78,8 @@ html[data-pg="r"] .vgb button.on{background:#a67a1b;border-color:#a67a1b;color:#
 /* بطاقات النص */
 html[data-pg="r"] .rd{padding:6px var(--e-g) 0}
 html[data-pg="r"] .rd .row{background:var(--card);border:1px solid var(--e-line);border-radius:16px;margin:0 0 10px;padding:6px 4px;overflow:hidden}
-html[data-pg="r"] .rd .row.za,html[data-pg="r"] .rd .row.zb{background:var(--card)}
+html[data-pg="r"] .rd .row.za{background:var(--card)}
+html[data-pg="r"] .rd .row.zb{background:color-mix(in srgb,var(--acc) 13%,var(--card))}
 html[data-pg="r"] .rd .row .who{font-size:.74rem;font-weight:700;letter-spacing:.02em;padding:6px 10px 0;text-align:right;color:var(--acc)}
 html[data-pg="r"] .rd .row.sp-pr{border-inline-start:4px solid #c9a14a}
 html[data-pg="r"] .rd .row.sp-di{border-inline-start:4px solid #5b8fd6}
@@ -199,3 +200,15 @@ html body .ctxb button small{font-size:.66rem;color:var(--mute)}
 html body .ctxb button b{font-size:.92rem;color:var(--acc);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 html body .ctxb button.x{flex:none;width:44px;align-items:center;justify-content:center;color:var(--rub);font-size:1.6rem;line-height:1;background:color-mix(in srgb,var(--rub) 10%,var(--card))}
 html body .sheet .sec.cur{background:color-mix(in srgb,var(--acc) 14%,transparent)}
+
+/* الذكصولوجيات: كل ربع بخلفية مغايرة، وكل سطر بثلاث لغات في صف واحد متحاذٍ */
+html[data-pg="r"] .rd .row.dxq{display:block;padding:4px 0;margin:10px 0;border-radius:14px;overflow:hidden}
+html[data-pg="r"] .rd .row.dxq .dql{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));border-bottom:1px dotted color-mix(in srgb,var(--ink) 22%,transparent)}
+html[data-pg="r"] .rd .row.dxq .dql:last-child{border-bottom:0}
+html[data-pg="r"] .rd .row.dxq .dql .cell{padding:6px 10px;border-inline-start:1px solid color-mix(in srgb,var(--ink) 14%,transparent)}
+html[data-pg="r"] .rd .row.dxq .dql .cell:first-child{border-inline-start:0}
+html[data-pg="r"] .rd .row.dxq .dql .cell.ar{line-height:1.7}
+html[data-pg="r"] .rd .row.dxq .dql .cell{border-radius:0!important;background:none!important;box-shadow:none!important;border-top:0!important;border-bottom:0!important;margin:0!important}
+html[data-pg="r"] .rd .row.dxq.za{background:color-mix(in srgb,var(--card) 100%,#fff 0%)!important}
+html[data-pg="r"] .rd .row.dxq.zb{background:color-mix(in srgb,var(--acc) 22%,var(--card))!important}
+html[data-pg="r"] .rd .row.dxq{border:1px solid color-mix(in srgb,var(--acc) 30%,transparent)!important}
