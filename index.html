@@ -1413,6 +1413,12 @@ function todayView(){
    '<div class="hsc"><button data-nav="#/g/dox">ذكصولوجيات</button><button data-nav="#/g/mrd">مردات</button><button data-nav="#/g/arb">أرباع الناقوس</button><button data-nav="#/g/tmj">تمجيدات</button><button data-nav="#/g/raf">رفع البخور</button><button data-nav="#/read">القراءات</button></div>'+
    '</div>'+bnav('home');
   app.innerHTML=h;window.scrollTo(0,0);document.documentElement.classList.remove("sheet-open");OPENHOME=false;if(window.KD)KD.fillHome()}
+function uiView(){
+  ctl(false);document.title="الواجهة — الخولاجي";
+  var U=[["1","الأصلية","التصميم الذي كان في البرنامج من البداية: أزرق مخضر وبطاقات وشريط سفلي بخمسة أزرار.","#2b7a85"],["4","الكتاب","كنسية تقليدية هادئة: أزرق ملكي وقرمزي وذهبي، حواف مستقيمة، قراءة بثلاثة أعمدة بفاصل رفيع.","#1b2d5b"],["3","نور","حديثة وداكنة أولا: شريط عائم وشرائح أفقية وفسيفساء ملونة.","#4254d6"],["2","الدرب","ورق مخطوط: زر شمعة يفتح القائمة، ورئيسية كمسار محطات.","#a8321f"]];
+  var cur=/^[234]$/.test(S.ui)?S.ui:"1";
+  app.innerHTML='<div class="hd" style="padding:6px 14px 0">اختيار الواجهة</div><p class="hint" style="margin:6px 14px">اضغط «جرّب» وتصفّح الرئيسية والقداس والقراءة، ثم ارجع لهذه الصفحة من «المزيد ← الواجهة» وغيّر متى شئت. محتوى البرنامج وإعداداتك واحدة في كل الواجهات.</p><div class="list" style="margin-top:8px">'+U.map(function(u){return '<div class="uic" style="border-inline-start:5px solid '+u[3]+';margin:10px 14px;padding:10px 12px;background:var(--card);border-radius:12px"><b style="font-size:1.1rem">'+u[1]+(cur===u[0]?' <small style="color:'+u[3]+'">· الحالية</small>':'')+'</b><p class="hint" style="margin:4px 0 8px">'+u[2]+'</p>'+(cur===u[0]?'':'<button class="sbtn" data-uiset="'+u[0]+'" style="padding:6px 16px">جرّب</button>')+'</div>'}).join("")+'</div>'+bnav('more');
+  window.scrollTo(0,0)}
 function litTab(){
   ctl(false);document.title="القداس — الخولاجي";
   var lit=S.lit||"bas",DT=window.KS_DATA||{},stg=DT.stages||[["الاستعداد"],["قداس الكلمة"],["قداس المؤمنين"],["القسمة والتناول"]],seen=seenGet(),l=lastGet(),lastSt=null;
@@ -1464,13 +1470,13 @@ function libView(){
    '<button class="door" data-nav="#/parts">'+IC.part+'<b>الجزء من الصلاة</b><small>رفع بخور · قداس · توزيع · أرباع</small></button>'+
    '<button class="door" data-nav="#/src">'+IC.book+'<b>الكتاب</b><small>الخولاجي · أسامة لطفي · الأنبا تكلا</small></button></div>';
 
-  h+='<div class="tdl">أدوات</div><div class="chips"><button data-ui2="1">✨ واجهة «الدرب»</button><button data-ui3="1">✨ واجهة «نور»</button><button data-ui4="1">✨ واجهة «الكتاب»</button><button data-bn="map">☰ الفهرس</button><button data-bn="med">💭 تأملاتي</button><button data-bn="study">🔎 دراسة</button><button data-nav="#/hymns">🎼 ألحان الطقس</button><button data-opensettings="1">⚙ الإعدادات</button></div>'+bnav('lib');
+  h+='<div class="tdl">أدوات</div><div class="chips"><button data-nav="#/ui">✨ اختيار الواجهة</button><button data-bn="map">☰ الفهرس</button><button data-bn="med">💭 تأملاتي</button><button data-bn="study">🔎 دراسة</button><button data-nav="#/hymns">🎼 ألحان الطقس</button><button data-opensettings="1">⚙ الإعدادات</button></div>'+bnav('lib');
   app.innerHTML=h;window.scrollTo(0,0)}
 function moreView(){
   ctl(false);document.title="المزيد — الخولاجي";
   var I=function(d){return '<svg viewBox="0 0 24 24">'+d+'</svg>'};
   var R=function(ic,t,sub,attr){return '<button class="sec" '+attr+'><span>'+ic+'<span>'+t+(sub?'<small class="sub">'+sub+'</small>':'')+'</span></span><span class="pn">‹</span></button>'};
-  var h='<div class="hd" style="padding:6px 14px 0">المزيد</div><div class="list more" style="margin-top:10px">'+(S.ui==="4"?R(I('<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>'),"قوائمي","قوائم القداس والألحان",'data-nav="#/dxlist"'):'')+
+  var h='<div class="hd" style="padding:6px 14px 0">المزيد</div><div class="list more" style="margin-top:10px">'+R(I('<rect x="4" y="4" width="7" height="7" rx="1.500"/><rect x="13" y="4" width="7" height="7" rx="1.500"/><rect x="4" y="13" width="7" height="7" rx="1.500"/><rect x="13" y="13" width="7" height="7" rx="1.500"/>'),"الواجهة","اختر شكل البرنامج",'data-nav="#/ui"')+(S.ui==="4"?R(I('<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>'),"قوائمي","قوائم القداس والألحان",'data-nav="#/dxlist"'):'')+
    R(I('<path d="M12 6.500C10 5 7 4.500 4 5v13c3-.5 6 0 8 1.500 2-1.500 5-2 8-1.500V5c-3-.5-6 0-8 1.500zM12 6.500v13"/>'),"القراءات","قراءات اليوم والسنكسار",'data-nav="#/read"')+
    R(I('<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>'),"التقويم","التاريخ القبطي والأصوام والأعياد",'data-nav="#/cal"')+
    R(I('<path d="M12 3l2.600 5.600 6.100.8-4.500 4.200 1.200 6L12 16.700 6.600 19.600l1.200-6L3.300 9.400l6.100-.8z"/>'),"أكسيوس وأكسية","ذكصولوجيات القديسين",'data-nav="#/g/dox"')+
@@ -1923,6 +1929,7 @@ function route(){
   else if(h==="dxlist")dxView();
   else if(h==="cal")calView();
   else if(h==="guide")guideView();
+  else if(h==="ui")uiView();
   else if(h==="mass")litTab();
   else if(h==="lit")preView();
   else if((h==="read"||h==="syn")&&window.KD)KD.view(h);
@@ -1988,6 +1995,7 @@ app.addEventListener("click",function(e){
   var ob=e.target.closest("[data-orbit]");if(ob){var og=document.querySelector(".orb");if(og){if(og.hidden)ensureOrbit(),og=document.querySelector(".orb");og.hidden=!og.hidden;document.documentElement.classList.toggle("orb-open",!og.hidden)}return}
   var u2=e.target.closest("[data-ui2]");if(u2){S.ui="2";save();location.hash="#/";location.reload();return}
   var m3=e.target.closest("[data-mode3]");if(m3){S.mode=({auto:"light",light:"dark"}[S.mode||"auto"])||"auto";save();apply();todayView();return}
+  var us=e.target.closest("[data-uiset]");if(us){var nv=us.getAttribute("data-uiset");S.ui=nv;if(nv==="4"||nv==="3"){S.mode="auto"}if(nv==="4"){S.ar=true;S.tr=false;S.cop=false}save();location.hash="#/ui";location.reload();return}
   var u4=e.target.closest("[data-ui4]");if(u4){S.ui="4";S.ar=true;S.tr=false;S.cop=false;S.mode="auto";save();location.hash="#/";location.reload();return}
   var u3=e.target.closest("[data-ui3]");if(u3){S.ui="3";S.mode="auto";save();location.hash="#/";location.reload();return}
   var u1=e.target.closest("[data-ui1]");if(u1){S.ui="1";save();apply();location.reload();return}
