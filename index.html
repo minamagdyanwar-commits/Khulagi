@@ -906,6 +906,11 @@ function apply(){var r=document.documentElement;S.fo=Object.assign({},FODEF,S.fo
   var m=document.querySelector('meta[name=theme-color]');if(m){var c=getComputedStyle(r).getPropertyValue("--bg").trim();if(c)m.content=c}}
 
 var SECS=[],BYID={},LOADED={};
+/* استنتاج المتكلم من الإرشاد الأحمر (يقول الكاهن/الشماس/الشعب…) حين لا يوجد وسم @ صريح */
+function spInfer(t){var n=String(t).replace(/[\u064b-\u065f\u0670\u0640]/g,"").replace(/[أإآ]/g,"ا").replace(/ة/g,"ه");
+  var re=/(?:^|[\s،:.])(?:و?يقول|و?يقولون|و?يصلي|و?يصلون|و?يرتل|و?يرتلون|و?يرد|و?يردون|و?فيرد|و?يجيب|و?يجاوب|و?يتلو|و?يقرا|و?ينشد)\s+(?:ايضا\s+|هو\s+)?(?:الاب\s+|الكاهن\s+)?(الكاهن|الكهنه|الشماس|الشمامسه|الشعب|الخديم)/g,m,w="";
+  while((m=re.exec(n)))w=m[1];
+  if(!w)return "";return w==="الشماس"||w==="الشمامسه"?"di":w==="الشعب"?"pe":"pr"}
 function parse(txt){
   var cur=null,mode=0,who=null,it=null,sp="",va="",ptr="",ptrd=0;
   txt.split("\n").forEach(function(l){
@@ -916,7 +921,7 @@ function parse(txt){
     if(mode===0&&l.charAt(0)==="~"){var mm=l.match(/^~(\w): ?(.*)$/),li=cur.items[cur.items.length-1];if(mm&&li){(li.med=li.med||{})[mm[1]]=mm[2]}return}
     if(mode===1){var m=l.match(/^(\d+): (.*)$/);if(m)cur.notes[m[1]]=m[2];return}
     if(l.indexOf("# ")===0){it=null;cur.items.push({k:"pg",n:l.slice(2).trim()});return}
-    if(l.indexOf("! ")===0){it=null;if(!who)sp="";var rr={k:"r",t:l.slice(2)};if(va)rr.va=va;cur.items.push(rr);return}
+    if(l.indexOf("! ")===0){it=null;if(!who)sp=spInfer(l.slice(2));var rr={k:"r",t:l.slice(2)};if(va)rr.va=va;cur.items.push(rr);return}
     if(l.indexOf("@ ")===0){who=l.slice(2);sp=who.indexOf("الكاهن")>=0?"pr":who.indexOf("الشماس")>=0?"di":who.indexOf("الشعب")>=0?"pe":"";return}
     if(l.indexOf("t: ")===0){if(it)it.tr=l.slice(3);else{ptr=l.slice(3);ptrd=0}return}
     if(l.indexOf("T: ")===0){if(it){it.tr=l.slice(3);it.trd=1}else{ptr=l.slice(3);ptrd=1}return}
@@ -1304,16 +1309,31 @@ var DDO=null,OPENHOME=false,TP=null,DAYS=["الأحد","الاثنين","الث�
 var TPL={m:["raf-shukr","raf-after","raf-ewash-ing"],e:["raf-shukr","raf-after","raf-ewash-ing"],n:["dox_virgin_mary"]};
 function li(id,sub){var x=BYID[id];return x&&x.has?'<div class="li"><button class="x" data-nav="#/s/'+id+'">'+esc(x.title)+(sub?'<small>'+esc(sub)+'</small>':'')+'</button>'+dxBtn(id)+'</div>':''}
 var HSVG='<svg viewBox="0 -62 360 292" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="hs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#52687a"/><stop offset=".55" stop-color="#b3a493"/><stop offset="1" stop-color="#f3c47e"/></linearGradient><radialGradient id="hg" cx=".5" cy=".62" r=".6"><stop offset="0" stop-color="#fff6dc"/><stop offset=".45" stop-color="#ffd27c"/><stop offset="1" stop-color="#ffd27c" stop-opacity="0"/></radialGradient><linearGradient id="hp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9bb7a"/><stop offset="1" stop-color="#7a5230"/></linearGradient><linearGradient id="hk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a6a4c"/><stop offset="1" stop-color="#3a2a1d"/></linearGradient></defs><rect y="-62" width="360" height="292" fill="url(#hs)"/><ellipse cx="180" cy="150" rx="150" ry="70" fill="url(#hg)" opacity=".85"/><path d="M0 150L55 112 105 98 150 122 205 96 255 116 300 102 360 128V230H0Z" fill="#6c6a6c" opacity=".78"/><g fill="#3b2b22" opacity=".9"><rect x="252" y="60" width="3" height="42"/><rect x="244" y="70" width="19" height="3"/><rect x="226" y="80" width="2" height="24"/><rect x="221" y="86" width="12" height="2"/><rect x="284" y="82" width="2" height="22"/><rect x="279" y="88" width="12" height="2"/><rect x="298" y="94" width="3" height="8" rx="1"/><rect x="304" y="93" width="3" height="9" rx="1"/><rect x="310" y="94" width="3" height="8" rx="1"/></g><rect x="128" y="132" width="104" height="100" fill="url(#hg)"/><path fill-rule="evenodd" d="M0 230V158C46 150 92 160 128 138L132 132C150 134 170 134 190 134C210 134 226 136 232 138C262 148 314 130 360 150V230ZM146 190V150C146 134 214 134 214 150V190Z" fill="url(#hk)"/><path d="M146 190V152C146 136 214 136 214 152V190Z" fill="#ffe3a2"/><path d="M146 190H214L318 230H48Z" fill="url(#hp)"/><g fill="#7a5532"><rect x="176" y="150" width="8" height="30" rx="4"/><circle cx="180" cy="146" r="4.5"/><rect x="161" y="164" width="5" height="18" rx="2.5"/><circle cx="163.5" cy="161" r="3"/><rect x="195" y="163" width="5" height="19" rx="2.5"/><circle cx="197.5" cy="160" r="3"/></g><g fill="#4a3424" opacity=".85"><ellipse cx="100" cy="212" rx="22" ry="12"/><ellipse cx="268" cy="206" rx="26" ry="14"/><ellipse cx="305" cy="224" rx="34" ry="14"/><ellipse cx="62" cy="226" rx="30" ry="12"/></g></svg>';
+function vgRow(g,lab,link){var k=vgSel(g),o=(VGD[g].o.filter(function(x){return x[0]===k})[0]||["",""])[1],pt=o.split(": ");
+  return '<div class="hvr"><span class="k">'+lab+'</span><span class="v">'+esc(pt[1]||pt[0])+'<small>'+esc(pt[1]?pt[0]:"")+'</small></span><button data-nav="'+link+'">بدّل</button></div>'}
 function todayView(){
   ctl(false);document.title="اليوم — الخولاجي";
   var t=dxToday(),now=new Date(),hr=now.getHours(),per=hr>=23||hr<4?"n":hr<11?"m":"e";if(!TP)TP=per;
   var ri=resumeInfo(),lp=litProg(S.lit||"bas");
   var sea=t.cd?seasonOf(now,t.cd):[];
-  var h='<div class="splash"><div class="sbox"><div class="hd">'+(t.cd?ar9(t.cd.d)+' '+CMN[t.cd.m]+' '+ar9(t.cd.y):'')+'</div><div class="sub">'+DAYS[now.getDay()]+' '+ar9(now.getDate())+'/'+ar9(now.getMonth()+1)+'/'+ar9(now.getFullYear())+'</div>'+(sea.length?'<div class="sse">'+esc(sea.join(" · "))+'</div>':'')+'</div><button class="sgrab" data-sheet="open" aria-label="عرض القوائم"><i></i><span>اسحب لأعلى</span></button></div><div class="tsheet" id="tsheet"><button class="shd" data-sheet="close" aria-label="إغلاق"><i></i></button><div class="td"><div class="sub">'+DAYS[now.getDay()]+' '+ar9(now.getDate())+'/'+ar9(now.getMonth()+1)+'</div><div class="hd">'+(t.cd?ar9(t.cd.d)+' '+CMN[t.cd.m]+' '+ar9(t.cd.y):'')+'</div>'+(t.dx.length?'<div class="sub">'+esc(t.dx.map(function(x){return x.title}).join(" · "))+'</div>':'')+'</div><div id="kdhome"></div>';
-  if(ri&&ri.id)h+='<div class="tdc"><small>تابع من حيث وقفت</small><b>'+esc(ri.title)+'</b><small>'+esc(ri.sub)+'</small><div class="tdb"><i style="width:'+lp.p+'%"></i></div><button class="tdgo" data-nav="#/s/'+ri.id+'">▶ متابعة</button></div>';
-  h+='<div class="tdl">الآن</div><div class="tdp">'+[["m","باكر"],["e","العشية"],["n","نصف الليل"]].map(function(x){return '<button data-tp="'+x[0]+'" class="'+(TP===x[0]?'on':'')+'">'+x[1]+'</button>'}).join("")+'</div><div class="lst">'+TPL[TP].map(function(id){return li(id)}).join("")+'</div>';
-  if(t.dx.length)h+='<div class="tdl">مقترحة لهذا اليوم</div><div class="lst">'+t.dx.map(function(x){return li(x.id,"ذكصولوجية")}).join("")+'</div>';
-  h+='<button class="tdstart" data-nav="#/pre">ابدأ القداس ‹</button></div>'+bnav('home');
+  var info=null,rite=null;try{info=KCAL.dayInfo(now);rite=KCAL.rite?KCAL.rite(now):null}catch(e){}
+  var chips=[];if(info&&info.weekly&&!(sea.length&&/صوم/.test(sea.join(" "))))chips.push("يوم صوم (أربعاء/جمعة)");if(rite)chips.push("طقس "+rite.rite+(rite.tune?" · يوم "+rite.tune:""));
+  var fx=null;try{fx=dxd().lists.filter(function(x){return x.id==="fx-today"})[0]}catch(e){}
+  var nfx=fx?fx.items.filter(function(id){return BYID[id]&&BYID[id].has}).length:0;
+  var litG=D.groups.filter(function(x){return x.id===(S.lit||"bas")})[0];
+  var h='<div class="hm">'+
+   '<div class="hmt"><span class="brand">الخولاجي</span><span class="hmb"><button class="ib" data-bn="search" aria-label="بحث"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.500-3.500"/></svg></button><button class="ib" data-opensettings="1" aria-label="الإعدادات"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg></button></span></div>'+
+   '<p class="hms">'+DAYS[now.getDay()]+' '+(t.cd?ar9(t.cd.d)+' '+CMN[t.cd.m]+' '+ar9(t.cd.y)+' للشهداء':'')+' · '+ar9(now.getDate())+'/'+ar9(now.getMonth()+1)+'/'+ar9(now.getFullYear())+'</p>'+
+   '<h2 class="hmh">'+esc(sea.length?sea[0].split(" — ")[0]:"يوم من أيام السنة")+'</h2>'+
+   (chips.length||sea.length>1?'<div class="hmc">'+sea.slice(1).concat(chips).map(function(x){return '<span class="chip">'+esc(x)+'</span>'}).join("")+'</div>':'')+
+   '<div class="hhero"><small>قداس اليوم</small><h3>'+esc(litG?litG.title:"القداس")+'</h3><p>من رفع البخور حتى التسريح'+(nfx?' · '+ar9(nfx)+' فقرة بقراءات اليوم':'')+'</p><div class="hbar"><i style="width:'+lp.p+'%"></i></div><div class="hcta"><button class="bw" data-nav="#/pre">'+(lp.p?'تابع القداس':'ابدأ القداس')+'</button><button data-nav="#/lit">الترتيب</button></div></div>'+
+   '<div class="hsh"><b>الألحان بحسب اليوم</b><small>تُختار تلقائيا من التقويم</small></div><div class="hcard">'+vgRow("tish","الشورية","#/s/bas-paul")+vgRow("dawra","ليلويا الدورة","#/s/bas-dawra")+vgRow("akee","آك إي","#/s/bas-paul")+'</div>'+
+   (ri&&ri.id?'<div class="hsh"><b>تابع من حيث توقفت</b></div><button class="hres" data-nav="#/s/'+ri.id+'"><span class="av">▶</span><span class="tx"><b>'+esc(ri.title)+'</b><small>'+esc(ri.sub)+'</small></span><span class="pc">'+ar9(lp.p)+'٪</span></button>':'')+
+   '<div id="kdhome"></div>'+
+   '<div class="hsh"><b>الآن</b></div><div class="tdp">'+[["m","باكر"],["e","العشية"],["n","نصف الليل"]].map(function(x){return '<button data-tp="'+x[0]+'" class="'+(TP===x[0]?'on':'')+'">'+x[1]+'</button>'}).join("")+'</div><div class="lst">'+TPL[TP].map(function(id){return li(id)}).join("")+'</div>'+
+   (t.dx.length?'<div class="hsh"><b>مقترحة لهذا اليوم</b><small>ذكصولوجيات</small></div><div class="lst">'+t.dx.map(function(x){return li(x.id,"ذكصولوجية")}).join("")+'</div>':'')+
+   '<div class="hsh"><b>اختصارات</b></div><div class="hsc"><button data-nav="#/g/raf">رفع البخور</button><button data-nav="#/g/dox">ذكصولوجيات</button><button data-nav="#/read">القراءات</button><button data-nav="#/g/arb">أرباع الناقوس</button><button data-nav="#/cal">التقويم</button></div>'+
+   '</div>'+bnav('home');
   app.innerHTML=h;window.scrollTo(0,0);document.documentElement.classList.remove("sheet-open");OPENHOME=false;if(window.KD)KD.fillHome()}
 function litTab(){
   ctl(false);document.title="القداس — الخولاجي";
