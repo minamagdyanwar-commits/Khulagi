@@ -121,3 +121,24 @@ html[data-ui="4"][data-pg="r"] .dsheet .dgrab{bottom:calc(64px + env(safe-area-i
 html[data-ui="4"][data-pg="r"] .dsheet .dbody{padding-bottom:14px!important}
 html[data-ui="4"][data-pg="r"] #dxfab,html[data-ui="4"][data-pg="r"] #qfs{bottom:84px!important}
 html[data-ui="4"][data-pg="r"] .rd{padding-bottom:130px!important}
+/* ===== «الكتاب» لباقي الصفحات: حواف مستقيمة، بلا بطاقات، لون واحد ===== */
+html[data-ui="4"]{--lk:var(--acc);--onacc:#f6e4a6}
+html[data-ui="4"][data-mode="dark"]{--lk:#e9cf86}
+html[data-ui="4"] .hd::after,html[data-ui="4"] .hd+.hd::after{content:""!important;display:block;width:46px;height:2px;margin-top:6px;background:var(--gd)!important;border-radius:0!important}
+html[data-ui="4"] #app :is(button,details,summary,div,select,input,section,a,span):not(.who):not(.dot):not(.bdg){border-radius:0!important}
+html[data-ui="4"] #app :is(.kdl,.kdd,.dxsec,.dxtd2,.chk,.rtc,.prset,.empty,.kchero,.kdnav,.kctabs,.rtm,.sec,.li){box-shadow:none!important}
+html[data-ui="4"] #app :is(.kdl,.kdd,.dxsec,.dxtd2,.chk,.rtc,.prset,.kchero,.kdnav,.rtm){background:none!important;border:0!important;border-top:1px solid var(--line)!important;border-bottom:1px solid var(--line)!important;margin-inline:16px!important}
+html[data-ui="4"] #app .empty{border:1px dashed var(--gd)!important;background:none!important}
+html[data-ui="4"] #app :is(.seg,.kctabs,.tdp){border:1px solid var(--gd)!important;background:none!important;padding:0!important;gap:0}
+html[data-ui="4"] #app :is(.seg,.kctabs,.tdp) button{border:0!important;background:none!important;color:var(--mute)}
+html[data-ui="4"] #app :is(.seg,.kctabs,.tdp) button.on{background:var(--nv)!important;color:#f6e4a6!important}
+html[data-ui="4"] #app button:is(.prop,.mv,.pri,.p,.tp,.rtch){border-radius:0!important;box-shadow:none!important}
+html[data-ui="4"] #app button.pri,html[data-ui="4"] #app button.p{background:var(--nv)!important;color:#f6e4a6!important;border:0!important;border-bottom:3px solid var(--gd)!important}
+html[data-ui="4"] #app .search.lib{border:1px solid var(--gd)!important;background:none!important}
+html[data-ui="4"] #app :is(h2,h3,.tdl,.hsh b){color:var(--rub)!important}
+html[data-ui="4"] #app .season{border-inline-start-width:4px!important}
+html[data-ui="4"] #app .season b,html[data-ui="4"] #app .season span:first-child{font-family:"Amiri",serif!important}
+html[data-ui="4"] .toast,html[data-ui="4"] .sheet{border-radius:0!important}
+html[data-ui="4"] .sheet{border-top:3px double var(--gd)!important}
+html[data-ui="4"] body .gh h2::after{width:46px!important;height:2px!important;background:var(--gd)!important;border-radius:0!important;opacity:1!important}
+html[data-ui="4"] body .gh h2,html[data-ui="4"] body .hd{font-family:"Amiri",serif!important;color:var(--rub)!important}
