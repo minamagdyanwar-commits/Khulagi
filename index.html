@@ -1035,7 +1035,7 @@ function vgSig(){return Object.keys(VGD).map(function(g){return vgSel(g)}).join(
 function vitems(c){return c.items.filter(function(it){if(!it.va)return true;var a=it.va.split(":");return vgSel(a[0])===a[1]})}
 function vgBar(c){var gs=[];c.items.forEach(function(it){if(it.va){var g=it.va.split(":")[0];if(VGD[g]&&gs.indexOf(g)<0)gs.push(g)}});
   if(!gs.length)return "";
-  return gs.map(function(g){var cur=vgSel(g),d=vgDef(g,vgCtx());return '<div class="vgb"><small>'+esc(VGD[g].n)+' — النسخة المعروضة:</small>'+VGD[g].o.map(function(o){return '<button data-vg="'+g+'" data-vo="'+o[0]+'"'+(o[0]===cur?' class="on"':'')+'>'+esc(o[1])+(o[0]===d?' ✓':'')+'</button>'}).join("")+'</div>'}).join("")}
+  return gs.map(function(g){var cur=vgSel(g),d=vgDef(g,vgCtx()),cl="";VGD[g].o.forEach(function(o){if(o[0]===cur)cl=o[1]});return '<details class="vgb vgd"><summary><small>'+esc(VGD[g].n)+'</small><b>'+esc(cl)+(cur===d?' ✓':'')+'</b><i>تغيير ▾</i></summary><div class="vgo"><small>النسخة المعروضة (✓ = المناسبة لليوم):</small>'+VGD[g].o.map(function(o){return '<button data-vg="'+g+'" data-vo="'+o[0]+'"'+(o[0]===cur?' class="on"':'')+'>'+esc(o[1])+(o[0]===d?' ✓':'')+'</button>'}).join("")+'</div></details>'}).join("")}
 /* ---------- وضع المتابعة: قطعة قطعة ---------- */
 var CUR={id:null,u:0},UT="a",SH=1,UC={};
 function wc(t){return (t||"").split(/\s+/).filter(Boolean).length}
