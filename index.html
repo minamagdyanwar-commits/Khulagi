@@ -1334,19 +1334,20 @@ function todayView(){
   var chips=[];if(info&&info.weekly&&!(sea.length&&/صوم/.test(sea.join(" "))))chips.push("يوم صوم (أربعاء/جمعة)");if(rite)chips.push("طقس "+rite.rite+(rite.tune?" · يوم "+rite.tune:""));
   var fx=null;try{fx=dxd().lists.filter(function(x){return x.id==="fx-today"})[0]}catch(e){}
   var nfx=fx?fx.items.filter(function(id){return BYID[id]&&BYID[id].has}).length:0;
-  var litG=D.groups.filter(function(x){return x.id===(S.lit||"bas")})[0];
+  var litG=D.groups.filter(function(x){return x.id===(S.lit||"bas")})[0];var resumed=!!(ri&&ri.id&&lastGet()&&BYID[lastGet()]);
   var h='<div class="hm">'+
    '<div class="hmt"><span class="brand">الخولاجي</span><span class="hmb"><button class="ib" data-bn="search" aria-label="بحث"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.500-3.500"/></svg></button><button class="ib" data-opensettings="1" aria-label="الإعدادات"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg></button></span></div>'+
    '<p class="hms">'+DAYS[now.getDay()]+' '+(t.cd?ar9(t.cd.d)+' '+CMN[t.cd.m]+' '+ar9(t.cd.y)+' للشهداء':'')+' · '+ar9(now.getDate())+'/'+ar9(now.getMonth()+1)+'/'+ar9(now.getFullYear())+'</p>'+
    '<h2 class="hmh">'+esc(sea.length?sea[0].split(" — ")[0]:"يوم من أيام السنة")+'</h2>'+
    (chips.length||sea.length>1?'<div class="hmc">'+sea.slice(1).concat(chips).map(function(x){return '<span class="chip">'+esc(x)+'</span>'}).join("")+'</div>':'')+
-   '<div class="hhero"><small>قداس اليوم</small><h3>'+esc(litG?litG.title:"القداس")+'</h3><p>من رفع البخور حتى التسريح'+(nfx?' · '+ar9(nfx)+' فقرة بقراءات اليوم':'')+'</p><div class="hbar"><i style="width:'+lp.p+'%"></i></div><div class="hcta"><button class="bw" data-nav="#/pre">'+(lp.p?'تابع القداس':'ابدأ القداس')+'</button><button data-nav="#/lit">الترتيب</button></div></div>'+
-   '<div class="hsh"><b>الألحان بحسب اليوم</b><small>تُختار تلقائيا من التقويم</small></div><div class="hcard">'+vgRow("tish","الشورية","#/s/bas-paul")+vgRow("dawra","ليلويا الدورة","#/s/bas-dawra")+vgRow("akee","آك إي","#/s/bas-paul")+'</div>'+
-   (ri&&ri.id?'<div class="hsh"><b>تابع من حيث توقفت</b></div><button class="hres" data-nav="#/s/'+ri.id+'"><span class="av">▶</span><span class="tx"><b>'+esc(ri.title)+'</b><small>'+esc(ri.sub)+'</small></span><span class="pc">'+ar9(lp.p)+'٪</span></button>':'')+
-   '<div id="kdhome"></div>'+
-   '<div class="hsh"><b>الآن</b></div><div class="tdp">'+[["m","باكر"],["e","العشية"],["n","نصف الليل"]].map(function(x){return '<button data-tp="'+x[0]+'" class="'+(TP===x[0]?'on':'')+'">'+x[1]+'</button>'}).join("")+'</div><div class="lst">'+TPL[TP].map(function(id){return li(id)}).join("")+'</div>'+
-   (t.dx.length?'<div class="hsh"><b>مقترحة لهذا اليوم</b><small>ذكصولوجيات</small></div><div class="lst">'+t.dx.map(function(x){return li(x.id,"ذكصولوجية")}).join("")+'</div>':'')+
-   '<div class="hsh"><b>اختصارات</b></div><div class="hsc"><button data-nav="#/g/raf">رفع البخور</button><button data-nav="#/g/dox">ذكصولوجيات</button><button data-nav="#/read">القراءات</button><button data-nav="#/g/arb">أرباع الناقوس</button><button data-nav="#/cal">التقويم</button></div>'+
+   '<div class="hhero"><small>قداس اليوم</small><h3>'+esc(litG?litG.title:"القداس")+'</h3><p>من رفع البخور حتى التسريح'+(nfx?' · '+ar9(nfx)+' فقرة':'')+'</p>'+
+   (resumed?'<button class="hlast" data-resume="'+ri.id+'"><span>آخر موضع</span><b>'+esc(ri.title)+'</b><small>'+esc(ri.sub)+'</small></button><div class="hbar"><i style="width:'+lp.p+'%"></i></div>':'')+
+   '<div class="hcta"><button class="bw" '+(resumed?'data-resume="'+ri.id+'"':'data-nav="#/pre"')+'>'+(resumed?'تابع القداس':'ابدأ القداس')+'</button><button data-nav="#/lit">الترتيب</button></div></div>'+
+   '<div class="hsh"><b>الألحان بحسب اليوم</b><small>من التقويم</small></div><div class="hcard">'+vgRow("tish","الشورية","#/s/bas-paul")+vgRow("dawra","ليلويا الدورة","#/s/bas-dawra")+vgRow("akee","آك إي","#/s/bas-paul")+'</div>'+
+   '<details class="hdt"><summary>قراءات اليوم والسنكسار</summary><div id="kdhome"></div></details>'+
+   '<details class="hdt"><summary>رفع البخور الآن</summary><div class="tdp">'+[["m","باكر"],["e","العشية"],["n","نصف الليل"]].map(function(x){return '<button data-tp="'+x[0]+'" class="'+(TP===x[0]?'on':'')+'">'+x[1]+'</button>'}).join("")+'</div><div class="lst">'+TPL[TP].map(function(id){return li(id)}).join("")+'</div></details>'+
+   (t.dx.length?'<details class="hdt"><summary>ذكصولوجيات مقترحة لليوم <span>'+ar9(t.dx.length)+'</span></summary><div class="lst">'+t.dx.map(function(x){return li(x.id,"ذكصولوجية")}).join("")+'</div></details>':'')+
+   '<div class="hsc"><button data-nav="#/g/raf">رفع البخور</button><button data-nav="#/g/dox">ذكصولوجيات</button><button data-nav="#/read">القراءات</button><button data-nav="#/g/arb">أرباع الناقوس</button><button data-nav="#/cal">التقويم</button></div>'+
    '</div>'+bnav('home');
   app.innerHTML=h;window.scrollTo(0,0);document.documentElement.classList.remove("sheet-open");OPENHOME=false;if(window.KD)KD.fillHome()}
 function litTab(){
@@ -1881,6 +1882,7 @@ app.addEventListener("click",function(e){
   var us1=e.target.closest("[data-ustep]");if(us1&&!us1.disabled){var pp=stepPos(parseInt(us1.getAttribute("data-ustep"),10));if(pp){goPos(pp);window.scrollTo(0,0)}return}
   if(e.target.closest("[data-plopen]")){openIdx();return}
   var pst=e.target.closest("[data-plstart]");if(pst){var d12=dxd();d12.cur=pst.getAttribute("data-plstart");dxw(d12);PL=true;reader(CUR.id,undefined,CUR.u);return}
+  var rsm=e.target.closest("[data-resume]");if(rsm){var rid=rsm.getAttribute("data-resume"),d0=dxd(),t0=d0.lists.filter(function(x){return x.id==="fx-today"})[0];if(t0&&t0.items.indexOf(rid)>=0){d0.cur="fx-today";dxw(d0);PL=true}location.hash="#/s/"+rid;return}
   var stb=e.target.closest("[data-stab]");if(stb){var q0=stb.getAttribute("data-stab").split("|");SES[q0[0]].tab=q0[1];seasonList(q0[0]);return}
   var ssb=e.target.closest("[data-sstart]");if(ssb){var sk=ssb.getAttribute("data-sstart"),S1=SEAS.filter(function(x){return x[0]===sk})[0],ids=seasonSecs(sk).filter(function(i){return i.x.has}).sort(function(a,b){var o={mass:0,incense:1,tawzi:2,dox:3};return (o[a.part]-o[b.part])||(a.x.page||0)-(b.x.page||0)}).map(function(i){return i.x.id});
     if(!ids.length){toast("لا توجد قطع جاهزة في هذا الموسم بعد");return}

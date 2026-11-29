@@ -149,3 +149,15 @@ html body .hres .pc{color:var(--mute);font-size:.8rem}
 html body .hsc{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:6px}
 html body .hsc::-webkit-scrollbar{display:none}
 html body .hsc button{flex:0 0 auto;background:var(--card);border:1px solid var(--e-line);border-radius:99px;padding:8px 16px;font:inherit;font-size:.86rem;color:var(--ink)}
+html body .hlast{display:block;width:100%;text-align:right;margin-top:14px;border:0;border-radius:12px;padding:10px 12px;background:rgba(255,255,255,.16);color:inherit;font:inherit}
+html body .hlast span{display:block;font-size:.72rem;opacity:.8}html body .hlast b{display:block;font-weight:600}html body .hlast small{opacity:.8;font-size:.76rem}
+html body .hdt{margin-top:12px;background:var(--card);border:1px solid var(--e-line);border-radius:16px;overflow:hidden}
+html body .hdt>summary{list-style:none;cursor:pointer;padding:13px 16px;font-weight:600;display:flex;align-items:center;justify-content:space-between}
+html body .hdt>summary::-webkit-details-marker{display:none}
+html body .hdt>summary::after{content:"▾";color:var(--mute);margin-inline-start:8px}
+html body .hdt[open]>summary::after{content:"▴"}
+html body .hdt>summary span{color:var(--mute);font-weight:400;font-size:.8rem;margin-inline-start:auto;padding-inline:8px}
+html body .hdt>div{padding:0 12px 12px}
+html body .hdt .kdc{margin-top:10px}
+html body .hsc{margin-top:16px}
+html body .hhero .hbar{margin-top:10px}
