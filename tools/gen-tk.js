@@ -3,13 +3,14 @@
    كل مجموعة تقرأ content-tk.txt (file:"tk") وتُعرض باختيار المناسبة أو القديس (chooser). */
 const fs=require('fs');
 const R=JSON.parse(fs.readFileSync('tools/tk-index.json','utf8'));
-const GT={mrd:'مردات',arb:'أرباع الناقوس',tmj:'تمجيدات وألحان القديسين والمناسبات'};
+const GT={mrd:'مردات',arb:'أرباع الناقوس',tmj:'تمجيدات وألحان القديسين والمناسبات',eps:'الإبصاليات',mdk:'مدائح دلال شهر كيهك',mdd:'مدائح الدرة الأرثوذكسية',psl:'تسبحة نصف الليل (ألحان إضافية)'};
+const FL={mrd:'tk',arb:'tk',tmj:'tk',eps:'eps',mdk:'mdh',mdd:'mdh',psl:'psl'};
 const KO={occ:0,saint:1,gen:2};
 const q=s=>JSON.stringify(s);
 let out='/*TK-START*/\n';
-for(const g of ['mrd','arb','tmj']){
+for(const g of ['mrd','arb','tmj','eps','mdk','mdd','psl']){
   const L=R.filter(x=>x.g===g).sort((a,b)=>KO[a.cat]-KO[b.cat]||a.sub.localeCompare(b.sub,'ar')||a.page-b.page);
-  out+='    { id: '+q(g)+', file: "tk", chooser: true, title: '+q(GT[g]+' — موقع الأنبا تكلا (مسوّدة)')+', sections: [\n'+
+  out+='    { id: '+q(g)+', file: "'+FL[g]+'", chooser: true, title: '+q(GT[g]+' — موقع الأنبا تكلا (مسوّدة)')+', sections: [\n'+
     L.map(x=>'      { id: '+q(x.id)+', title: '+q(x.title)+', page: '+x.page+', cat: '+q(x.cat)+(x.kind?', kind: '+q(x.kind):'')+', sub: '+q(x.sub)+(x.occ?', occ: '+q(x.occ):'')+' }').join(',\n')+' ] },\n';
 }
 out+='/*TK-END*/\n';

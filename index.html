@@ -1367,7 +1367,7 @@ function litTab(){
   app.innerHTML=h;window.scrollTo(0,0)}
 /* ===== التصميم الجديد: المكتبة بأربعة مداخل + صفحات المواسم ===== */
 var SEAS=[["nineveh","صوم نينوى","#7a5aa8",["nineveh"],[]],["lent","الصوم الكبير","#6b3fa0",["lent","lent-sun1","lent-sun2","lent-sun3","lent-sun4","lent-sun5","lent-sun6","lentfri"],["ol"]],["holy","أسبوع الآلام","#8a2b2b",["holyweek"],["ob","oz"]],["joy","سبت الفرح","#b0842a",["joysat"],["oj"]],["pascha","القيامة والخمسين","#c4962c",["resurrection","pascha","thomas","ascension","pentecost","pascha-sun2","pascha-sun3","pascha-sun4","pascha-sun5","pascha-sun6"],["os"]],["apost","صوم وعيد الرسل","#3b7a57",["apostlesfast","apostles"],["or"]],["nay","النيروز والصليب و٢٩","#a8672a",["nayrouz","cross"],["oc"]],["kiahk","كيهك والميلاد","#1f5f8a",["kiahk","nativity","kiahk-sun1","kiahk-sun2","kiahk-sun3","kiahk-sun4"],["ok"]],["epi","الغطاس واللقان","#1f7a8a",["epiphany"],["oe"]],["palm","لعازر والشعانين","#4a8a3b",["lazarus","palm"],["op"]],["virgin","أعياد العذراء والملائكة","#7a4a7a",["virgin","michael","annunciation"],[]]];
-var SRCL={dox:"مجموعة",tawzi:"مجموعة",mrd:"الأنبا تكلا",arb:"الأنبا تكلا",tmj:"الأنبا تكلا"};
+var SRCL={dox:"مجموعة",tawzi:"مجموعة",mrd:"الأنبا تكلا",arb:"الأنبا تكلا",tmj:"الأنبا تكلا",eps:"الأنبا تكلا",mdk:"الأنبا تكلا",mdd:"الأنبا تكلا",psl:"الأنبا تكلا"};
 function srcOf(gid){return SRCL[gid]||(/^o[a-z]$/.test(gid)?"أسامة لطفي":"الخولاجي")}
 var PARTL={all:"الكل",incense:"رفع البخور",mass:"القداس",tawzi:"التوزيع",dox:"ذكصولوجيات"};
 function partOf(x,gid){var t=x.title||"";if(gid==="dox"||/ذكصولوجي/.test(t))return "dox";if(gid==="tawzi"||/مديح|توزيع/.test(t))return "tawzi";if(/أرباع|ربع|رفع بخور|طواف|مقدمة الذكصولوجيات|ختام الذكصولوجيات|مرد المزمور|مرد إنجيل باكر|قانون الختام/.test(t))return "incense";return "mass"}
@@ -1384,7 +1384,11 @@ function libView(){
    '<button class="door" data-nav="#/g/dox"><b>الذكصولوجيات</b><small>'+ar9(cnt("dox"))+' · بالحرف الأول من القديس</small></button>'+
    '<button class="door" data-nav="#/g/mrd"><b>المردات</b><small>'+ar9(cnt("mrd"))+' · إبركسيس وإنجيل ومزمور</small></button>'+
    '<button class="door" data-nav="#/g/arb"><b>أرباع الناقوس</b><small>'+ar9(cnt("arb"))+' · بالمناسبات</small></button>'+
-   '<button class="door" data-nav="#/g/tmj"><b>التمجيدات</b><small>'+ar9(cnt("tmj"))+' · أسبسمس وبرلكس وغيرها</small></button></div>';
+   '<button class="door" data-nav="#/g/tmj"><b>التمجيدات</b><small>'+ar9(cnt("tmj"))+' · أسبسمس وبرلكس وغيرها</small></button>'+
+   '<button class="door" data-nav="#/g/eps"><b>الإبصاليات</b><small>'+ar9(cnt("eps"))+' · واطس وآدام بالمناسبات والقديسين</small></button>'+
+   '<button class="door" data-nav="#/g/mdk"><b>مدائح كيهك</b><small>'+ar9(cnt("mdk"))+' · دلال شهر كيهك</small></button>'+
+   '<button class="door" data-nav="#/g/mdd"><b>مدائح الدرة الأرثوذكسية</b><small>'+ar9(cnt("mdd"))+' · تمجيدات وقطع ومدائح</small></button>'+
+   '<button class="door" data-nav="#/g/psl"><b>تسبحة نصف الليل</b><small>'+ar9(cnt("psl"))+' · هوسات وثيؤطوكيات وإبصاليات</small></button></div>';
   h+='<div class="hsh" style="margin:18px 14px 0"><b>تصفّح بـ</b></div>';
   h+='<div class="doors">'+
    '<button class="door" data-nav="#/g/occ">'+IC.occ+'<b>المناسبة</b><small>الأعياد والأصوام والمواسم</small></button>'+
