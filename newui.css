@@ -49,3 +49,46 @@ html body .actb button{background:var(--bg);color:var(--ink);border:0;border-rad
 /* المزيد */
 html body .more .sec span:first-child{display:flex;gap:12px;align-items:center}
 html body .more .sec svg{width:22px;height:22px;stroke:var(--acc);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* ===== القارئ (1.15): بطاقات للنص، أعمدة بمفاتيح مقسّمة، شريط تقدم، إرشادات بخط أحمر ===== */
+html[data-pg="r"] .opts{gap:0;padding:8px var(--e-g) 6px;justify-content:center;flex-wrap:nowrap}
+html[data-pg="r"] .opts label{margin:0;position:relative}
+html[data-pg="r"] .opts input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+html[data-pg="r"] .opts label span{display:block;min-width:58px;text-align:center;padding:7px 14px;border:1px solid var(--e-line);background:var(--card);color:var(--mute);font-size:.88rem;font-weight:600;transition:background .15s,color .15s}
+html[data-pg="r"] .opts label:nth-of-type(1) span{border-radius:0 12px 12px 0}
+html[data-pg="r"] .opts label:last-of-type span{border-radius:12px 0 0 12px}
+html[data-pg="r"] .opts label+label span{border-inline-start:0}
+html[data-pg="r"] .opts label:has(input:checked) span{background:var(--acc);border-color:var(--acc);color:var(--onacc,#fff)}
+html[data-pg="r"] .opts label[title="عربي"] span::after{content:" عربي"}
+html[data-pg="r"] .opts label[title="معرب"] span::after,html[data-pg="r"] .opts label[title="معرّب"] span::after{content:" معرّب"}
+html[data-pg="r"] .opts label[title="قبطي"] span::after{content:" قبطي"}
+html[data-pg="r"] .opts label span{font-size:0}
+html[data-pg="r"] .opts label span::after{font-size:.88rem}
+html[data-pg="r"] .opts .sbtn{width:40px;height:36px;border-radius:12px;border:1px solid var(--e-line);background:var(--card);margin-inline-start:10px;font-size:1rem}
+html[data-pg="r"] #unm .unh{padding:6px var(--e-g);font-size:.8rem;color:var(--mute);display:flex;align-items:center;justify-content:space-between;gap:8px}
+html[data-pg="r"] #unm .unhb button{border:1px solid var(--e-line);background:var(--card);color:var(--ink);border-radius:10px;padding:4px 10px;font-size:.78rem;font-weight:600}
+html[data-pg="r"] #unm .unb{height:3px;margin:0 var(--e-g);background:var(--e-line);border-radius:3px;overflow:hidden}
+html[data-pg="r"] #unm .unb i{display:block;height:100%;background:var(--acc);border-radius:3px}
+html[data-pg="r"] .ordb{margin:10px var(--e-g) 6px;border:1px solid color-mix(in srgb,var(--acc) 40%,var(--e-line));background:color-mix(in srgb,var(--acc) 8%,var(--card));color:var(--ink);border-radius:12px;font-size:.82rem}
+html[data-pg="r"] .ordb button{background:var(--acc);color:var(--onacc,#fff);border:0;border-radius:99px;padding:4px 14px;font-weight:700}
+html[data-pg="r"] .vgb{margin:8px var(--e-g);border:1px dashed color-mix(in srgb,#b58a2a 70%,transparent);background:color-mix(in srgb,#b58a2a 9%,var(--card));border-radius:14px}
+html[data-pg="r"] .vgb small{color:#9a7418;font-weight:700}
+:root[data-theme=ink] html[data-pg="r"] .vgb small{color:#e2b85b}
+html[data-pg="r"] .vgb button.on{background:#a67a1b;border-color:#a67a1b;color:#fff}
+/* بطاقات النص */
+html[data-pg="r"] .rd{padding:6px var(--e-g) 0}
+html[data-pg="r"] .rd .row{background:var(--card);border:1px solid var(--e-line);border-radius:16px;margin:0 0 10px;padding:6px 4px;overflow:hidden}
+html[data-pg="r"] .rd .row.za,html[data-pg="r"] .rd .row.zb{background:var(--card)}
+html[data-pg="r"] .rd .row .who{font-size:.74rem;font-weight:700;letter-spacing:.02em;padding:6px 10px 0;text-align:right;color:var(--acc)}
+html[data-pg="r"] .rd .row.sp-pr{border-inline-start:4px solid #c9a14a}
+html[data-pg="r"] .rd .row.sp-di{border-inline-start:4px solid #5b8fd6}
+html[data-pg="r"] .rd .row.sp-pe{border-inline-start:4px solid #4fa273}
+html[data-pg="r"] .rd .cell{padding:10px 12px;line-height:2.05;border-inline-start:1px solid var(--e-line)}
+html[data-pg="r"] .rd .cell.tr{color:var(--c-tr,var(--acc))}
+html[data-pg="r"] .rd .rubi{width:100%;margin:14px 0 8px;border:0;border-inline-start:3px solid var(--rub);border-radius:0;background:transparent;color:var(--rub);padding:2px 12px;text-align:right;font-size:.9rem;line-height:1.8}
+html[data-pg="r"] .rd .rub{border:0;border-inline-start:3px solid var(--rub);border-radius:0;background:transparent;color:var(--rub);padding:2px 12px;margin:14px 0 8px}
+html[data-pg="r"] .trdn{margin:8px var(--e-g);border:0;background:color-mix(in srgb,#b58a2a 12%,transparent);color:var(--mute);border-radius:10px;font-size:.78rem}
+html[data-pg="r"] .prts{margin:8px var(--e-g)}
+html[data-pg="r"] .pager{margin:14px var(--e-g) 8px;gap:10px}
+html[data-pg="r"] .pager button,html[data-pg="r"] .nsec{border-radius:14px;border:1px solid var(--e-line);background:var(--card);color:var(--ink);font-weight:700;padding:13px}
+html[data-pg="r"] .pager button:last-child,html[data-pg="r"] .pager .nx{background:var(--acc);border-color:var(--acc);color:var(--onacc,#fff)}
