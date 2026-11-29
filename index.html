@@ -1343,9 +1343,9 @@ function todayView(){
    ctxBar(1)+'<p class="hms">'+DAYS[now.getDay()]+' '+(t.cd?ar9(t.cd.d)+' '+CMN[t.cd.m]+' '+ar9(t.cd.y)+' للشهداء':'')+' · '+ar9(now.getDate())+'/'+ar9(now.getMonth()+1)+'/'+ar9(now.getFullYear())+'</p>'+
    '<h2 class="hmh">'+esc(sea.length?sea[0].split(" — ")[0]:"يوم من أيام السنة")+'</h2>'+
    (chips.length||sea.length>1?'<div class="hmc">'+sea.slice(1).concat(chips).map(function(x){return '<span class="chip">'+esc(x)+'</span>'}).join("")+'</div>':'')+
-   '<div class="hhero"><small>قداس اليوم</small><h3>'+esc(litG?litG.title:"القداس")+'</h3><p>من رفع البخور حتى التسريح'+(nfx?' · '+ar9(nfx)+' فقرة':'')+'</p>'+
+   '<div class="hhero"><small>قداس اليوم'+(rite&&rite.tune?' · '+esc(rite.tune):'')+'</small><h3>'+esc(litG?litG.title:"القداس")+'</h3><p>من رفع البخور حتى التسريح'+(nfx?' · '+ar9(nfx)+' فقرة':'')+'</p>'+
    (resumed?'<button class="hlast" data-resume="'+ri.id+'"><span>آخر موضع</span><b>'+esc(ri.title)+'</b><small>'+esc(ri.sub)+'</small></button><div class="hbar"><i style="width:'+lp.p+'%"></i></div>':'')+
-   '<div class="hcta"><button class="bw" '+(resumed?'data-resume="'+ri.id+'"':'data-nav="#/pre"')+'>'+(resumed?'تابع القداس':'ابدأ القداس')+'</button><button data-nav="#/mass">الترتيب</button></div></div>'+
+   '<div class="hcta"><button class="bw" '+(resumed?'data-resume="'+ri.id+'"':'data-mstart="1"')+'>'+(resumed?'تابع قداس اليوم':'ابدأ قداس اليوم')+'</button><button data-nav="#/mass">الترتيب</button></div></div>'+
    '<div class="hsh"><b>الألحان بحسب اليوم</b><small>من التقويم</small></div><div class="hcard">'+vgRow("tish","الشورية","#/s/bas-paul")+vgRow("dawra","ليلويا الدورة","#/s/bas-dawra")+vgRow("akee","آك إي","#/s/bas-paul")+'</div>'+
    '<details class="hdt"><summary>قراءات اليوم والسنكسار</summary><div id="kdhome"></div></details>'+
    '<details class="hdt"><summary>رفع البخور الآن</summary><div class="tdp">'+[["m","باكر"],["e","العشية"],["n","نصف الليل"]].map(function(x){return '<button data-tp="'+x[0]+'" class="'+(TP===x[0]?'on':'')+'">'+x[1]+'</button>'}).join("")+'</div><div class="lst">'+TPL[TP].map(function(id){return li(id)}).join("")+'</div></details>'+
@@ -1574,12 +1574,15 @@ function massSeq(o){o=o||{};
   var wdn=dt.getDay(),satd=wdn===6&&!occ&&o.sun===undefined;
   var pasc=/^(resurrection|pascha|thomas|ascension|pentecost|pascha-sun\d)$/.test(occ);
   var lit1=both?["raf-musafirin","raf-qarabin"]:[(sun||feast||satd)?"raf-qarabin":"raf-musafirin"];
-  var a=["raf-shukr","raf-after","raf-altar"].concat(pasc?[]:["raf-raqdin"],satd?[]:["raf-mardah"],lit1,["raf-bakhur","raf-allahumma","raf-ewash-ing","raf-reading","rd-oshia","rd-bakr","raf-after-ing","raf-tahalil","raf-blessing"]);
+  var tune=o.tune;if(tune===undefined){try{tune=window.KCAL&&KCAL.rite?KCAL.rite(dt).tune:""}catch(e){tune=""}}
+  var arbIds=[];if(tune){arbIds.push(tune==="آدام"?"tk-137":"tk-138");var oq=[];D.groups.forEach(function(g){if(g.id==="arb")g.sections.forEach(function(x){if(occ&&x.occ===occ&&x.cat==="occ")oq.push(x.id)})});arbIds=arbIds.concat(oq.length?oq:[tune==="آدام"?"tk-385":"tk-386"])}
+  var a=["raf-shukr"].concat(arbIds,["raf-after","raf-altar"]).concat(pasc?[]:["raf-raqdin"],satd?[]:["raf-mardah"],lit1,["raf-bakhur","raf-allahumma","raf-ewash-ing","raf-reading","rd-oshia","rd-bakr","raf-after-ing","raf-tahalil","raf-blessing"]);
   /* ذكصولوجيات اليوم ثم ذكصولوجيات العذراء */
   var dx=o.dx?o.dx.filter(function(x){return !(BYID[x]&&BYID[x].group.id==="tawzi")}):[],tz=[];
   if(occ&&occ!=="sunday")D.groups.forEach(function(g){g.sections.forEach(function(x){var ks=x.occ?x.occ.split(" "):[];if(ks.indexOf(occ)<0)return;if(g.id==="dox"){if(dx.indexOf(x.id)<0)dx.push(x.id)}else if(g.id==="tawzi")tz.push(x.id)})});
   if(!tz.length)D.groups.forEach(function(g){if(g.id==="tawzi")g.sections.forEach(function(x){if(x.occ==="always")tz.push(x.id)})});
-  a=a.concat(dx,["dox_virgin_morning","dox_virgin_morning_rest","dox_virgin_closing"]);
+  if(dx.length)a=a.concat(dx,["dox_virgin_morning","dox_virgin_morning_rest","dox_virgin_closing"]);
+  else a=a.concat((tune==="آدام"?["dox_tk_107"]:[]),["dox_tk_108","dox_virgin_morning","dox_virgin_morning_rest","dox_tk_110","dox_tk_111","dox_tk_112","dox_tk_113","dox_tk_114","dox_virgin_closing"]);
   /* القداس: استعداد، كلمة، مؤمنين، قسمة وتناول (المشترك من باسيليوس) */
   var ids=function(L,st){return stageSecs(L,st).map(function(x){return x.id})};
   var s0=ids("bas",0),s1=ids("bas",1),s2=ids(lit,2),s3=ids(lit,3);
@@ -1596,11 +1599,11 @@ function massSeq(o){o=o||{};
   var qk=QSEAS[occ];if(qk){var qi=-1;mass.forEach(function(id,i){if(/-qisma$/.test(id))qi=i});if(qi>=0&&ok(qk))mass.splice(qi+1,0,qk)}
   var seen={};return a.concat(mass).filter(function(id){if(seen[id]||!ok(id))return false;seen[id]=1;return true})}
 function dxFullIds(){return massSeq({sun:false})}
-var FXL=[["fx-sun","قداس سنوي: الأحد",{sun:true}],["fx-days","قداس سنوي: باقي أيام الأسبوع",{sun:false}],["fx-adam","قداس آدام سنوي (الأحد والاثنين والثلاثاء)",{both:true}],["fx-watos","قداس واطس سنوي (الأربعاء والخميس والجمعة والسبت)",{sun:false}]];
+var FXL=[["fx-sun","قداس سنوي: الأحد",{sun:true,tune:"آدام"}],["fx-days","قداس سنوي: باقي أيام الأسبوع",{sun:false,tune:""}],["fx-adam","قداس آدام سنوي (الأحد والاثنين والثلاثاء)",{both:true,tune:"آدام"}],["fx-watos","قداس واطس سنوي (الأربعاء والخميس والجمعة والسبت)",{sun:false,tune:"واطس"}]];
 function dxFixed(d){var keep=d.lists.filter(function(x){return !x.fixed&&x.id.indexOf("fx-")!==0}),ov=d.ov||{},hid=d.hid||[];
   var today=new Date(),oc=todayOcc(today),dxs=[];try{if(window.KS&&KS.forDate)dxs=KS.forDate(today).dx.map(function(x){return x.id}).filter(function(id){return BYID[id]&&BYID[id].has})}catch(e){}
   var on="";OCCL.forEach(function(o){if(o[0]===oc)on=o[1]});
-  var all=[{id:"fx-today",name:"قداس اليوم"+(on?" — "+on:""),items:massSeq({dt:today,occ:oc,dx:dxs}),fixed:true}].concat(FXL.map(function(f){return {id:f[0],name:f[1],items:massSeq(f[2]),fixed:true,occ:""}}));
+  var all=[{id:"fx-today",name:"قداس اليوم — "+DAYS[today.getDay()]+" "+ar9(today.getDate())+"/"+ar9(today.getMonth()+1)+((function(){try{var r=KCAL.rite(today);return r&&r.tune?" · "+r.tune:""}catch(e){return ""}})())+(on?" · "+on:""),items:massSeq({dt:today,occ:oc,dx:dxs}),fixed:true}].concat(FXL.map(function(f){return {id:f[0],name:f[1],items:massSeq(f[2]),fixed:true,occ:""}}));
   all=all.filter(function(l){return hid.indexOf(l.id)<0}).map(function(l){var o=ov[l.id];if(o){if(o.name)l.name=o.name;if(o.items)l.items=o.items.slice();l.ed=true}return l});
   d.lists=all.concat(keep);return d}
 function dxd(){var d=null;try{d=JSON.parse(localStorage.getItem("khulagi.dxlists")||"null")}catch(e){}
@@ -1938,6 +1941,7 @@ app.addEventListener("click",function(e){
   var us1=e.target.closest("[data-ustep]");if(us1&&!us1.disabled){var pp=stepPos(parseInt(us1.getAttribute("data-ustep"),10));if(pp){goPos(pp);window.scrollTo(0,0)}return}
   if(e.target.closest("[data-plopen]")){openIdx();return}
   var pst=e.target.closest("[data-plstart]");if(pst){var d12=dxd();d12.cur=pst.getAttribute("data-plstart");dxw(d12);PL=true;reader(CUR.id,undefined,CUR.u);return}
+  var ms=e.target.closest("[data-mstart]");if(ms){var dm1=dxd();dm1.cur="fx-today";dxw(dm1);var fl=dm1.lists.filter(function(x){return x.id==="fx-today"})[0],f1=fl&&fl.items.filter(function(i){return BYID[i]&&BYID[i].has})[0];if(f1){PL=true;setMret("");location.hash="#/s/"+f1}else location.hash="#/pre";return}
   var mg=e.target.closest("[data-mgo]");if(mg){var dm0=dxd();dm0.cur="fx-today";dxw(dm0);PL=true;setMret("");location.hash="#/s/"+mg.getAttribute("data-mgo");return}
   var po2=e.target.closest("[data-plout2]");if(po2){location.hash=po2.getAttribute("data-plout2");return}
   var rx=e.target.closest("[data-retx]");if(rx){setMret("");route();return}
@@ -2079,12 +2083,9 @@ function massPlan(ids){
   var lk=function(href,t,sub){out.push({link:href,t:t,sub:sub||""})};
   ids.forEach(function(id){
     var b=BYID[id],g=b&&b.group.id,h;
-    if(id==="raf-after-ing"){
-      push("رفع بخور باكر","يُقال بنفس نص رفع بخور عشية أعلاه، ويختلف الإنجيل");
-      lk("#/g/arb","أرباع الناقوس","تُقال عادةً في رفع بخور باكر — وقد يختلف موضعها بين الكنائس؛ اختر ربع اليوم والمناسبة (مسوّدة)");
-      push("إنجيل باكر");lk("#/read","إنجيل باكر (قراءة اليوم)","من صفحة القراءات");
-      last=""}
-    if(g==="raf")h=(id==="raf-reading")?"إنجيل عشية":(id==="raf-after-ing"||id==="raf-tahalil"||id==="raf-blessing")?"ختام رفع البخور":"رفع بخور عشية";
+    if(id==="raf-after-ing"){push("رفع بخور باكر","يُقال بنفس نص رفع بخور عشية أعلاه، ويختلف الإنجيل");push("إنجيل باكر");lk("#/read","إنجيل باكر (قراءة اليوم)","من صفحة القراءات");last=""}
+    if(g==="arb")h="أرباع الناقوس (بعد صلاة الشكر)";
+    else if(g==="raf")h=(id==="raf-reading")?"إنجيل عشية":(id==="raf-after-ing"||id==="raf-tahalil"||id==="raf-blessing")?"ختام رفع البخور":"رفع بخور عشية";
     else if(g==="dox")h="ذكصولوجيات اليوم";
     else if(g==="tawzi")h="التوزيع";
     else h="القداس — "+plGroupOf(id);
