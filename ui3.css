@@ -1,0 +1,50 @@
+/* ===== الواجهة الجديدة (ui=3): «نور» — حديثة، داكنة أولا، شريط عائم وشرائح أفقية ===== */
+html[data-ui="3"][data-mode="dark"]{--bg:#0a0c12;--card:#141824;--card2:#1c2133;--ink:#eef1fa;--mute:#98a2bd;--acc:#8ea2ff;--acc2:#8ea2ff;--rub:#ff9b8a;--line:#262c42;--cop:#dfe6ff;--e-on:#0a0c12;--g3:#f4b13e}
+html[data-ui="3"][data-mode="light"]{--bg:#f2f4fb;--card:#ffffff;--card2:#e8ebf6;--ink:#141a2e;--mute:#5f6a88;--acc:#4254d6;--acc2:#4254d6;--rub:#c0392b;--line:#dfe3f1;--cop:#1c2350;--e-on:#fff;--g3:#d98a0b}
+html[data-ui="3"] body{background:var(--bg)}
+html[data-ui="3"] .bnav{display:none}
+html[data-ui="3"] main{padding-bottom:120px}
+/* الشريط العائم */
+html[data-ui="3"] .dock3{position:fixed;z-index:40;inset-inline:14px;bottom:14px;max-width:460px;margin:0 auto;display:flex;gap:2px;padding:6px;border-radius:26px;background:color-mix(in srgb,var(--card) 82%,transparent);backdrop-filter:blur(18px);border:1px solid var(--line);box-shadow:0 14px 40px rgba(0,0,0,.32)}
+html[data-ui="3"] .dock3 button{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;height:46px;border:0;border-radius:20px;background:none;color:var(--mute);font:700 .82rem "Tajawal",sans-serif;min-width:0}
+html[data-ui="3"] .dock3 button span{display:none}
+html[data-ui="3"] .dock3 button.on{flex:2.2;background:var(--acc);color:var(--e-on)}
+html[data-ui="3"] .dock3 button.on span{display:inline}
+html[data-ui="3"] .dock3 svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+html[data-ui="3"] .dock3 svg .f{fill:currentColor;fill-opacity:.28}
+/* الرئيسية */
+.h3{padding:6px 0 20px}
+.h3t{display:flex;justify-content:space-between;align-items:flex-start;padding:14px 18px 0}
+.h3t small{color:var(--mute);font-size:.85rem}
+.h3t h1{margin:2px 0 0;font:800 2rem/1.15 "Tajawal",sans-serif;color:var(--ink)}
+.h3t span{display:flex;gap:6px}.h3t button{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center}
+.h3t svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.h3c{display:flex;gap:6px;flex-wrap:wrap;padding:10px 18px 0}.h3c span{font-size:.78rem;padding:4px 12px;border-radius:99px;background:color-mix(in srgb,var(--g3) 18%,transparent);color:var(--g3);font-weight:700}
+.h3np{display:flex;align-items:center;gap:14px;margin:16px 14px 0;padding:16px;border-radius:26px;background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 85%,#000),color-mix(in srgb,var(--acc) 45%,#1a1040));color:#fff}
+.h3np .ring{--p:0;flex:none;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#fff calc(var(--p)*1%),rgba(255,255,255,.22) 0)}
+.h3np .ring b{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--acc) 60%,#1a1040);font-size:.8rem}
+.h3np .np{flex:1;min-width:0}.h3np small{opacity:.8;font-size:.78rem}.h3np .np b{display:block;font:800 1.15rem/1.3 "Tajawal",sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.h3np em{font-style:normal;opacity:.8;font-size:.8rem}
+.h3np .go{flex:none;width:52px;height:52px;border-radius:50%;border:0;background:#fff;color:#1a1040;display:grid;place-items:center}.h3np .go svg{width:22px;height:22px;fill:currentColor;transform:scaleX(-1)}
+.h3h{margin:22px 18px 10px;font:800 1.15rem "Tajawal",sans-serif;color:var(--ink);display:flex;align-items:baseline;gap:8px}.h3h small{font-weight:400;color:var(--mute);font-size:.78rem}
+.h3row{display:flex;gap:10px;overflow-x:auto;padding:0 14px 6px;scroll-snap-type:x mandatory;scrollbar-width:none}.h3row::-webkit-scrollbar{display:none}
+.h3card{flex:none;width:78%;max-width:300px;scroll-snap-align:start;border-radius:22px!important;background:var(--card)!important;border:1px solid var(--line)!important;padding:4px 14px!important}
+.h3row.tiles button{flex:none;width:132px;height:96px;scroll-snap-align:start;border:0;border-radius:22px;background:linear-gradient(135deg,var(--a),var(--b));color:#fff;text-align:start;padding:12px;display:flex;align-items:flex-end;position:relative;overflow:hidden}
+.h3row.tiles button::after{content:"";position:absolute;inset-inline-end:-18px;top:-18px;width:70px;height:70px;border-radius:50%;background:rgba(255,255,255,.22)}
+.h3row.tiles b{font:800 1rem/1.2 "Tajawal",sans-serif;text-shadow:0 1px 6px rgba(0,0,0,.3);position:relative}
+html[data-ui="3"] .h3 .hdt{margin:8px 14px 0;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+.h3back{display:block;margin:22px auto 0;border:0;background:none;color:var(--mute);font:inherit;font-size:.85rem;text-decoration:underline}
+/* المكتبة: فسيفساء ملوّنة */
+html[data-ui="3"] .doors,html[data-ui="3"] .seasons{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 14px}
+html[data-ui="3"] .door,html[data-ui="3"] .season{position:relative;overflow:hidden;border:0;border-radius:24px;min-height:118px;padding:14px;display:flex;flex-direction:column;justify-content:flex-end;text-align:start;color:#fff;background:linear-gradient(135deg,#6366f1,#a78bfa)}
+html[data-ui="3"] .doors .door:nth-child(4n+2){background:linear-gradient(135deg,#f97316,#fbbf24)}
+html[data-ui="3"] .doors .door:nth-child(4n+3){background:linear-gradient(135deg,#0ea5a4,#34d399)}
+html[data-ui="3"] .doors .door:nth-child(4n+4){background:linear-gradient(135deg,#ec4899,#f9a8d4)}
+html[data-ui="3"] .door::after{content:"";position:absolute;inset-inline-end:-22px;top:-22px;width:90px;height:90px;border-radius:50%;background:rgba(255,255,255,.2)}
+html[data-ui="3"] .door svg{position:absolute;top:12px;inset-inline-start:12px;width:30px;height:30px;stroke:#fff;opacity:.9}
+html[data-ui="3"] .door b{font:800 1.05rem/1.25 "Tajawal",sans-serif;color:#fff;position:relative}
+html[data-ui="3"] .door small{color:rgba(255,255,255,.85);font-size:.72rem;position:relative}
+html[data-ui="3"] .hsh{background:none;border:0}.hsh b{font:800 1.15rem "Tajawal",sans-serif}
+html[data-ui="3"] .hd{font:800 1.8rem "Tajawal",sans-serif}
+html[data-ui="3"] .tdstart{border-radius:22px;background:var(--acc);color:var(--e-on)}
+html[data-ui="3"] details.st{border-radius:20px}
+@media (min-width:900px){html[data-ui="3"] main{max-width:760px}}
