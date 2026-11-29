@@ -57,6 +57,49 @@ html[data-ui="4"][data-pg="r"] .rd .row .ar{font-size:1.18em;line-height:2.1;col
 html[data-ui="4"][data-pg="r"] .rd .row .tr{color:var(--acc);line-height:1.9}
 html[data-ui="4"][data-pg="r"] .rd .row .cop{direction:ltr;text-align:left;color:var(--mute)}
 html[data-ui="4"][data-pg="r"] .rd .rub,html[data-ui="4"][data-pg="r"] .rd .ru{margin:10px 14px 2px;color:var(--rub);font-size:.92em;border:0!important;padding:0!important}
-html[data-ui="4"][data-pg="r"] #opts{position:fixed!important;z-index:35;bottom:66px;top:auto!important;inset-inline:0;margin:0 auto;width:max-content;padding:3px!important;border-radius:8px;background:var(--card)!important;border:1px solid var(--gd);box-shadow:0 6px 18px rgba(0,0,0,.25)}
 html[data-ui="4"][data-pg="r"] .unh,html[data-ui="4"][data-pg="r"] .ordb,html[data-ui="4"][data-pg="r"] .trdn{font-size:.78rem;color:var(--mute)}
 html[data-ui="4"][data-pg="r"] .pager button{border-radius:6px;background:var(--nv);color:#f6e4a6}
+
+/* ----- القراءة بثلاث لغات: قبطي ثم معرّب ثم عربي، بوسم صغير لكل طبقة ----- */
+html[data-ui="4"][data-pg="r"] .rd .row{display:flex!important;flex-direction:column}
+html[data-ui="4"][data-pg="r"] .rd .row .who{order:0}
+html[data-ui="4"][data-pg="r"] .rd .row .cop{order:1}
+html[data-ui="4"][data-pg="r"] .rd .row .tr{order:2}
+html[data-ui="4"][data-pg="r"] .rd .row .ar{order:3}
+html[data-ui="4"][data-pg="r"] .rd:not([style*="--n:1"]) .row .cell{position:relative;padding-inline-start:0!important;margin-bottom:10px!important}
+html[data-ui="4"][data-pg="r"] .rd:not([style*="--n:1"]) .row .cell::before{display:block;font:700 .62rem "Reem Kufi",sans-serif;letter-spacing:.06em;color:var(--gd);margin-bottom:1px}
+html[data-ui="4"][data-pg="r"] .rd:not([style*="--n:1"]) .row .cop::before{content:"القبطي"}
+html[data-ui="4"][data-pg="r"] .rd:not([style*="--n:1"]) .row .tr::before{content:"المعرَّب"}
+html[data-ui="4"][data-pg="r"] .rd:not([style*="--n:1"]) .row .ar::before{content:"العربي"}
+html[data-ui="4"][data-pg="r"] .rd:not([style*="--n:1"]) .row .cop{font-size:.95em;border-inline-start:2px solid var(--gd)!important;padding-inline-start:10px!important;direction:ltr;text-align:left}
+html[data-ui="4"][data-pg="r"] .rd:not([style*="--n:1"]) .row .tr{font-size:.98em;border-inline-start:2px solid var(--acc)!important;padding-inline-start:10px!important}
+html[data-ui="4"][data-pg="r"] .rd:not([style*="--n:1"]) .row .ar{border-inline-start:2px solid var(--rub)!important;padding-inline-start:10px!important}
+/* ----- الشريط السفلي: صف اللغات + صف التنقل والأدوات بأسماء ----- */
+html[data-ui="4"][data-pg="r"] #opts{position:fixed!important;z-index:36;inset-inline:0;bottom:calc(66px + env(safe-area-inset-bottom))!important;top:auto!important;width:auto;margin:0;padding:0!important;display:flex!important;background:var(--nv)!important;border-top:1px solid var(--gd);border-radius:0;box-shadow:none}
+html[data-ui="4"][data-pg="r"] #opts label{flex:1;margin:0;text-align:center}
+html[data-ui="4"][data-pg="r"] #opts label span{display:block;padding:9px 0;color:#cdbf94;font:700 .85rem "Reem Kufi",sans-serif;border-bottom:3px solid transparent}
+html[data-ui="4"][data-pg="r"] #opts input:checked+span{color:#f6e4a6;border-bottom-color:var(--gd);background:rgba(255,255,255,.06)}
+html[data-ui="4"][data-pg="r"] #opts .sbtn{flex:none;width:48px;background:none;border:0;color:#cdbf94;font-size:1rem}
+html[data-ui="4"][data-pg="r"] .dsheet{background:var(--nv)!important;border:0!important;border-top:3px double var(--gd)!important;border-radius:0!important;box-shadow:none!important;max-width:none;inset-inline:0}
+html[data-ui="4"][data-pg="r"] .dgrab{display:none}
+html[data-ui="4"][data-pg="r"] .dtabs{display:flex;align-items:stretch;gap:0;padding:0;background:none;overflow-x:auto;scrollbar-width:none}
+html[data-ui="4"][data-pg="r"] .dtabs button{flex:1 0 auto;min-width:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border:0;background:none!important;color:#cdbf94;padding:6px 6px;border-radius:0}
+html[data-ui="4"][data-pg="r"] .dtabs button svg{width:20px;height:20px;stroke:currentColor}
+html[data-ui="4"][data-pg="r"] .dtabs button:not(.dnav)::after{content:attr(title);font:600 .62rem "Tajawal",sans-serif;white-space:nowrap;max-width:64px;overflow:hidden;text-overflow:ellipsis}
+html[data-ui="4"][data-pg="r"] .dtabs button.on{color:#f6e4a6;box-shadow:inset 0 -3px 0 var(--gd)}
+html[data-ui="4"][data-pg="r"] .dtabs .dnav{flex:0 0 52px;background:rgba(255,255,255,.08)!important;color:#f6e4a6}
+html[data-ui="4"][data-pg="r"] .dtabs .dnav:disabled{opacity:.3}
+html[data-ui="4"][data-pg="r"] .rd{padding-bottom:170px!important}
+html[data-ui="4"][data-pg="r"] #opts label{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0!important;min-width:0!important;height:auto!important}
+html[data-ui="4"][data-pg="r"] #opts label input{position:absolute;opacity:0;pointer-events:none}
+html[data-ui="4"][data-pg="r"] #opts label span{background:none!important;border-radius:0!important;box-shadow:none!important;width:auto!important;height:auto!important;font-size:.85rem!important}
+html[data-ui="4"] #topbar,html[data-ui="4"] #topbar .banner{opacity:1!important;filter:none!important}
+html[data-ui="4"] #topbar::before,html[data-ui="4"] #topbar::after{display:none!important}
+html[data-ui="4"][data-pg="r"] #opts label span{font-size:0!important;padding:10px 0!important;border:0!important;border-bottom:3px solid transparent!important;color:#cdbf94!important}
+html[data-ui="4"][data-pg="r"] #opts label span::after{font-size:.88rem;font-weight:700}
+html[data-ui="4"][data-pg="r"] #opts label:has(input:checked) span{background:rgba(255,255,255,.08)!important;color:#f6e4a6!important;border-bottom-color:var(--gd)!important}
+html[data-ui="4"] body #topbar,html[data-ui="4"] body #topbar .banner{background:var(--nv)!important;background-image:none!important}
+html[data-ui="4"] body #topbar .banner *{color:#f3e7c4!important}
+html[data-ui="4"][data-pg="r"] #dxfab,html[data-ui="4"][data-pg="r"] .dxfab{bottom:150px!important}
+html[data-ui="4"][data-pg="r"] #qfs{bottom:150px!important}
+html[data-ui="4"][data-pg="r"] .rd .row .cop{font-size:.9em!important;line-height:1.75}
