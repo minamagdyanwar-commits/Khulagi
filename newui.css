@@ -192,3 +192,10 @@ html body .cht button.on{background:var(--acc);color:var(--onacc,#fff)}
 html body .cht+.cht{margin-top:6px}
 html body .list .sec.cat{padding:14px 12px;font-size:1.02rem}
 html body .list .sec.back{color:var(--acc);font-weight:700}
+/* شريط الموسم والتاريخ */
+html body .ctxb{display:flex;gap:8px;align-items:stretch;margin:10px var(--e-g,14px) 4px}
+html body .ctxb button{flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:1px;border:1px solid var(--e-line);background:var(--card);color:var(--ink);border-radius:14px;padding:7px 12px;font:inherit;text-align:start;min-width:0}
+html body .ctxb button small{font-size:.66rem;color:var(--mute)}
+html body .ctxb button b{font-size:.92rem;color:var(--acc);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+html body .ctxb button.x{flex:none;width:44px;align-items:center;justify-content:center;color:var(--rub);font-size:1.6rem;line-height:1;background:color-mix(in srgb,var(--rub) 10%,var(--card))}
+html body .sheet .sec.cur{background:color-mix(in srgb,var(--acc) 14%,transparent)}
