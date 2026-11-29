@@ -48,3 +48,6 @@ html[data-ui="3"] .hd{font:800 1.8rem "Tajawal",sans-serif}
 html[data-ui="3"] .tdstart{border-radius:22px;background:var(--acc);color:var(--e-on)}
 html[data-ui="3"] details.st{border-radius:20px}
 @media (min-width:900px){html[data-ui="3"] main{max-width:760px}}
+html[data-ui="3"][data-mode="light"] .banner{background:#fff;border-bottom:1px solid var(--line)}
+html[data-ui="3"][data-mode="dark"] .banner{background:#0d1018;border-bottom:1px solid var(--line)}
+.h3t button[data-mode3]{font-size:18px;line-height:1}
