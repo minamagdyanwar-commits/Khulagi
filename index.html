@@ -1362,12 +1362,12 @@ function litTab(){
   var P=litProg(lit);h+='<div class="lprog"><i style="width:'+P.p+'%"></i></div><p class="hint" style="margin:4px 14px 0">قداس '+LNAME[lit]+' بترتيبه الكامل — '+ar9(P.d)+' من '+ar9(P.n)+' فقرة مقروءة. تفتح أي فقرة من هنا فتبقى داخل القداس: السابق والتالي والفهرس كلها للقداس.</p>';
   var fx=dxd().lists.filter(function(x){return x.id==="fx-today"})[0],ids=fx?fx.items.filter(function(i){return BYID[i]&&BYID[i].has}):[],n=0;
   h+='<div class="mlist">';
-  massPlan(ids).forEach(function(r){
-    if(r.h!==undefined){h+='<div class="mh">'+esc(r.h)+(r.hint?'<small>'+esc(r.hint)+'</small>':'')+'</div>';return}
-    if(r.link){h+='<button class="mr lk" data-plout2="'+r.link+'"><i>◈</i><span>'+esc(r.t)+'<small>'+esc(r.sub)+'</small></span><u>‹</u></button>';return}
-    n++;var id=r.id,cur=l===id;h+='<button class="mr'+(seen[id]?' dn':'')+(cur?' cur':'')+'" data-mgo="'+id+'"><i>'+ar9(n)+'</i><span>'+esc(BYID[id].title)+'</span><u>'+(cur?'●':(seen[id]?'✓':'‹'))+'</u></button>';
+  h+=massTreeHtml(massPlan(ids),{cur:l,row:function(r){
+    if(r.link)return '<button class="mr lk" data-plout2="'+r.link+'"><i>◈</i><span>'+esc(r.t)+'<small>'+esc(r.sub)+'</small></span><u>‹</u></button>';
+    n++;var id=r.id,cur=l===id,o='<button class="mr'+(seen[id]?' dn':'')+(cur?' cur':'')+'" data-mgo="'+id+'"><i>'+ar9(n)+'</i><span>'+esc(BYID[id].title)+'</span><u>'+(cur?'●':(seen[id]?'✓':'‹'))+'</u></button>';
     partsOf(id).forEach(function(pi){var hy=HYMNS[pi],tag="";if(hy.vk&&VGD[hy.vk]){var cvk=vgSel(hy.vk),ovk=VGD[hy.vk].o.filter(function(q){return q[0]===cvk})[0];if(ovk)tag=ovk[1].split(": ")[0]}else if(hy.vg&&VGD[hy.vg[0]]){var oo=VGD[hy.vg[0]].o.filter(function(q){return q[0]===hy.vg[1]})[0];if(oo)tag=oo[1].split(": ")[0]}
-      h+='<button class="mr sub" data-mhymn="'+pi+'"><i>↳</i><span>'+esc(hyN(hy))+'<em>اليوم</em>'+(tag?'<small>'+esc(tag)+'</small>':'')+'</span><u>‹</u></button>'})});
+      o+='<button class="mr sub" data-mhymn="'+pi+'"><i>↳</i><span>'+esc(hyN(hy))+'<em>اليوم</em>'+(tag?'<small>'+esc(tag)+'</small>':'')+'</span><u>‹</u></button>'});
+    return o}});
   h+='</div>';
   /* مقارنة بين القداسات الثلاثة */
   h+='<div class="hsh" style="margin:16px 14px 0"><b>مقارنة القداسات</b><small>الخاص بكل قداس، والباقي مشترك</small></div><div class="cmpt"><div class="r h"><i></i>'+["bas","greg","cyr"].map(function(k){return '<b>'+LNAME[k]+'</b>'}).join("")+'</div>'+
@@ -2121,13 +2121,34 @@ function massPlan(ids){
     if(id==="bas-ibraxis"){lk("#/read","الإبركسيس","قراءة اليوم — مكانها هنا في القداس");lk("#/syn","السنكسار","يُقرأ بعد الإبركسيس")}
     if(id==="bas-sir-ing")lk("#/read","إنجيل القداس","قراءة اليوم — مكانها هنا في القداس")});
   return out}
+var MXO={};try{MXO=JSON.parse(sessionStorage.getItem("khulagi.mx")||"{}")}catch(e){}
+function massTree(plan){
+  var top=[],c1=null,c2=null,c3=null,byT=function(arr,t){return arr.filter(function(n){return n.t===t})[0]};
+  var lv1=function(t,hint){var n=byT(top,t);if(!n){n={t:t,hint:hint||"",k:[]};top.push(n)}c1=n;c2=null;c3=null};
+  var lv2=function(t){var n=byT(c1.k.filter(function(x){return x.k}),t);if(!n){n={t:t,k:[]};c1.k.push(n)}c2=n;c3=null};
+  var lv3=function(t){var n=byT(c2.k.filter(function(x){return x.k}),t);if(!n){n={t:t,k:[]};c2.k.push(n)}c3=n};
+  plan.forEach(function(r){
+    if(r.h!==undefined){var h=r.h;
+      if(h==="أرباع الناقوس (بعد صلاة الشكر)"){lv1("رفع بخور عشية");lv2("أرباع الناقوس (بعد صلاة الشكر)")}
+      else if(h==="رفع بخور عشية"){lv1("رفع بخور عشية");c2=null;c3=null}
+      else if(/^القداس — /.test(h)){lv1("القداس بأقسامه");lv2(h.replace(/^القداس — /,""))}
+      else if(h==="التوزيع"){if(!c1||c1.t!=="القداس بأقسامه")lv1("القداس بأقسامه");if(!c2)lv2("التناول والبركة");lv3("التوزيع")}
+      else lv1(h,r.hint);
+      return}
+    var tgt=c3||c2||c1;tgt.k.push(r)});
+  return top}
+function massCnt(n){var c=0;n.k.forEach(function(x){if(x.k)c+=massCnt(x);else if(x.id||x.link)c++});return c}
+function massHas(n,id){return n.k.some(function(x){return x.k?massHas(x,id):x.id===id})}
+function massNodeHtml(n,path,ctx,lv){var key=path+"/"+n.t,open=MXO[key]!==undefined?MXO[key]:(ctx.cur&&massHas(n,ctx.cur));
+  return '<div class="mx lv'+lv+(open?' open':'')+'"><button class="mxh" data-mx="'+esc(key)+'"><span>'+esc(n.t)+'</span><small>'+ar9(massCnt(n))+'</small><i>▾</i></button>'+(n.hint?'<div class="mxn">'+esc(n.hint)+'</div>':'')+'<div class="mxb">'+n.k.map(function(x){return x.k?massNodeHtml(x,key,ctx,lv+1):ctx.row(x)}).join("")+'</div></div>'}
+function massTreeHtml(plan,ctx){return massTree(plan).map(function(n){return massNodeHtml(n,"m",ctx,1)}).join("")}
+document.addEventListener("click",function(e){var b=e.target.closest("[data-mx]");if(!b)return;var k=b.getAttribute("data-mx"),p=b.parentNode,o=!p.classList.contains("open");p.classList.toggle("open",o);MXO[k]=o;try{sessionStorage.setItem("khulagi.mx",JSON.stringify(MXO))}catch(x){}});
 function plIdxHtml(){var l=dxc(),a=dxl().filter(function(x){return BYID[x]&&BYID[x].has}),seen=seenGet(),cur=CUR.id;
   var h='<div class="ixh"><b>'+esc(l.name)+'</b><span><button data-ixc="1" aria-label="إغلاق">✕</button></span></div><div class="ixqj" aria-label="روابط سريعة"><button class="on"><i>⛪</i><span>القداس الحالي</span></button>'+(l.id==="fx-today"?[["bas","باسيلي"],["greg","غريغوري"],["cyr","كيرلسي"]].map(function(q){return '<button class="'+((S.lit||"bas")===q[0]?'cur':'')+'" data-plswitch="'+q[0]+'"><i>⇄</i><span>'+q[1]+'</span></button>'}).join(""):"")+[["الذكصولوجيات","#/g/dox","🌟"],["التوزيع","#/g/tawzi","🎶"],["المردات","#/g/mrd","📜"],["القراءات","#/read","📖"],["المكتبة","#/lib","📚"],["الرئيسية","#/","⌂"]].map(function(x){return '<button data-plout="'+x[1]+'"><i>'+x[2]+'</i><span>'+x[0]+'</span></button>'}).join("")+'</div><div class="ixm"><span>'+ar9(a.length)+' قسمًا بالترتيب</span><span class="ixmb"><button data-plmore="1">قوائمي ‹</button></span></div><div id="ixl" class="plx">',last="";
-  if(l.id==="fx-today"){massPlan(a).forEach(function(r){
-      if(r.h!==undefined){h+='<div class="plh">'+esc(r.h)+'</div>';return}
-      if(r.link){h+='<button class="isec" data-plout="'+r.link+'"><span>◈ '+esc(r.t)+'</span></button>';return}
-      var id=r.id;h+='<button class="isec'+(id===cur?' cur':'')+(seen[id]?' dn':'')+'" data-plgo="'+id+'"><span>'+esc(BYID[id].title)+'</span>'+(seen[id]?'<small>✓</small>':'')+'</button>';
-      partsOf(id).forEach(function(i){h+='<button class="isec sub" data-hymn="'+i+'"><span>↳ '+esc(hyN(HYMNS[i]))+'</span></button>'})})}
+  if(l.id==="fx-today"){h+=massTreeHtml(massPlan(a),{cur:cur,row:function(r){
+      if(r.link)return '<button class="isec" data-plout="'+r.link+'"><span>◈ '+esc(r.t)+'</span></button>';
+      var id=r.id,o='<button class="isec'+(id===cur?' cur':'')+(seen[id]?' dn':'')+'" data-plgo="'+id+'"><span>'+esc(BYID[id].title)+'</span>'+(seen[id]?'<small>✓</small>':'')+'</button>';
+      partsOf(id).forEach(function(i){o+='<button class="isec sub" data-hymn="'+i+'"><span>↳ '+esc(hyN(HYMNS[i]))+'</span></button>'});return o}})}
   else a.forEach(function(id){var g=plGroupOf(id);if(g!==last){h+='<div class="plh">'+esc(g)+'</div>';last=g}
     h+='<button class="isec'+(id===cur?' cur':'')+(seen[id]?' dn':'')+'" data-plgo="'+id+'"><span>'+esc(BYID[id].title)+'</span>'+(seen[id]?'<small>✓</small>':'')+'</button>';
     partsOf(id).forEach(function(i){h+='<button class="isec sub" data-hymn="'+i+'"><span>↳ '+esc(hyN(HYMNS[i]))+'</span></button>'})});

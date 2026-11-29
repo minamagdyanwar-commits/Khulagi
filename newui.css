@@ -262,3 +262,14 @@ html body .mlist .mr.sub span{font-size:.92rem;color:var(--acc)}
 html body .mlist .mr.sub small{display:block;font-size:.7rem;color:var(--mute);line-height:1.4}
 html body .mlist .mr.sub i{color:var(--acc)}
 #idx .ixqj button.cur:not(.on){border-color:var(--acc);color:var(--acc)}
+/* مستويات مضغوطة: كل قسم كبير يُفتح بالضغط وبداخله مستويات */
+.mx{border-bottom:1px solid var(--e-line,var(--line))}
+.mx>.mxh{display:flex;align-items:center;gap:8px;width:100%;padding:12px 8px;border:0;background:none;color:var(--ink);text-align:start;font:700 1rem var(--e-ui,inherit)}
+.mx>.mxh span{flex:1}.mx>.mxh small{color:var(--mute);font-weight:400;font-size:.76rem}.mx>.mxh i{font-style:normal;color:var(--acc);transition:transform .2s}
+.mx:not(.open)>.mxh i{transform:rotate(90deg)}
+.mx>.mxn{padding:0 10px 6px;font-size:.74rem;color:var(--mute)}
+.mx>.mxb{display:none;padding-inline-start:10px}.mx.open>.mxb{display:block}
+.mx.lv1>.mxh{font-size:1.05rem}.mx.lv2>.mxh{font-size:.95rem;color:var(--acc)}.mx.lv3>.mxh{font-size:.88rem;color:var(--mute)}
+.mx.lv2,.mx.lv3{border-bottom:1px dotted var(--e-line,var(--line))}
+#idx .mx>.mxh{padding:10px 6px}
+html body .mlist .mx.open>.mxh{background:color-mix(in srgb,var(--acc) 8%,transparent);border-radius:10px}
