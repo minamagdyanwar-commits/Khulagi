@@ -285,3 +285,8 @@ html body .mlist .mx.open>.mxh{background:color-mix(in srgb,var(--acc) 8%,transp
 .mlist .mr.rdrow,#idx .isec.rdrow{background:color-mix(in srgb,#b0761a 9%,transparent);border-inline-start:4px solid #b0761a;border-radius:10px;margin:3px 0}
 .mlist .mr.rdrow span::before,#idx .isec.rdrow span::before{content:"📖 ";font-size:.9em}
 .mlist .mr.rdrow em{background:#b0761a;color:#fff}
+.hml{margin:0;padding:0 var(--e-g,16px) 0 0;list-style:decimal-leading-zero}
+.hml li{padding:5px 0;border-bottom:1px solid var(--e-line,#0001)}
+.hml a{color:inherit;text-decoration:none;font-weight:700}
+.hmv{margin:4px 0 2px;padding:6px 10px;border-radius:8px;background:#8881;font-size:.82rem}
+.hmv>div{opacity:.7;padding:1px 0}.hmv>.hmon{opacity:1;font-weight:700;color:#2e7d32}

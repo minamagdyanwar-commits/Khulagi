@@ -993,6 +993,8 @@ function medHtml(it){var m=it.med;if(!m||!S.med)return'';
 var VGD={
  tish:{n:"الشورية",o:[["short","الأربعاء والجمعة وأصوام الميلاد والرسل والعذراء، وسبوت وآحاد الصوم الكبير، وعيدا الصليب: تي شوري"],["lent","الصوم الكبير (غير السبت والأحد) وصوم يونان: إنثو تي تي شوري"],["long","الأعياد وأيام الإفطار: طاي شوري"]]},
  dawra:{n:"ليلويا دورة الحمل",o:[["fai","الأعياد وأيام الإفطار: ليلويا فاي بيه بي"],["fast","الأربعاء والجمعة وأصوام الميلاد والرسل والعذراء، وسبوت وآحاد الصوم الكبير: ليلويا چيه إفميڤي"],["lent","الصوم الكبير (غير السبت والأحد) وصوم يونان: ليلويا إي إيه إيخون"]]},
+ sos:{n:"سوتيس آمين",o:[["ann","أيام السنة وسبوت وآحاد الصوم الكبير: سوتيس آمين (باللحن السنوي)"],["lent","الصوم الكبير (غير السبت والأحد) وصوم يونان: نفسنتي (أساساته في الجبال المقدسة)"]]},
+ krd:{n:"مرد بعد الكاثوليكون",o:[["ann","أيام السنة والأعياد: «حينئذ بالحقيقة…» ثم «مبارك أنت بالحقيقة…»"],["lent","الصوم الكبير (غير السبت والأحد) وصوم يونان: «شاري إفنوتي — الله يرفع خطايا الشعب»"]]},
  akee:{n:"آك إي",o:[["ord","أيام السنة: أك إي"],["nat","الميلاد: أكماسك"],["epi","الغطاس: أكتشيومس"],["cross","الصليب: أكتافوك"],["res","القيامة والخمسين: أكتونك"]]}};
 var CHS={};var VGO={};try{VGO=JSON.parse(sessionStorage.getItem("khulagi.vg")||"{}")}catch(e){}
 /* فئات اليوم (من «ملاحظات طقسية» في كتاب ألحان الطقس السنوي — أسامة لطفي):
@@ -1029,10 +1031,15 @@ function vgDef(g,x){
   if(g==="dawra")return x.cat==="L"?"lent":(x.cat==="W"||x.cat==="LW")?"fast":"fai";
   if(g==="tish")return x.cat==="L"?"lent":(x.cat==="F")?"long":"short";
   if(g==="akee")return x.ak;
+  if(g==="sos"||g==="krd")return x.cat==="L"?"lent":"ann";
   return ""}
 function vgSel(g){var x=VGD[g];if(!x)return "";return vgDef(g,vgCtx())}
 function vgSig(){return Object.keys(VGD).map(function(g){return vgSel(g)}).join("|")}
-function vitems(c){return c.items.filter(function(it){if(!it.va)return true;var a=it.va.split(":");return vgSel(a[0])===a[1]})}
+/* كلمة تتغير بالمناسبة في المردات (لأنك أتيتَ/ وُلدتَ/ اعتمدتَ/ صُلبتَ/ قمتَ وخلّصتَنا): {ak} في ملفات المحتوى */
+var AKW={ord:{ar:"أتيتَ",tr:"أك إي",cop:"ⲁⲕⲓ"},nat:{ar:"وُلدتَ",tr:"أكماسك",cop:"ⲁⲕⲙⲁⲥⲕ"},epi:{ar:"اعتمدتَ",tr:"أكتشيومس",cop:"ⲁⲕϭⲓⲱⲙⲥ"},cross:{ar:"صُلبتَ",tr:"أكتافوك",cop:"ⲁⲕⲧⲁⲩⲱⲕ"},res:{ar:"قمتَ",tr:"أكتونك",cop:"ⲁⲕⲧⲱⲛⲕ"}};
+function akFill(it){if(!it||it.k!=="p"||!((it.ar&&it.ar.indexOf("{ak}")>=0)||(it.tr&&it.tr.indexOf("{ak}")>=0)||(it.cop&&it.cop.indexOf("{ak}")>=0)))return it;
+  var w=AKW[vgSel("akee")]||AKW.ord,c=Object.assign({},it);if(c.ar)c.ar=c.ar.split("{ak}").join(w.ar);if(c.tr)c.tr=c.tr.split("{ak}").join(w.tr);if(c.cop)c.cop=c.cop.split("{ak}").join(w.cop);return c}
+function vitems(c){return c.items.filter(function(it){if(!it.va)return true;var a=it.va.split(":");return vgSel(a[0])===a[1]}).map(akFill)}
 function vgBar(c){var gs=[];c.items.forEach(function(it){if(it.va){var g=it.va.split(":")[0];if(VGD[g]&&gs.indexOf(g)<0)gs.push(g)}});
   if(!gs.length)return "";
   return gs.map(function(g){var cur=vgSel(g),o=VGD[g].o.filter(function(q){return q[0]===cur})[0]||["",""],pt=o[1].split(": ");
@@ -1302,6 +1309,20 @@ function guideView(){
   h+='<section class="gs" id="g-nav"><h3>كيف تتنقل بين الصفحات</h3><div class="gn"><ul><li><b>الشريط السفلي</b>: اليوم، القداس، قوائمي، المكتبة. هو الطريق الرئيسي بين الصفحات.</li><li><b>الشاشة الأولى</b>: صورة كاملة بالتاريخ فقط. اسحب لأعلى لتظهر ورقة اليوم، واسحب لتحت لتعود للصورة.</li><li><b>جوه القراءة</b>: «التالي» في آخر الصفحة أو السحب يمين ويسار ينقلانك بين الأجزاء، واسم القسم في البانر يفتح قائمة الأقسام، ومقبض الفهرس على الحافة.</li><li><b>الإعدادات</b>: زر ☰ أعلى الشاشة. فيها المظهر والخط وبداية التطبيق والنسخة الاحتياطية وهذا الدليل.</li><li><b>أزرار تظهر جوه القراءة فقط</b>: ＋ (القوائم) وأ+ أ− (الخط).</li></ul></div></section>';
   P.forEach(function(x){h+='<section class="gs" id="g-'+x.id+'"><h3>'+esc(x.title)+'</h3><p class="gsum">'+esc(x.summary)+'</p><img class="gimg" loading="lazy" src="'+x.img+'" alt="لقطة شاشة: '+esc(x.title)+'"><ol class="gl">'+x.items.map(function(i){return '<li><i>'+ar9(i[0])+'</i><div><b>'+esc(i[1])+'</b><span>'+esc(i[2])+'</span></div></li>'}).join("")+'</ol>'+(x.nav?'<p class="gnav">↔ '+esc(x.nav)+'</p>':'')+'</section>'});
   app.innerHTML=h+bnav('');window.scrollTo(0,0)}
+function hymnMapView(){
+  ctl(false);document.title="خريطة الألحان والمردات — الخولاجي";
+  var LN={raf:"رفع البخور",bas:"الباسيلي",greg:"الغريغوري",cyr:"الكيرلسي"};
+  var h='<div class="gh"><h2>🗺 خريطة الألحان والمردات</h2></div><p class="gsum">كل قطعة بترتيبها في القداس، وأي لحن أو مرد له موسم أو يوم معيّن بيظهر تحته بشرطه، وعلامة ✔ على اللي يظهر النهاردة. (مسوّدة — تُراجع مع كتاب الأستاذ أسامة لطفي وموقع سانتا كلا.)</p><div class="gtoc">'+["bas","greg","cyr"].map(function(k){return '<button data-gs="hm-'+k+'">'+LN[k]+'</button>'}).join("")+'</div>';
+  ["bas","greg","cyr"].forEach(function(lk){
+    var ids=[];try{ids=massSeq({lit:lk})}catch(e){}
+    h+='<section class="gs" id="hm-'+lk+'"><h3>'+LN[lk]+'</h3><ol class="hml">';
+    ids.forEach(function(id){var b=BYID[id],c=D.content[id];if(!b)return;
+      var gs={};(c&&c.items||[]).forEach(function(it){if(it.va){var g=it.va.split(":")[0];gs[g]=1}});
+      var rows=Object.keys(gs).map(function(g){var d=VGD[g];if(!d)return"";var cur=vgSel(g);
+        return '<div class="hmv"><b>'+esc(d.n)+'</b>'+d.o.map(function(q){return '<div'+(q[0]===cur?' class="hmon"':'')+'>'+(q[0]===cur?'✔ ':'• ')+esc(q[1])+'</div>'}).join("")+'</div>'}).join("");
+      h+='<li><a href="#/s/'+id+'">'+esc(b.title)+'</a>'+(b.has?'':' <small>— قريبًا</small>')+rows+'</li>'});
+    h+='</ol></section>'});
+  app.innerHTML=h+bnav('');window.scrollTo(0,0)}
 function medView(){
   ctl(false);document.title="تأملاتي — الخولاجي";
   var h='<div class="home hp"><div class="hpt">تأملاتي</div><p class="hint" style="margin:0 2px 8px">الأجزاء التي فيها تأملات مكتوبة. اضغط جزءًا لقراءته ثم افتح 💭 من الدرج السفلي.</p><div class="list">';
@@ -1437,6 +1458,7 @@ function moreView(){
    R(I('<path d="M4 6h16M4 12h16M4 18h10"/>'),"ألحان الطقس","تي شوري وطاي شوري والهيتنيات",'data-nav="#/hymns"')+
    R(I('<path d="M5 5h14v14H5z"/><path d="M8 9h8M8 13h8"/>'),"تأملاتي","ما كتبته وملاحظاتك",'data-bn="med"')+
    R(I('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.500-3.500"/>'),"دراسة","مقارنة القداسات والقاموس والخطة",'data-bn="study"')+
+   R(I('<path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/>'),"خريطة الألحان والمردات","كل لحن ومرد: مكانه ومتى يظهر",'data-nav="#/hymnmap"')+
    R(I('<path d="M4 4h16v16H4z"/><path d="M8 8h8M8 12h8M8 16h5"/>'),"دليل البرنامج","شرح كل صفحة بلقطات",'data-nav="#/guide"')+
    R(I('<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>'),"الإعدادات","المظهر والخط والقراءة",'data-opensettings="1"')+
    '</div>'+bnav('more');
@@ -1611,8 +1633,10 @@ function massSeq(o){o=o||{};
   if(ok("tk-50"))hetIds.push("tk-50");
   var TRIS={nativity:"tk-66",epiphany:"tk-67",holyweek:"tk-68",joysat:"tk-68",resurrection:"tk-69",pascha:"tk-69",thomas:"tk-69",ascension:"tk-70",pentecost:"tk-70"};
   var tris=(TRIS[occ]&&ok(TRIS[occ]))?[TRIS[occ]]:(/^pascha-sun\d$/.test(occ)&&ok("tk-69")?["tk-69"]:[]);
+  /* السنكسار يُقرأ طوال العام ما عدا الخمسين المقدسة وعيد القيامة وأسبوع الآلام وأحد الشعانين (ملاحظات طقسية — أسامة لطفي) */
+  var noSyn=/^(resurrection|pascha|thomas|ascension|pentecost|holyweek|palm|joysat|pascha-sun\d)$/.test(occ);
   var mass=[];s0.concat(s1,s2,s3).forEach(function(id){if(/-rushum$/.test(id)||/-qisma-intro$/.test(id))return;mass.push(id);
-    if(id==="bas-paul"){hetIds.forEach(function(h){mass.push(h)});mass.push("rd-boulos")}else if(id==="bas-qadasat"){tris.forEach(function(h){mass.push(h)})}else if(id==="bas-kathulikon")mass.push("rd-catholicon");else if(id==="bas-ibraxis")mass.push("rd-abraksis","rd-syn");else if(id==="bas-sir-ing")mass.push("rd-liturgy")});
+    if(id==="bas-paul"){hetIds.forEach(function(h){mass.push(h)});mass.push("rd-boulos")}else if(id==="bas-qadasat"){tris.forEach(function(h){mass.push(h)})}else if(id==="bas-kathulikon")mass.push("rd-catholicon");else if(id==="bas-ibraxis"){mass.push("rd-abraksis");if(!noSyn)mass.push("rd-syn")}else if(id==="bas-sir-ing")mass.push("rd-liturgy")});
   /* ألحان التوزيع بعد الاعتراف / قبل التناول */
   var at=-1;mass.forEach(function(id,i){if(/-(itiraf|before-comm)$/.test(id))at=i});
   if(at<0)mass.forEach(function(id,i){if(at<0&&/-after-comm$/.test(id))at=i-1});
@@ -1930,6 +1954,7 @@ function route(){
   else if(h==="dxlist")dxView();
   else if(h==="cal")calView();
   else if(h==="guide")guideView();
+  else if(h==="hymnmap")hymnMapView();
   else if(h==="mass")litTab();
   else if(h==="lit")preView();
   else if((h==="read"||h==="syn")&&window.KD)KD.view(h);
