@@ -175,3 +175,8 @@ details.st summary small{margin-inline-start:auto}
 .stl button.rd span{opacity:.55}.stl button em{font-style:normal;font-size:11px;opacity:.6;white-space:nowrap}.stl button em.own{color:var(--ac,#8a6a1f);opacity:1}
 .cmpt{margin:8px 14px 0;font-size:12.5px}.cmpt .r{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:4px;padding:7px 0;border-top:1px solid rgba(128,128,128,.2);align-items:center}
 .cmpt .r.h{border:0;font-weight:700}.cmpt i{font-style:normal;font-weight:600}.cmpt span.on{color:var(--ac,#8a6a1f);font-weight:700}.cmpt small{display:block;opacity:.6;font-weight:400}
+/* أدوار الخطوط من الإعدادات تغلب خط الواجهة: الإرشادات والتأمل والشروحات والهمسات */
+html body .rubi,html body .rub,html body .rub *{font-family:var(--ff-rub,"Amiri",serif)!important}
+html body .exp,html body .exp *{font-family:var(--ff-exp,"Amiri",serif)!important}
+html body .wh,html body .wh *{font-family:var(--ff-wh,"Tajawal",sans-serif)!important}
+html body .medc,html body .medc *,html body .med .mt{font-family:var(--ff-med,"Tajawal",sans-serif)!important}

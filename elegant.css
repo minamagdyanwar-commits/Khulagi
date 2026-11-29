@@ -1,5 +1,5 @@
 /* طبقة التنسيق الهادئ: توحيد الشكل في كل الصفحات (ما عدا نص القراءة نفسه). تعتمد على ألوان الثيم المختار فتعمل مع كل الثيمات. */
-:root{--e-line:color-mix(in srgb,var(--ink) 13%,transparent);--e-soft:color-mix(in srgb,var(--ink) 6%,transparent);--e-card:color-mix(in srgb,var(--card) 92%,transparent);--e-on:#fff;--e-ui:"Tajawal","Cairo",sans-serif;--e-head:"Reem Kufi","Amiri",serif;--e-g:16px}
+:root{--e-line:color-mix(in srgb,var(--ink) 13%,transparent);--e-soft:color-mix(in srgb,var(--ink) 6%,transparent);--e-card:color-mix(in srgb,var(--card) 92%,transparent);--e-on:#fff;--e-ui:"Tajawal","Cairo",sans-serif;--e-head:var(--ff-head,"Reem Kufi","Amiri",serif);--e-g:16px}
 :root:not([data-theme]),:root[data-theme=night],:root[data-theme=forest],:root[data-theme=royal],:root[data-theme=amoled],:root[data-theme=dawn],:root[data-theme=ocean],:root[data-theme=crimson],:root[data-theme=ash],:root[data-theme=churchnight]{--e-on:#1b1409}
 /* خلفية هادئة بدل الصورة المغبّشة */
 html[data-pg="l"] #bgimg{display:none}
