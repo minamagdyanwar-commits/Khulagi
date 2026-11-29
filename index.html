@@ -1663,7 +1663,7 @@ function riteMini(d,pr){
   return '<div class="rtm"><div class="rtd"><button class="kcl" data-nav="#/cal">📅 '+(cd?ar9(cd.d)+' '+esc(CMN[cd.m])+' '+ar9(cd.y)+' للشهداء':'')+' ‹ التقويم</button><span>'+esc(gd)+'</span></div><div class="rtm1"><b>🕯 '+esc(r.rite)+'</b></div><p class="rtx">'+esc(RITED[r.rite]||"")+'</p><div class="rtm2">'+ch+'</div><ul class="rtf">'+facts+'</ul>'+((r.occNotes&&r.occNotes.length)?'<details><summary>ملاحظات مناسبة اليوم ('+ar9(r.occNotes.length)+')</summary><ul>'+r.occNotes.map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ul></details>':'')+'<small class="rts">المصدر: «ملاحظات طقسية» — كتاب أسامة لطفي (مسوّدة، لا تحل محل توجيه الكاهن).</small>'+bh+'</div>'}
 /* ===== ألحان الطقس: اختصارات إلى أماكنها داخل الأقسام ===== */
 var HYMNS=[
- {n:"تي شوري · طاي شوري",vk:"tish",al:["تي شوري","طاي شوري","إنثو تيه تي شوري"],id:"bas-paul",m:"ϯϣⲟⲩⲣⲏ",d:"الشورية الذهب (تي شوري نوب) — داخل «سر البولس»"},
+ {n:"تي شوري · طاي شوري",vk:"tish",al:["تي شوري","طاي شوري","إنثو تيه تي شوري"],id:"bas-paul",m:"ϣⲟⲩⲣⲏ",d:"الشورية الذهب (طاي شوري / تي شوري / إنثو تي تي شوري بحسب اليوم) — داخل «سر البولس»"},
  {n:"الهيتنيات",al:["الهيتنيات","هيتنيات"],id:"bas-aspasmos",m:"ϩⲓⲧⲉⲛ ⲛⲓⲡⲣⲉⲥⲃⲓⲁ",d:"«هيتين ني بريسفيا» (بشفاعات…) — داخل «الأسبسمسات»"},
  {n:"ليلويا فاي بيه بي",al:["ليلويا فاي بيه بي"],id:"bas-dawra",m:"ⲫⲁⲓ ⲡⲉ ⲡⲓϩⲟⲟⲩ",vg:["dawra","fai"],d:"«هذا هو اليوم» — داخل «دورة الحمل»"},
  {n:"ليلويا چيه إفميڤي",al:["ليلويا چيه إفميڤي","ليلويا جيه إفميفي","چيه إفميڤي"],id:"bas-dawra",m:"ϫⲉ ⲫⲙⲉⲩⲓ",vg:["dawra","fast"],d:"«إن فكر الإنسان يعترف لك» (أيام الصوم) — داخل «دورة الحمل»"},
