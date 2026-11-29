@@ -273,3 +273,15 @@ html body .mlist .mr.sub i{color:var(--acc)}
 .mx.lv2,.mx.lv3{border-bottom:1px dotted var(--e-line,var(--line))}
 #idx .mx>.mxh{padding:10px 6px}
 html body .mlist .mx.open>.mxh{background:color-mix(in srgb,var(--acc) 8%,transparent);border-radius:10px}
+/* القراءات: عنوان القراءة والشاهد والختام بألوان مميزة، وصفوفها في الفهرس والقائمة */
+.rdl{margin:10px 14px;text-align:center;line-height:1.9}
+.rdl.rdt{font-weight:800;font-size:1.08em;color:var(--acc);padding:8px 10px;border-block:2px solid color-mix(in srgb,var(--acc) 45%,transparent)}
+.rdl.rds{color:#b0761a;font-weight:700;font-size:.95em}
+:root[data-theme=ink] .rdl.rds,:root[data-mode=dark] .rdl.rds{color:#e2b85b}
+.rdl.rdc{color:#2f8f5b;font-style:italic;margin-top:14px;padding-top:8px;border-top:1px dotted color-mix(in srgb,#2f8f5b 55%,transparent)}
+:root[data-mode=dark] .rdl.rdc{color:#6fd1a0}
+.rdl.rdp{color:var(--mute);font-size:.88em}
+.rd .rdp{font-size:1.05em;line-height:2.1}
+.mlist .mr.rdrow,#idx .isec.rdrow{background:color-mix(in srgb,#b0761a 9%,transparent);border-inline-start:4px solid #b0761a;border-radius:10px;margin:3px 0}
+.mlist .mr.rdrow span::before,#idx .isec.rdrow span::before{content:"📖 ";font-size:.9em}
+.mlist .mr.rdrow em{background:#b0761a;color:#fff}
