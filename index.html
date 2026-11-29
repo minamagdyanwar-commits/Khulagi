@@ -1330,7 +1330,7 @@ var HSVG='<svg viewBox="0 -62 360 292" preserveAspectRatio="xMidYMid slice" aria
 function vgRow(g,lab,link){var k=vgSel(g),o=(VGD[g].o.filter(function(x){return x[0]===k})[0]||["",""])[1],pt=o.split(": ");
   return '<div class="hvr"><span class="k">'+lab+'</span><span class="v">'+esc(pt[1]||pt[0])+'<small>'+esc(pt[1]?pt[0]:"")+'</small></span><button data-nav="'+link+'">افتح</button></div>'}
 function todayView(){
-  ctl(false);document.title="اليوم — الخولاجي";
+  rdAuto();ctl(false);document.title="اليوم — الخولاجي";
   var t=dxToday(),now=new Date(),hr=now.getHours(),per=hr>=23||hr<4?"n":hr<11?"m":"e";if(!TP)TP=per;
   var ri=resumeInfo(),lp=litProg(S.lit||"bas");
   var sea=t.cd?seasonOf(now,t.cd):[];
@@ -1355,7 +1355,7 @@ function todayView(){
    '</div>'+bnav('home');
   app.innerHTML=h;window.scrollTo(0,0);document.documentElement.classList.remove("sheet-open");OPENHOME=false;if(window.KD)KD.fillHome()}
 function litTab(){
-  ctl(false);document.title="القداس — الخولاجي";
+  rdAuto();ctl(false);document.title="القداس — الخولاجي";
   var lit=S.lit||"bas",DT=window.KS_DATA||{},stg=DT.stages||[["الاستعداد"],["قداس الكلمة"],["قداس المؤمنين"],["القسمة والتناول"]],seen=seenGet(),l=lastGet(),lastSt=null;
   if(l&&BYID[l]&&DT.stageOf){var gm=DT.stageOf[BYID[l].group.id];if(gm&&gm[l]!==undefined)lastSt=gm[l]}
   var h='<div class="hd" style="padding:6px 14px 0">القداس</div><div class="seg">'+["bas","greg","cyr"].map(function(k){return '<button data-lt="'+k+'" class="'+(lit===k?'on':'')+'">'+LNAME[k]+'</button>'}).join("")+'</div>';
@@ -1364,7 +1364,7 @@ function litTab(){
   h+='<div class="mlist">';
   h+=massTreeHtml(massPlan(ids),{cur:l,row:function(r){
     if(r.link)return '<button class="mr lk" data-plout2="'+r.link+'"><i>◈</i><span>'+esc(r.t)+'<small>'+esc(r.sub)+'</small></span><u>‹</u></button>';
-    n++;var id=r.id,cur=l===id,o='<button class="mr'+(seen[id]?' dn':'')+(cur?' cur':'')+'" data-mgo="'+id+'"><i>'+ar9(n)+'</i><span>'+esc(BYID[id].title)+'</span><u>'+(cur?'●':(seen[id]?'✓':'‹'))+'</u></button>';
+    n++;var id=r.id,cur=l===id,o='<button class="mr'+(seen[id]?' dn':'')+(cur?' cur':'')+'" data-mgo="'+id+'"><i>'+ar9(n)+'</i><span>'+esc(BYID[id].title)+(r.tg?'<em>'+r.tg+'</em>':'')+'</span><u>'+(cur?'●':(seen[id]?'✓':'‹'))+'</u></button>';
     partsOf(id).forEach(function(pi){var hy=HYMNS[pi],tag="";if(hy.vk&&VGD[hy.vk]){var cvk=vgSel(hy.vk),ovk=VGD[hy.vk].o.filter(function(q){return q[0]===cvk})[0];if(ovk)tag=ovk[1].split(": ")[0]}else if(hy.vg&&VGD[hy.vg[0]]){var oo=VGD[hy.vg[0]].o.filter(function(q){return q[0]===hy.vg[1]})[0];if(oo)tag=oo[1].split(": ")[0]}
       o+='<button class="mr sub" data-mhymn="'+pi+'"><i>↳</i><span>'+esc(hyN(hy))+'<em>اليوم</em>'+(tag?'<small>'+esc(tag)+'</small>':'')+'</span><u>‹</u></button>'});
     return o}});
@@ -1376,7 +1376,7 @@ function litTab(){
   app.innerHTML=h;window.scrollTo(0,0)}
 /* ===== التصميم الجديد: المكتبة بأربعة مداخل + صفحات المواسم ===== */
 var SEAS=[["nineveh","صوم نينوى","#7a5aa8",["nineveh"],[]],["lent","الصوم الكبير","#6b3fa0",["lent","lent-sun1","lent-sun2","lent-sun3","lent-sun4","lent-sun5","lent-sun6","lentfri"],["ol"]],["holy","أسبوع الآلام","#8a2b2b",["holyweek"],["ob","oz"]],["joy","سبت الفرح","#b0842a",["joysat"],["oj"]],["pascha","القيامة والخمسين","#c4962c",["resurrection","pascha","thomas","ascension","pentecost","pascha-sun2","pascha-sun3","pascha-sun4","pascha-sun5","pascha-sun6"],["os"]],["apost","صوم وعيد الرسل","#3b7a57",["apostlesfast","apostles"],["or"]],["nay","النيروز والصليب و٢٩","#a8672a",["nayrouz","cross"],["oc"]],["kiahk","كيهك والميلاد","#1f5f8a",["kiahk","nativity","kiahk-sun1","kiahk-sun2","kiahk-sun3","kiahk-sun4"],["ok"]],["epi","الغطاس واللقان","#1f7a8a",["epiphany"],["oe"]],["palm","لعازر والشعانين","#4a8a3b",["lazarus","palm"],["op"]],["virgin","أعياد العذراء والملائكة","#7a4a7a",["virgin","michael","annunciation"],[]]];
-var SRCL={dox:"مجموعة",tawzi:"مجموعة",mrd:"الأنبا تكلا",arb:"الأنبا تكلا",tmj:"الأنبا تكلا",eps:"الأنبا تكلا",mdk:"الأنبا تكلا",mdd:"الأنبا تكلا",psl:"الأنبا تكلا"};
+var SRCL={dox:"مجموعة",tawzi:"مجموعة",mrd:"الأنبا تكلا",arb:"الأنبا تكلا",tmj:"الأنبا تكلا",eps:"الأنبا تكلا",het:"الأنبا تكلا",mdk:"الأنبا تكلا",mdd:"الأنبا تكلا",psl:"الأنبا تكلا"};
 function srcOf(gid){return SRCL[gid]||(/^o[a-z]$/.test(gid)?"أسامة لطفي":"الخولاجي")}
 var PARTL={all:"الكل",incense:"رفع البخور",mass:"القداس",tawzi:"التوزيع",dox:"ذكصولوجيات"};
 function partOf(x,gid){var t=x.title||"";if(gid==="dox"||/ذكصولوجي/.test(t))return "dox";if(gid==="tawzi"||/مديح|توزيع/.test(t))return "tawzi";if(/أرباع|ربع|رفع بخور|طواف|مقدمة الذكصولوجيات|ختام الذكصولوجيات|مرد المزمور|مرد إنجيل باكر|قانون الختام/.test(t))return "incense";return "mass"}
@@ -1397,7 +1397,7 @@ function ctxSheet(){var k=S.vs||"";
 function seasonSecs(k){var S0=SEAS.filter(function(x){return x[0]===k})[0];if(!S0)return [];var out=[];
   D.groups.forEach(function(g){g.sections.forEach(function(x){var ks=x.occ?x.occ.split(" "):[];var hit=S0[4].indexOf(g.id)>=0||ks.some(function(o){return S0[3].indexOf(o)>=0});if(hit)out.push({x:x,g:g.id,part:partOf(x,g.id)})})});return out}
 function seasonNow(){var o="";try{o=todayOcc()}catch(e){}if(!o)return "";for(var i=0;i<SEAS.length;i++)if(SEAS[i][3].indexOf(o)>=0)return SEAS[i][0];return ""}
-var SSTR=[["dox","الذكصولوجيات"],["mrd","المردات"],["arb","أرباع الناقوس"],["tmj","التمجيدات"],["eps","الإبصاليات"],["mdk","مدائح كيهك"],["mdd","مدائح الدرة"],["psl","تسبحة نصف الليل"],["tawzi","ألحان التوزيع"],["raf","رفع البخور"],["occ","المناسبات"]];
+var SSTR=[["dox","الذكصولوجيات"],["mrd","المردات"],["arb","أرباع الناقوس"],["tmj","التمجيدات"],["eps","الإبصاليات"],["het","الهيتنيات"],["mdk","مدائح كيهك"],["mdd","مدائح الدرة"],["psl","تسبحة نصف الليل"],["tawzi","ألحان التوزيع"],["raf","رفع البخور"],["occ","المناسبات"]];
 function secStrip(cur){return '<div class="sst" role="tablist">'+SSTR.filter(function(x){return x[0]==="occ"||FG().some(function(g){return g.id===x[0]&&g.sections.length})}).map(function(x){return '<button class="'+(x[0]===cur?'on':'')+'" data-nav="#/g/'+x[0]+'">'+x[1]+'</button>'}).join("")+'</div>'}
 function sstFix(){var a=document.querySelector(".sst .on");if(a&&a.scrollIntoView)try{a.scrollIntoView({inline:"center",block:"nearest"})}catch(e){}}
 var MONS=["توت","بابه","هاتور","كيهك","طوبة","أمشير","برمهات","برمودة","بشنس","بؤونة","أبيب","مسرى"];
@@ -1565,6 +1565,8 @@ function rdBuild(){
     else if(BYID[id])BYID[id].has=false});
   RDDONE=true}
 function rdEnsure(){if(!window.KD||!KD.load)return Promise.resolve();return KD.load(["readings.js","syn-h.js","syn-full.js"]).then(rdBuild).catch(function(){})}
+var RDREQ=false;
+function rdAuto(){if(RDDONE||RDREQ)return;RDREQ=true;rdEnsure().then(function(){try{dxd()}catch(e){}var h=location.hash;if(/^#\/(mass|dxlist)/.test(h)||h==="#/"||h===""||h==="#")route();else if(document.documentElement.classList.contains("ix-open")){try{buildIdx()}catch(e){}}})}
 function rdSoon(fn){if(RDDONE)return;rdEnsure().then(function(){if(RDDONE&&fn)fn()})}
 function todayOcc(dt){dt=dt||new Date();var k=[];try{k=window.KCAL?KCAL.occasions(dt).keys:[]}catch(e){}
   for(var i=0;i<OCCL.length;i++){if(k.indexOf(OCCL[i][0])>=0&&occIds(OCCL[i][0]).length)return OCCL[i][0]}return ""}
@@ -1594,8 +1596,16 @@ function massSeq(o){o=o||{};
     var hi=s1.indexOf("bas-hijab");if(own1.length){if(hi>=0)s1.splice.apply(s1,[hi,1].concat(own1));else s1=s1.concat(own1)}}
   /* الأسبسمس: القداسان الغريغوري والكيرلسي يُحيلان عليه ويقال بعد صلاة الصلح كما في الباسيلي */
   if(lit!=="bas"&&ok("bas-aspasmos")&&s2.indexOf("bas-aspasmos")<0){var sk=lit==="greg"?(s2.indexOf("greg-solh2")>=0?"greg-solh2":"greg-solh"):"cyr-solh",si=s2.indexOf(sk);s2.splice(si>=0?si+1:0,0,"bas-aspasmos")}
+  /* الهيتنيات بعد الشورية وقبل البولس: الخاصة بالمناسبة أو بقديس اليوم، وإلا العامة؛ ثم ختام الهيتنيات */
+  var HETOCC={nativity:["tk-189","ok-2-15"],kiahk:["ok-1-20"],epiphany:["oe-4-3"],nineveh:["tk-207","ol-1-17"],lent:["ol-1-17"],"lent-sun1":["ol-1-17"],"lent-sun2":["ol-1-17"],"lent-sun3":["ol-1-17"],"lent-sun4":["ol-1-17"],"lent-sun5":["ol-1-17"],"lent-sun6":["ol-1-17"],lazarus:["op-2-1"],palm:["op-6-2"],resurrection:["tk-242","tk-243","os-2-6"],pascha:["os-2-6"],apostlesfast:["or-3-8"],apostles:["or-6-4"],cross:["oc-6-4"]};
+  var hetIds=[],hSpec=(HETOCC[occ]||[]).filter(ok);
+  var dxTitle=dx.map(function(i){return BYID[i]?BYID[i].title:""}).join(" ");if(/مارمينا|مار مينا|أبا مينا/.test(dxTitle)&&ok("tk-293"))hSpec.push("tk-293");
+  if(hSpec.length)hetIds=hSpec;else if(ok("tk-48"))hetIds=["tk-48"];
+  if(ok("tk-50"))hetIds.push("tk-50");
+  var TRIS={nativity:"tk-66",epiphany:"tk-67",holyweek:"tk-68",joysat:"tk-68",resurrection:"tk-69",pascha:"tk-69",thomas:"tk-69",ascension:"tk-70",pentecost:"tk-70"};
+  var tris=(TRIS[occ]&&ok(TRIS[occ]))?[TRIS[occ]]:(/^pascha-sun\d$/.test(occ)&&ok("tk-69")?["tk-69"]:[]);
   var mass=[];s0.concat(s1,s2,s3).forEach(function(id){if(/-rushum$/.test(id)||/-qisma-intro$/.test(id))return;mass.push(id);
-    if(id==="bas-paul")mass.push("rd-boulos");else if(id==="bas-kathulikon")mass.push("rd-catholicon");else if(id==="bas-ibraxis")mass.push("rd-abraksis","rd-syn");else if(id==="bas-sir-ing")mass.push("rd-liturgy")});
+    if(id==="bas-paul"){hetIds.forEach(function(h){mass.push(h)});mass.push("rd-boulos")}else if(id==="bas-qadasat"){tris.forEach(function(h){mass.push(h)})}else if(id==="bas-kathulikon")mass.push("rd-catholicon");else if(id==="bas-ibraxis")mass.push("rd-abraksis","rd-syn");else if(id==="bas-sir-ing")mass.push("rd-liturgy")});
   /* ألحان التوزيع بعد الاعتراف / قبل التناول */
   var at=-1;mass.forEach(function(id,i){if(/-(itiraf|before-comm)$/.test(id))at=i});
   if(at<0)mass.forEach(function(id,i){if(at<0&&/-after-comm$/.test(id))at=i-1});
@@ -2106,20 +2116,26 @@ function massPlan(ids){
   var out=[],last="";
   var push=function(h,hint){if(h!==last){out.push({h:h,hint:hint||""});last=h}};
   var lk=function(href,t,sub){out.push({link:href,t:t,sub:sub||""})};
+  var haveRd=!!(BYID["rd-oshia"]&&BYID["rd-oshia"].has||BYID["rd-bakr"]&&BYID["rd-bakr"].has||BYID["rd-boulos"]&&BYID["rd-boulos"].has);
   ids.forEach(function(id){
-    var b=BYID[id],g=b&&b.group.id,h;
-    if(id==="raf-after-ing"){push("رفع بخور باكر","يُقال بنفس نص رفع بخور عشية أعلاه، ويختلف الإنجيل");push("إنجيل باكر");lk("#/read","إنجيل باكر (قراءة اليوم)","من صفحة القراءات");last=""}
+    var b=BYID[id],g=b&&b.group.id,h,isRd=/^rd-/.test(id);
+    if(id==="rd-bakr"){push("رفع بخور باكر","يُقال بنفس نص رفع بخور عشية أعلاه، ويختلف الإنجيل");last=""}
+    if(id==="raf-after-ing"&&!(BYID["rd-bakr"]&&BYID["rd-bakr"].has)){push("رفع بخور باكر","يُقال بنفس نص رفع بخور عشية أعلاه، ويختلف الإنجيل");push("إنجيل باكر");lk("#/read","إنجيل باكر (قراءة اليوم)","من صفحة القراءات");last=""}
     if(g==="arb")h="أرباع الناقوس (بعد صلاة الشكر)";
-    else if(g==="raf")h=(id==="raf-reading")?"إنجيل عشية":(id==="raf-after-ing"||id==="raf-tahalil"||id==="raf-blessing")?"ختام رفع البخور":"رفع بخور عشية";
+    else if(id==="rd-oshia"||id==="raf-reading")h="إنجيل عشية";
+    else if(id==="rd-bakr")h="إنجيل باكر";
+    else if(g==="raf")h=(id==="raf-after-ing"||id==="raf-tahalil"||id==="raf-blessing")?"ختام رفع البخور":"رفع بخور عشية";
     else if(g==="dox")h="ذكصولوجيات اليوم";
     else if(g==="tawzi")h="التوزيع";
+    else if((isRd||g==="het"||/^tk-(66|67|68|69|70)$/.test(id))&&last.indexOf("القداس")===0)h=last;
     else h="القداس — "+plGroupOf(id);
-    push(h);out.push({id:id});
-    if(id==="raf-reading")lk("#/read","إنجيل عشية (قراءة اليوم)","من صفحة القراءات");
-    if(id==="bas-paul")lk("#/read","البولس","قراءة اليوم — مكانها هنا في القداس");
-    if(id==="bas-kathulikon")lk("#/read","الكاثوليكون","قراءة اليوم — مكانها هنا في القداس");
-    if(id==="bas-ibraxis"){lk("#/read","الإبركسيس","قراءة اليوم — مكانها هنا في القداس");lk("#/syn","السنكسار","يُقرأ بعد الإبركسيس")}
-    if(id==="bas-sir-ing")lk("#/read","إنجيل القداس","قراءة اليوم — مكانها هنا في القداس")});
+    push(h);out.push({id:id,rd:isRd&&id!=="rd-oshia"&&id!=="rd-bakr",rdp:isRd,tg:isRd?"قراءة":(g==="het"?"هيتنيات":(/^tk-(66|67|68|69|70)$/.test(id)?"للموسم":""))});
+    if(!haveRd){
+      if(id==="raf-reading")lk("#/read","إنجيل عشية (قراءة اليوم)","من صفحة القراءات");
+      if(id==="bas-paul")lk("#/read","البولس","قراءة اليوم");
+      if(id==="bas-kathulikon")lk("#/read","الكاثوليكون","قراءة اليوم");
+      if(id==="bas-ibraxis"){lk("#/read","الإبركسيس","قراءة اليوم");lk("#/syn","السنكسار","يُقرأ بعد الإبركسيس")}
+      if(id==="bas-sir-ing")lk("#/read","إنجيل القداس","قراءة اليوم")}});
   return out}
 var MXO={};try{MXO=JSON.parse(sessionStorage.getItem("khulagi.mx")||"{}")}catch(e){}
 function massTree(plan){
@@ -2143,11 +2159,11 @@ function massNodeHtml(n,path,ctx,lv){var key=path+"/"+n.t,open=MXO[key]!==undefi
   return '<div class="mx lv'+lv+(open?' open':'')+'"><button class="mxh" data-mx="'+esc(key)+'"><span>'+esc(n.t)+'</span><small>'+ar9(massCnt(n))+'</small><i>▾</i></button>'+(n.hint?'<div class="mxn">'+esc(n.hint)+'</div>':'')+'<div class="mxb">'+n.k.map(function(x){return x.k?massNodeHtml(x,key,ctx,lv+1):ctx.row(x)}).join("")+'</div></div>'}
 function massTreeHtml(plan,ctx){return massTree(plan).map(function(n){return massNodeHtml(n,"m",ctx,1)}).join("")}
 document.addEventListener("click",function(e){var b=e.target.closest("[data-mx]");if(!b)return;var k=b.getAttribute("data-mx"),p=b.parentNode,o=!p.classList.contains("open");p.classList.toggle("open",o);MXO[k]=o;try{sessionStorage.setItem("khulagi.mx",JSON.stringify(MXO))}catch(x){}});
-function plIdxHtml(){var l=dxc(),a=dxl().filter(function(x){return BYID[x]&&BYID[x].has}),seen=seenGet(),cur=CUR.id;
+function plIdxHtml(){rdAuto();var l=dxc(),a=dxl().filter(function(x){return BYID[x]&&BYID[x].has}),seen=seenGet(),cur=CUR.id;
   var h='<div class="ixh"><b>'+esc(l.name)+'</b><span><button data-ixc="1" aria-label="إغلاق">✕</button></span></div><div class="ixqj" aria-label="روابط سريعة"><button class="on"><i>⛪</i><span>القداس الحالي</span></button>'+(l.id==="fx-today"?[["bas","باسيلي"],["greg","غريغوري"],["cyr","كيرلسي"]].map(function(q){return '<button class="'+((S.lit||"bas")===q[0]?'cur':'')+'" data-plswitch="'+q[0]+'"><i>⇄</i><span>'+q[1]+'</span></button>'}).join(""):"")+[["الذكصولوجيات","#/g/dox","🌟"],["التوزيع","#/g/tawzi","🎶"],["المردات","#/g/mrd","📜"],["القراءات","#/read","📖"],["المكتبة","#/lib","📚"],["الرئيسية","#/","⌂"]].map(function(x){return '<button data-plout="'+x[1]+'"><i>'+x[2]+'</i><span>'+x[0]+'</span></button>'}).join("")+'</div><div class="ixm"><span>'+ar9(a.length)+' قسمًا بالترتيب</span><span class="ixmb"><button data-plmore="1">قوائمي ‹</button></span></div><div id="ixl" class="plx">',last="";
   if(l.id==="fx-today"){h+=massTreeHtml(massPlan(a),{cur:cur,row:function(r){
       if(r.link)return '<button class="isec" data-plout="'+r.link+'"><span>◈ '+esc(r.t)+'</span></button>';
-      var id=r.id,o='<button class="isec'+(id===cur?' cur':'')+(seen[id]?' dn':'')+'" data-plgo="'+id+'"><span>'+esc(BYID[id].title)+'</span>'+(seen[id]?'<small>✓</small>':'')+'</button>';
+      var id=r.id,o='<button class="isec'+(id===cur?' cur':'')+(seen[id]?' dn':'')+'" data-plgo="'+id+'"><span>'+esc(BYID[id].title)+(r.tg?' · '+r.tg:'')+'</span>'+(seen[id]?'<small>✓</small>':'')+'</button>';
       partsOf(id).forEach(function(i){o+='<button class="isec sub" data-hymn="'+i+'"><span>↳ '+esc(hyN(HYMNS[i]))+'</span></button>'});return o}})}
   else a.forEach(function(id){var g=plGroupOf(id);if(g!==last){h+='<div class="plh">'+esc(g)+'</div>';last=g}
     h+='<button class="isec'+(id===cur?' cur':'')+(seen[id]?' dn':'')+'" data-plgo="'+id+'"><span>'+esc(BYID[id].title)+'</span>'+(seen[id]?'<small>✓</small>':'')+'</button>';
