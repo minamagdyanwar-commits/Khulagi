@@ -1592,6 +1592,8 @@ function massSeq(o){o=o||{};
   if(lit!=="bas"){var own=D.groups.filter(function(x){return x.id===lit})[0],m=(window.KS_DATA&&KS_DATA.stageOf&&KS_DATA.stageOf[lit])||{};
     var own1=own?own.sections.filter(function(x){return m[x.id]===1&&ok(x.id)}).map(function(x){return x.id}):[];
     var hi=s1.indexOf("bas-hijab");if(own1.length){if(hi>=0)s1.splice.apply(s1,[hi,1].concat(own1));else s1=s1.concat(own1)}}
+  /* الأسبسمس: القداسان الغريغوري والكيرلسي يُحيلان عليه ويقال بعد صلاة الصلح كما في الباسيلي */
+  if(lit!=="bas"&&ok("bas-aspasmos")&&s2.indexOf("bas-aspasmos")<0){var sk=lit==="greg"?(s2.indexOf("greg-solh2")>=0?"greg-solh2":"greg-solh"):"cyr-solh",si=s2.indexOf(sk);s2.splice(si>=0?si+1:0,0,"bas-aspasmos")}
   var mass=[];s0.concat(s1,s2,s3).forEach(function(id){if(/-rushum$/.test(id)||/-qisma-intro$/.test(id))return;mass.push(id);
     if(id==="bas-paul")mass.push("rd-boulos");else if(id==="bas-kathulikon")mass.push("rd-catholicon");else if(id==="bas-ibraxis")mass.push("rd-abraksis","rd-syn");else if(id==="bas-sir-ing")mass.push("rd-liturgy")});
   /* ألحان التوزيع بعد الاعتراف / قبل التناول */
