@@ -1370,7 +1370,7 @@ function litTab(){
   /* مقارنة بين القداسات الثلاثة */
   h+='<div class="hsh" style="margin:16px 14px 0"><b>مقارنة القداسات</b><small>الخاص بكل قداس، والباقي مشترك</small></div><div class="cmpt"><div class="r h"><i></i>'+["bas","greg","cyr"].map(function(k){return '<b>'+LNAME[k]+'</b>'}).join("")+'</div>'+
    stg.map(function(sg,i){return '<div class="r"><i>'+esc(sg[0])+'</i>'+["bas","greg","cyr"].map(function(k){var a=stageSecs(k,i),o=a.filter(function(x){return BYID[x.id].group.id===k}).length;return '<span class="'+(k===lit?'on':'')+'">'+ar9(o)+' خاص'+(a.length>o?' <small>+'+ar9(a.length-o)+' مشترك</small>':'')+'</span>'}).join("")+'</div>'}).join("")+'</div>';
-  h+='<button class="tdstart" data-nav="#/pre">ابدأ القداس ‹</button><button class="tdalt" data-nav="#/g/'+lit+'">كل أقسام «'+LNAME[lit]+'» ‹</button>'+bnav('lit');
+  h+='<button class="tdstart" data-mstart="1">ابدأ قداس اليوم ‹</button><button class="tdalt" data-dxcopy="1">انسخ قداس اليوم إلى قائمة خاصة بي لأعدّلها ‹</button><button class="tdalt" data-nav="#/g/'+lit+'">كل أقسام «'+LNAME[lit]+'» ‹</button>'+bnav('lit');
   app.innerHTML=h;window.scrollTo(0,0)}
 /* ===== التصميم الجديد: المكتبة بأربعة مداخل + صفحات المواسم ===== */
 var SEAS=[["nineveh","صوم نينوى","#7a5aa8",["nineveh"],[]],["lent","الصوم الكبير","#6b3fa0",["lent","lent-sun1","lent-sun2","lent-sun3","lent-sun4","lent-sun5","lent-sun6","lentfri"],["ol"]],["holy","أسبوع الآلام","#8a2b2b",["holyweek"],["ob","oz"]],["joy","سبت الفرح","#b0842a",["joysat"],["oj"]],["pascha","القيامة والخمسين","#c4962c",["resurrection","pascha","thomas","ascension","pentecost","pascha-sun2","pascha-sun3","pascha-sun4","pascha-sun5","pascha-sun6"],["os"]],["apost","صوم وعيد الرسل","#3b7a57",["apostlesfast","apostles"],["or"]],["nay","النيروز والصليب و٢٩","#a8672a",["nayrouz","cross"],["oc"]],["kiahk","كيهك والميلاد","#1f5f8a",["kiahk","nativity","kiahk-sun1","kiahk-sun2","kiahk-sun3","kiahk-sun4"],["ok"]],["epi","الغطاس واللقان","#1f7a8a",["epiphany"],["oe"]],["palm","لعازر والشعانين","#4a8a3b",["lazarus","palm"],["op"]],["virgin","أعياد العذراء والملائكة","#7a4a7a",["virgin","michael","annunciation"],[]]];
@@ -1605,7 +1605,7 @@ function dxFixed(d){var keep=d.lists.filter(function(x){return !x.fixed&&x.id.in
   var today=new Date(),oc=todayOcc(today),dxs=[];try{if(window.KS&&KS.forDate)dxs=KS.forDate(today).dx.map(function(x){return x.id}).filter(function(id){return BYID[id]&&BYID[id].has})}catch(e){}
   var on="";OCCL.forEach(function(o){if(o[0]===oc)on=o[1]});
   var all=[{id:"fx-today",name:"قداس اليوم — "+DAYS[today.getDay()]+" "+ar9(today.getDate())+"/"+ar9(today.getMonth()+1)+((function(){try{var r=KCAL.rite(today);return r&&r.tune?" · "+r.tune:""}catch(e){return ""}})())+(on?" · "+on:""),items:massSeq({dt:today,occ:oc,dx:dxs}),fixed:true}].concat(FXL.map(function(f){return {id:f[0],name:f[1],items:massSeq(f[2]),fixed:true,occ:""}}));
-  all=all.filter(function(l){return hid.indexOf(l.id)<0}).map(function(l){var o=ov[l.id];if(o){if(o.name)l.name=o.name;if(o.items)l.items=o.items.slice();l.ed=true}return l});
+  all=all.filter(function(l){return hid.indexOf(l.id)<0}).map(function(l){var o=l.id==="fx-today"?null:ov[l.id];if(o){if(o.name)l.name=o.name;if(o.items)l.items=o.items.slice();l.ed=true}return l});
   d.lists=all.concat(keep);return d}
 function dxd(){var d=null;try{d=JSON.parse(localStorage.getItem("khulagi.dxlists")||"null")}catch(e){}
   if(!d||!Array.isArray(d.lists)||!d.lists.length){var old=[];try{old=JSON.parse(localStorage.getItem("khulagi.dxlist")||"[]")}catch(e){}d={cur:"l1",lists:[{id:"l1",name:"قائمتي",items:Array.isArray(old)?old:[]}]};dxw(d)}
@@ -1614,7 +1614,8 @@ function dxd(){var d=null;try{d=JSON.parse(localStorage.getItem("khulagi.dxlists
   if(!d.lists.some(function(x){return x.id===d.cur}))d.cur=d.lists[0].id;return d}
 function dxc(){var d=dxd();return d.lists.filter(function(x){return x.id===d.cur})[0]}
 function dxl(){return dxc().items}
-function dxs(a){var d=dxd(),t=dxTgt(d);d.lists.forEach(function(x){if(x.id===t.id){x.items=a;if(x.fixed){d.ov=d.ov||{};d.ov[x.id]=d.ov[x.id]||{};d.ov[x.id].items=a.slice()}}});dxw(d)}
+function dxCopyToday(d,items){var nid="l"+Date.now(),nl={id:nid,name:"قائمتي — نسخة من قداس اليوم",items:items.slice()};d.lists.push(nl);d.cur=nid;dxw(d);return nl}
+function dxs(a){var d=dxd(),t=dxTgt(d);if(t.id==="fx-today"){dxCopyToday(d,a);toast("قائمة اليوم ثابتة؛ أنشأتُ لك نسخة خاصة لتعدّلها كما تشاء");return}d.lists.forEach(function(x){if(x.id===t.id){x.items=a;if(x.fixed){d.ov=d.ov||{};d.ov[x.id]=d.ov[x.id]||{};d.ov[x.id].items=a.slice()}}});dxw(d)}
 function dxOv(d,id,k,v){d.ov=d.ov||{};d.ov[id]=d.ov[id]||{};d.ov[id][k]=v}
 function dxBtn(id){var on=dxTgt().items.indexOf(id)>=0;return '<button class="dxp'+(on?' on':'')+'" data-dxadd="'+id+'" aria-label="'+(on?'إزالة من القائمة':'إضافة إلى القائمة')+'">'+(on?'✓':'＋')+'</button>'}
 function dxNb(id,dir){var a=dxl().filter(function(x){return BYID[x]&&BYID[x].has}),i=a.indexOf(id);if(i<0)return null;return a[i+dir]||null}
@@ -1943,6 +1944,7 @@ app.addEventListener("click",function(e){
   var us1=e.target.closest("[data-ustep]");if(us1&&!us1.disabled){var pp=stepPos(parseInt(us1.getAttribute("data-ustep"),10));if(pp){goPos(pp);window.scrollTo(0,0)}return}
   if(e.target.closest("[data-plopen]")){openIdx();return}
   var pst=e.target.closest("[data-plstart]");if(pst){var d12=dxd();d12.cur=pst.getAttribute("data-plstart");dxw(d12);PL=true;reader(CUR.id,undefined,CUR.u);return}
+  var dcp=e.target.closest("[data-dxcopy]");if(dcp){var dd5=dxd(),fx5=dd5.lists.filter(function(x){return x.id==="fx-today"})[0];if(fx5){dxCopyToday(dd5,fx5.items.filter(function(i){return BYID[i]&&BYID[i].has}));toast("أُنشئت قائمتك الخاصة وهي الآن القائمة الحالية");location.hash="#/dxlist"}return}
   var ms=e.target.closest("[data-mstart]");if(ms){var dm1=dxd();dm1.cur="fx-today";dxw(dm1);var fl=dm1.lists.filter(function(x){return x.id==="fx-today"})[0],f1=fl&&fl.items.filter(function(i){return BYID[i]&&BYID[i].has})[0];if(f1){PL=true;setMret("");location.hash="#/s/"+f1}else location.hash="#/pre";return}
   var mg=e.target.closest("[data-mgo]");if(mg){var dm0=dxd();dm0.cur="fx-today";dxw(dm0);PL=true;setMret("");location.hash="#/s/"+mg.getAttribute("data-mgo");return}
   var po2=e.target.closest("[data-plout2]");if(po2){location.hash=po2.getAttribute("data-plout2");return}
