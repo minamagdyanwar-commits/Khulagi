@@ -261,3 +261,4 @@ html body .mlist .mr.sub{padding:8px 4px 8px 4px;padding-inline-start:36px;borde
 html body .mlist .mr.sub span{font-size:.92rem;color:var(--acc)}
 html body .mlist .mr.sub small{display:block;font-size:.7rem;color:var(--mute);line-height:1.4}
 html body .mlist .mr.sub i{color:var(--acc)}
+#idx .ixqj button.cur:not(.on){border-color:var(--acc);color:var(--acc)}
