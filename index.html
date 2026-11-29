@@ -1365,7 +1365,9 @@ function litTab(){
   massPlan(ids).forEach(function(r){
     if(r.h!==undefined){h+='<div class="mh">'+esc(r.h)+(r.hint?'<small>'+esc(r.hint)+'</small>':'')+'</div>';return}
     if(r.link){h+='<button class="mr lk" data-plout2="'+r.link+'"><i>◈</i><span>'+esc(r.t)+'<small>'+esc(r.sub)+'</small></span><u>‹</u></button>';return}
-    n++;var id=r.id,cur=l===id;h+='<button class="mr'+(seen[id]?' dn':'')+(cur?' cur':'')+'" data-mgo="'+id+'"><i>'+ar9(n)+'</i><span>'+esc(BYID[id].title)+'</span><u>'+(cur?'●':(seen[id]?'✓':'‹'))+'</u></button>'});
+    n++;var id=r.id,cur=l===id;h+='<button class="mr'+(seen[id]?' dn':'')+(cur?' cur':'')+'" data-mgo="'+id+'"><i>'+ar9(n)+'</i><span>'+esc(BYID[id].title)+'</span><u>'+(cur?'●':(seen[id]?'✓':'‹'))+'</u></button>';
+    partsOf(id).forEach(function(pi){var hy=HYMNS[pi],tag="";if(hy.vk&&VGD[hy.vk]){var cvk=vgSel(hy.vk),ovk=VGD[hy.vk].o.filter(function(q){return q[0]===cvk})[0];if(ovk)tag=ovk[1].split(": ")[0]}else if(hy.vg&&VGD[hy.vg[0]]){var oo=VGD[hy.vg[0]].o.filter(function(q){return q[0]===hy.vg[1]})[0];if(oo)tag=oo[1].split(": ")[0]}
+      h+='<button class="mr sub" data-mhymn="'+pi+'"><i>↳</i><span>'+esc(hyN(hy))+'<em>اليوم</em>'+(tag?'<small>'+esc(tag)+'</small>':'')+'</span><u>‹</u></button>'})});
   h+='</div>';
   /* مقارنة بين القداسات الثلاثة */
   h+='<div class="hsh" style="margin:16px 14px 0"><b>مقارنة القداسات</b><small>الخاص بكل قداس، والباقي مشترك</small></div><div class="cmpt"><div class="r h"><i></i>'+["bas","greg","cyr"].map(function(k){return '<b>'+LNAME[k]+'</b>'}).join("")+'</div>'+
@@ -1661,12 +1663,13 @@ function riteMini(d,pr){
   return '<div class="rtm"><div class="rtd"><button class="kcl" data-nav="#/cal">📅 '+(cd?ar9(cd.d)+' '+esc(CMN[cd.m])+' '+ar9(cd.y)+' للشهداء':'')+' ‹ التقويم</button><span>'+esc(gd)+'</span></div><div class="rtm1"><b>🕯 '+esc(r.rite)+'</b></div><p class="rtx">'+esc(RITED[r.rite]||"")+'</p><div class="rtm2">'+ch+'</div><ul class="rtf">'+facts+'</ul>'+((r.occNotes&&r.occNotes.length)?'<details><summary>ملاحظات مناسبة اليوم ('+ar9(r.occNotes.length)+')</summary><ul>'+r.occNotes.map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ul></details>':'')+'<small class="rts">المصدر: «ملاحظات طقسية» — كتاب أسامة لطفي (مسوّدة، لا تحل محل توجيه الكاهن).</small>'+bh+'</div>'}
 /* ===== ألحان الطقس: اختصارات إلى أماكنها داخل الأقسام ===== */
 var HYMNS=[
- {n:"تي شوري · طاي شوري",al:["تي شوري","طاي شوري","إنثو تيه تي شوري"],id:"bas-paul",m:"ϯϣⲟⲩⲣⲏ",d:"الشورية الذهب (تي شوري نوب) — داخل «سر البولس»"},
+ {n:"تي شوري · طاي شوري",vk:"tish",al:["تي شوري","طاي شوري","إنثو تيه تي شوري"],id:"bas-paul",m:"ϯϣⲟⲩⲣⲏ",d:"الشورية الذهب (تي شوري نوب) — داخل «سر البولس»"},
  {n:"الهيتنيات",al:["الهيتنيات","هيتنيات"],id:"bas-aspasmos",m:"ϩⲓⲧⲉⲛ ⲛⲓⲡⲣⲉⲥⲃⲓⲁ",d:"«هيتين ني بريسفيا» (بشفاعات…) — داخل «الأسبسمسات»"},
  {n:"ليلويا فاي بيه بي",al:["ليلويا فاي بيه بي"],id:"bas-dawra",m:"ⲫⲁⲓ ⲡⲉ ⲡⲓϩⲟⲟⲩ",vg:["dawra","fai"],d:"«هذا هو اليوم» — داخل «دورة الحمل»"},
  {n:"ليلويا چيه إفميڤي",al:["ليلويا چيه إفميڤي","ليلويا جيه إفميفي","چيه إفميڤي"],id:"bas-dawra",m:"ϫⲉ ⲫⲙⲉⲩⲓ",vg:["dawra","fast"],d:"«إن فكر الإنسان يعترف لك» (أيام الصوم) — داخل «دورة الحمل»"},
  {n:"ليلويا إي إيه إيخون",al:["ليلويا إي إيه إيخون","ليلويا إي إيه إي","إي إيه إي"],id:"bas-dawra",m:"ⲉⲓⲉⲓ ⲉϩⲟⲩⲛ",vg:["dawra","lent"],d:"«أدخل إلى مذبح الله» (الصوم الكبير ونينوى) — داخل «دورة الحمل»"},
- {n:"چيه آك إي",al:["چيه آك إي","جيه آك إي"],id:"bas-paul",m:"ϯⲉⲛⲟⲩⲱϣⲧ",d:"«نسجد لك أيها المسيح… لأنك أتيت (آك إي)» — داخل «سر البولس»"}];
+ {n:"چيه آك إي",vk:"akee",al:["چيه آك إي","جيه آك إي"],id:"bas-paul",m:"ϯⲉⲛⲟⲩⲱϣⲧ",d:"«نسجد لك أيها المسيح… لأنك أتيت (آك إي)» — داخل «سر البولس»"}];
+function hyN(hy){if(hy&&hy.vk&&VGD[hy.vk]){var cur=vgSel(hy.vk),o=VGD[hy.vk].o.filter(function(q){return q[0]===cur})[0];if(o){var pt=o[1].split(": ");return pt[1]||pt[0]}}return hy.n}
 function orderBar(id){
   var rb=retBar();
   var l=dxc(),ok=function(x){return BYID[x]&&BYID[x].has},a=dxl().filter(ok),i=a.indexOf(id),msg="",btn="";
@@ -1675,7 +1678,7 @@ function orderBar(id){
   return rb+(msg?'<div class="ordb"><span>'+esc(msg)+'</span>'+btn+'</div>':'')}
 function partsOf(id){var o=[],vn={},an={};try{Object.keys(VGD).forEach(function(g){VGD[g].o.forEach(function(q){var nm=(q[1].split(": ")[1]||"").trim();if(nm)vn[nm]=1});var cur=vgSel(g);VGD[g].o.forEach(function(q){if(q[0]===cur){var nm=(q[1].split(": ")[1]||"").trim();if(nm)an[nm]=1}})})}catch(e){}
   HYMNS.forEach(function(x,i){if(x.id===id){var n=String(x.n).trim();if(vn[n]&&!an[n])return;o.push(i)}});return o}
-function partsBar(id,cols){var a=partsOf(id);if(!a.length)return '';return '<div class="prts"><small>أجزاء في هذا القسم:</small>'+a.map(function(i){return '<button data-hymn="'+i+'">'+esc(HYMNS[i].n)+'</button>'}).join("")+'</div>'}
+function partsBar(id,cols){var a=partsOf(id);if(!a.length)return '';return '<div class="prts"><small>أجزاء في هذا القسم:</small>'+a.map(function(i){return '<button data-hymn="'+i+'">'+esc(hyN(HYMNS[i]))+'</button>'}).join("")+'</div>'}
 function hymnIdx(name){var n=norm(name);for(var i=0;i<HYMNS.length;i++){if(HYMNS[i].al.some(function(a){return norm(a)===n}))return i}return -1}
 function hymnGo(i){var h=HYMNS[i];if(!h)return;try{closeIdx()}catch(e){}
   if(h.vg){VGO[h.vg[0]]=h.vg[1];try{sessionStorage.setItem("khulagi.vg",JSON.stringify(VGO))}catch(e){}UC={}}
@@ -1951,6 +1954,7 @@ app.addEventListener("click",function(e){
   var us1=e.target.closest("[data-ustep]");if(us1&&!us1.disabled){var pp=stepPos(parseInt(us1.getAttribute("data-ustep"),10));if(pp){goPos(pp);window.scrollTo(0,0)}return}
   if(e.target.closest("[data-plopen]")){openIdx();return}
   var pst=e.target.closest("[data-plstart]");if(pst){var d12=dxd();d12.cur=pst.getAttribute("data-plstart");dxw(d12);PL=true;reader(CUR.id,undefined,CUR.u);return}
+  var mh=e.target.closest("[data-mhymn]");if(mh){var dm6=dxd();dm6.cur="fx-today";dxw(dm6);PL=true;setMret("");hymnGo(+mh.getAttribute("data-mhymn"));return}
   var dcp=e.target.closest("[data-dxcopy]");if(dcp){var dd5=dxd(),fx5=dd5.lists.filter(function(x){return x.id==="fx-today"})[0];if(fx5){dxCopyToday(dd5,fx5.items.filter(function(i){return BYID[i]&&BYID[i].has}));toast("أُنشئت قائمتك الخاصة وهي الآن القائمة الحالية");location.hash="#/dxlist"}return}
   var ms=e.target.closest("[data-mstart]");if(ms){var dm1=dxd();dm1.cur="fx-today";dxw(dm1);var fl=dm1.lists.filter(function(x){return x.id==="fx-today"})[0],f1=fl&&fl.items.filter(function(i){return BYID[i]&&BYID[i].has})[0];if(f1){PL=true;setMret("");location.hash="#/s/"+f1}else location.hash="#/pre";return}
   var mg=e.target.closest("[data-mgo]");if(mg){var dm0=dxd();dm0.cur="fx-today";dxw(dm0);PL=true;setMret("");location.hash="#/s/"+mg.getAttribute("data-mgo");return}
@@ -2113,10 +2117,10 @@ function plIdxHtml(){var l=dxc(),a=dxl().filter(function(x){return BYID[x]&&BYID
       if(r.h!==undefined){h+='<div class="plh">'+esc(r.h)+'</div>';return}
       if(r.link){h+='<button class="isec" data-plout="'+r.link+'"><span>◈ '+esc(r.t)+'</span></button>';return}
       var id=r.id;h+='<button class="isec'+(id===cur?' cur':'')+(seen[id]?' dn':'')+'" data-plgo="'+id+'"><span>'+esc(BYID[id].title)+'</span>'+(seen[id]?'<small>✓</small>':'')+'</button>';
-      partsOf(id).forEach(function(i){h+='<button class="isec sub" data-hymn="'+i+'"><span>↳ '+esc(HYMNS[i].n)+'</span></button>'})})}
+      partsOf(id).forEach(function(i){h+='<button class="isec sub" data-hymn="'+i+'"><span>↳ '+esc(hyN(HYMNS[i]))+'</span></button>'})})}
   else a.forEach(function(id){var g=plGroupOf(id);if(g!==last){h+='<div class="plh">'+esc(g)+'</div>';last=g}
     h+='<button class="isec'+(id===cur?' cur':'')+(seen[id]?' dn':'')+'" data-plgo="'+id+'"><span>'+esc(BYID[id].title)+'</span>'+(seen[id]?'<small>✓</small>':'')+'</button>';
-    partsOf(id).forEach(function(i){h+='<button class="isec sub" data-hymn="'+i+'"><span>↳ '+esc(HYMNS[i].n)+'</span></button>'})});
+    partsOf(id).forEach(function(i){h+='<button class="isec sub" data-hymn="'+i+'"><span>↳ '+esc(hyN(HYMNS[i]))+'</span></button>'})});
   return h+'</div>'}
 function buildIdx(){
   var ix=idxEl(),g=ixGroup();
@@ -2138,7 +2142,7 @@ function idxList(){
   if(us&&!q){var uo=!!IXO.__u;h+='<div class="ixg'+(uo?' open':'')+'"><button class="ixgh" data-ig="__u"><span>قطع هذا الجزء ('+us.length+')</span><span class="ixc">▾</span></button><div class="ixb">';
     us.forEach(function(U,i){h+='<button class="isec'+(i===CUR.u?' cur':'')+'" data-uj="'+i+'"><span>'+(i+1)+'. '+esc(U.head)+'…</span><small>'+esc(U.who||'')+(U.med.length?' · 💭':'')+'</small></button>'});h+='</div></div>'}
   var btn=function(x,kid){var b=BYID[x.id];return '<button class="isec'+(kid?' kid':' ihead')+(x.id===cur?' cur':'')+(b&&b.has?'':' soon')+'" data-igo="'+x.id+'"><span>'+esc(x.title)+'</span><small>'+(x.page?'ص '+x.page:'')+'</small></button>'};
-  var pts=function(id){var a=partsOf(id);return a.length?'<div class="ipt">'+a.map(function(i){return '<button class="isec sub" data-hymn="'+i+'"><span>↳ '+esc(HYMNS[i].n)+'</span></button>'}).join("")+'</div>':''};
+  var pts=function(id){var a=partsOf(id);return a.length?'<div class="ipt">'+a.map(function(i){return '<button class="isec sub" data-hymn="'+i+'"><span>↳ '+esc(hyN(HYMNS[i]))+'</span></button>'}).join("")+'</div>':''};
   var any=false;
   outline(g).forEach(function(e){
     var kids=e.kids.filter(function(k){return !q||norm(k.title).indexOf(q)>-1});

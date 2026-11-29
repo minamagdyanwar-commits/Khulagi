@@ -257,3 +257,7 @@ html body .dxbg.on{border-color:var(--acc);color:var(--acc)}
 html body .dxbg small{color:var(--mute);font-weight:400}
 html body .dxbl{margin:2px 0 6px;max-height:60vh;overflow:auto;border-inline-start:3px solid var(--acc);padding-inline-start:6px}
 html body .dxbl .mv.on{background:color-mix(in srgb,var(--acc) 18%,var(--card));color:var(--acc)}
+html body .mlist .mr.sub{padding:8px 4px 8px 4px;padding-inline-start:36px;border-bottom:1px dotted var(--e-line)}
+html body .mlist .mr.sub span{font-size:.92rem;color:var(--acc)}
+html body .mlist .mr.sub small{display:block;font-size:.7rem;color:var(--mute);line-height:1.4}
+html body .mlist .mr.sub i{color:var(--acc)}
