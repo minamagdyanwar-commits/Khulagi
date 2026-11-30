@@ -895,7 +895,7 @@ function load(){try{var j=JSON.parse(localStorage.getItem("khulagi.settings")||"
 function save(){try{localStorage.setItem("khulagi.settings",JSON.stringify(S))}catch(e){}}
 function lastGet(){try{return localStorage.getItem("khulagi.last")}catch(e){return null}}
 function lastSet(v){try{localStorage.setItem("khulagi.last",v);localStorage.setItem("khulagi.lastts",String(Date.now()))}catch(e){}}
-function seenGet(){try{return JSON.parse(localStorage.getItem("khulagi.seen")||"{}")}catch(e){return {}}}
+function seenGet(){try{var dk=new Date().toDateString();if(localStorage.getItem("khulagi.seenday")!==dk){localStorage.setItem("khulagi.seenday",dk);localStorage.setItem("khulagi.seen","{}")}return JSON.parse(localStorage.getItem("khulagi.seen")||"{}")}catch(e){return {}}}
 function seenSet(id){try{var m=seenGet();if(!m[id]){m[id]=1;localStorage.setItem("khulagi.seen",JSON.stringify(m))}}catch(e){}}
 function effMode(){var m=S.mode||"auto";if(DMon())return"dark";if(m==="auto")m=(window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches)?"light":"dark";return m}
 function DMon(){return false}
@@ -1361,13 +1361,13 @@ function todayView(){
   var chips=[];if(info&&info.weekly&&!(sea.length&&/صوم/.test(sea.join(" "))))chips.push("يوم صوم (أربعاء/جمعة)");if(rite)chips.push("طقس "+rite.rite+(rite.tune?" · يوم "+rite.tune:""));
   var fx=null;try{fx=dxd().lists.filter(function(x){return x.id==="fx-today"})[0]}catch(e){}
   var nfx=fx?fx.items.filter(function(id){return BYID[id]&&BYID[id].has}).length:0;
-  var litG=D.groups.filter(function(x){return x.id===(S.lit||"bas")})[0];var resumed=!!(ri&&ri.id&&lastGet()&&BYID[lastGet()]);
+  var litG=D.groups.filter(function(x){return x.id===(S.lit||"bas")})[0];var lts=0;try{lts=+localStorage.getItem('khulagi.lastts')||0}catch(e){}var resumed=!!(ri&&ri.id&&lastGet()&&BYID[lastGet()]&&new Date(lts).toDateString()===now.toDateString()&&fx&&fx.items.indexOf(lastGet())>=0);
   var h='<div class="hm">'+
    '<div class="hmt"><span class="brand">الخولاجي</span><span class="hmb"><button class="ib" data-bn="search" aria-label="بحث"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.500-3.500"/></svg></button><button class="ib" data-opensettings="1" aria-label="الإعدادات"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg></button></span></div>'+
    ctxBar(1)+'<p class="hms">'+DAYS[now.getDay()]+' '+(t.cd?ar9(t.cd.d)+' '+CMN[t.cd.m]+' '+ar9(t.cd.y)+' للشهداء':'')+' · '+ar9(now.getDate())+'/'+ar9(now.getMonth()+1)+'/'+ar9(now.getFullYear())+'</p>'+
    '<h2 class="hmh">'+esc(sea.length?sea[0].split(" — ")[0]:"يوم من أيام السنة")+'</h2>'+
    (chips.length||sea.length>1?'<div class="hmc">'+sea.slice(1).concat(chips).map(function(x){return '<span class="chip">'+esc(x)+'</span>'}).join("")+'</div>':'')+
-   '<div class="hhero"><small>قداس اليوم'+(rite&&rite.tune?' · '+esc(rite.tune):'')+'</small><h3>'+esc(litG?litG.title:"القداس")+'</h3><p>من رفع البخور حتى التسريح'+(nfx?' · '+ar9(nfx)+' فقرة':'')+'</p>'+
+   '<div class="hhero"><small>قداس اليوم'+(rite&&rite.tune?' · '+esc(rite.tune):'')+'</small><h3>'+esc(fx&&fx.name?fx.name:(litG?litG.title:"القداس"))+'</h3><p>'+esc(litG?litG.title+' · ':'')+'من رفع البخور حتى التسريح'+(nfx?' · '+ar9(nfx)+' فقرة':'')+'</p>'+
    (resumed?'<button class="hlast" data-resume="'+ri.id+'"><span>آخر موضع</span><b>'+esc(ri.title)+'</b><small>'+esc(ri.sub)+'</small></button><div class="hbar"><i style="width:'+lp.p+'%"></i></div>':'')+
    '<div class="hcta"><button class="bw" '+(resumed?'data-resume="'+ri.id+'"':'data-mstart="1"')+'>'+(resumed?'تابع قداس اليوم':'ابدأ قداس اليوم')+'</button><button data-nav="#/mass">الترتيب</button></div></div>'+
    '<div class="hsh"><b>الألحان بحسب اليوم</b><small>من التقويم</small></div><div class="hcard">'+vgRow("tish","الشورية","#/s/bas-paul")+vgRow("dawra","ليلويا الدورة","#/s/bas-dawra")+vgRow("akee","آك إي","#/s/bas-paul")+'</div>'+
