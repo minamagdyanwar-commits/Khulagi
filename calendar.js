@@ -136,6 +136,11 @@ function occasions(dt){
   if(c.d===29&&c.m!==4)add('nativity-monthly','تذكار الميلاد (٢٩ من الشهر)');
   if(c.m===5&&c.d===11)add('epiphany','عيد الغطاس المجيد');
   if(c.m===7&&c.d===29)add('annunciation','عيد البشارة');
+  if(c.m===5&&c.d===6)add('circumcision','عيد الختان المجيد');
+  if(c.m===5&&c.d===13)add('cana','عيد عرس قانا الجليل');
+  if(c.m===6&&c.d===8)add('presentation','عيد دخول المسيح الهيكل');
+  if(c.m===9&&c.d===24)add('flight','عيد دخول المسيح أرض مصر');
+  if(c.m===12&&c.d===13)add('transfiguration','عيد التجلي المجيد');
   if(c.m===11&&c.d===5)add('apostles','عيد الرسل بطرس وبولس');
   if(c.m===3&&c.d===12)add('michael');
   if(rel===-66||rel===-67||rel===-68||rel===-69)add('nineveh','صوم نينوى');
