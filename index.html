@@ -1610,7 +1610,14 @@ function massSeq(o){o=o||{};
   var lit1=both?["raf-musafirin","raf-qarabin"]:[(sun||feast||satd)?"raf-qarabin":"raf-musafirin"];
   var tune=o.tune;if(tune===undefined){try{tune=window.KCAL&&KCAL.rite?KCAL.rite(dt).tune:""}catch(e){tune=""}}
   var arbIds=[];if(tune){arbIds.push(tune==="آدام"?"tk-137":"tk-138");var oq=[];D.groups.forEach(function(g){if(g.id==="arb")g.sections.forEach(function(x){if(occ&&x.occ===occ&&x.cat==="occ")oq.push(x.id)})});arbIds=arbIds.concat(oq.length?oq:[tune==="آدام"?"tk-385":"tk-386"])}
-  var MNR=/^(circumcision|cana|presentation|flight|transfiguration)$/.test(occ),mkm=function(re){var r=[];if(MNR)D.groups.forEach(function(g){if(g.id==="mrd")g.sections.forEach(function(x){if(x.occ===occ&&re.test(x.kind||"")&&ok(x.id))r.push(x.id)})});return r};
+  var wdo=dt.getDay(),mkm=function(re){var r=[];if(occ&&occ!=="sunday"&&occ!=="always")D.groups.forEach(function(g){if(g.id==="mrd")g.sections.forEach(function(x){var ks=x.occ?x.occ.split(" "):[],t=x.title||"";
+    if(ks.indexOf(occ)<0||!re.test(x.kind||"")||!ok(x.id))return;
+    if(/الصعود/.test(t)&&occ!=="ascension")return;
+    if(/سبوت و آحاد/.test(t)&&wdo!==0&&wdo!==6)return;
+    if(/في أيام الصوم/.test(t)&&(wdo===0||wdo===6))return;
+    if(/يوم الإثنين/.test(t)&&wdo!==1)return;
+    if(/ثاني أحدين|عشية/.test(t))return;
+    r.push(x.id)})});return r};
   var mzm=mkm(/المزمور/),mgs=mkm(/الإنجيل/),mpr=mkm(/الإبركسيس/);
   var a=["raf-shukr"].concat(arbIds,["raf-after","raf-altar"]).concat(pasc?[]:["raf-raqdin"],satd?[]:["raf-mardah"],lit1,["raf-bakhur","raf-allahumma","raf-ewash-ing","raf-reading"],mzm,mgs,["rd-oshia","rd-bakr","raf-after-ing","raf-tahalil","raf-blessing"]);
   /* ذكصولوجيات اليوم ثم ذكصولوجيات العذراء */
