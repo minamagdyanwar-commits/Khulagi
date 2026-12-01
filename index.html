@@ -1850,19 +1850,25 @@ document.addEventListener("click",function(e){if(location.hash!=="#/cal")return;
   if((x=e.target.closest("[data-kcd]"))){var p2=x.getAttribute("data-kcd").split("-");KC.sel=kcD(+p2[0],+p2[1],+p2[2]);KC.y=KC.sel.getFullYear();KC.m=KC.sel.getMonth();KC.keep=window.scrollY;calView();return}
   if((x=e.target.closest("[data-kcg]"))){var q=x.getAttribute("data-kcg").split("-");KC.sel=kcD(+q[0],+q[1],+q[2]);KC.y=KC.sel.getFullYear();KC.m=KC.sel.getMonth();KC.tab="m";KC.keep=0;calView();return}},true);
 document.addEventListener("change",function(e){if(e.target&&e.target.id==="kcys"){KC.yy=+e.target.value;calView()}});
+function preOk(k,key){if(!k)return true;if(k==="annual")return key==="sunday"||!SEAS.some(function(z){return z[3].indexOf(key)>=0});var z=SEAS.filter(function(q){return q[0]===k})[0];return z?z[3].indexOf(key)>=0:true}
+function listOk(l,k){if(!k||!l.items.length)return true;var its=l.items.filter(function(i){return BYID[i]});if(k==="annual")return !its.some(function(i){return SEAS.some(function(z){return seasHit(z,BYID[i],BYID[i].group.id)})});var z=SEAS.filter(function(q){return q[0]===k})[0];return !z||its.some(function(i){return seasHit(z,BYID[i],BYID[i].group.id)})}
 function dxView(){
   var keep=document.querySelector(".dxsec")?window.scrollY:0;
-  var d=dxd(),h='<div class="gh"><h2>📋 قوائمي</h2></div>';
-  var pr0=dxPresets();h+=riteMini(d,pr0);
+  var d=dxd(),h='<div class="gh"><h2>📋 قوائمي</h2></div>'+ctxBar(1);
+  var fk=fKey(),pr0=dxPresets();h+=riteMini(d,pr0);
   var t=dxToday(),tg=dxTgt(d);
   if(t.cd&&t.dx.length){var miss=tg?t.dx.filter(function(x){return tg.items.indexOf(x.id)<0}).length:0;
     h+='<details class="dxtd2"><summary>🗓 اقتراحات اليوم ('+ar9(t.dx.length)+')'+(t.season?' · '+esc(t.season):'')+'</summary>'+t.dx.map(function(x){return '<div class="dxi"><button class="go" data-nav="#/s/'+x.id+'">'+esc(x.title)+'</button>'+dxBtn(x.id)+'</div>'}).join("")+(miss?'<button class="dxall" data-dxaddtoday="1">أضف الكل إلى «'+esc(shortN(tg.name,16))+'»</button>':'')+'</details>'}
-  var fixed=d.lists.filter(function(x){return x.fixed}),mine=d.lists.filter(function(x){return !x.fixed&&!x.tmp}),pr=dxPresets();
+  var fixed=d.lists.filter(function(x){return x.fixed}),mine=d.lists.filter(function(x){return !x.fixed&&!x.tmp}),pr=dxPresets(),hid=0;
+  if(fk){var nf=fixed.length+mine.length+pr.length;
+    fixed=fixed.filter(function(x){return x.id==="fx-today"?(!S.vs||S.vs===seasonNow()||(S.vs==="annual"&&!seasonNow())):(fk==="annual")});
+    pr=pr.filter(function(x){return preOk(fk,x.k)});mine=mine.filter(function(x){return listOk(x,fk)});hid=nf-fixed.length-mine.length-pr.length}
   var rd=function(x){var f1=x.items.filter(function(id){return BYID[id]})[0];return '<div class="dxi"><span class="go">'+(x.fixed?'🔒 ':'')+esc(x.name)+'<small>'+ar9(x.items.length)+' قسمًا</small></span>'+(f1?'<button class="mv" data-lid="'+x.id+'" data-dxgo="'+f1+'">▶ قراءة</button>':'')+'</div>'};
   var sec=function(k,title,body,open){return '<details class="dxsec" data-dxo="'+k+'"'+((DXO[k]===undefined?open:DXO[k])?' open':'')+'><summary>'+title+'</summary><div class="dxin">'+body+'</div></details>'};
   h+='<div class="h2"><span>القوائم</span></div>';
   var rsb=(d.hid&&d.hid.length)||(d.ov&&Object.keys(d.ov).length)?'<div class="dxbar"><button data-dxrestore="1">↺ استعادة القوائم الجاهزة الأصلية</button></div>':'';
-  h+=sec("__ready","⚡ ١. القوائم الجاهزة ("+ar9(fixed.length+pr.length)+")",fixed.map(rd).join("")+(pr.length?'<div class="dxsub">قوائم المناسبات</div>'+pr.map(function(x){return '<div class="dxi"><span class="go">'+(x.t?'🗓 ':'')+esc(x.n)+'<small>'+ar9(x.ids.length)+' قسمًا'+(x.t?' · اليوم':'')+'</small></span><button class="mv" data-dxpre="'+x.k+'" data-go="1">▶ قراءة</button></div>'}).join(""):'')+rsb,false);
+  if(fk){var S1=SEAS.filter(function(z){return z[0]===fk})[0];h+='<p class="hint" style="margin:6px 14px">القوائم المعروضة تخص «'+esc(fk==="annual"?"الأيام السنوية":S1?S1[1]:"")+'» فقط'+(hid?' · أُخفيت '+ar9(hid)+' قائمة لا تخصه':'')+'. للعرض الكامل اضغط × في شريط الموسم.</p>'}
+  h+=sec("__ready","⚡ ١. القوائم الجاهزة ("+ar9(fixed.length+pr.length)+")",fixed.map(rd).join("")+(pr.length?'<div class="dxsub">قوائم المناسبات</div>'+pr.map(function(x){return '<div class="dxi"><span class="go">'+(x.t?'🗓 ':'')+esc(x.n)+'<small>'+ar9(x.ids.length)+' قسمًا'+(x.t?' · اليوم':'')+'</small></span><button class="mv" data-dxpre="'+x.k+'" data-go="1">▶ قراءة</button></div>'}).join(""):'')+rsb,!!fk);
   h+=sec("__mine","📝 ٢. قوائمي الخاصة ("+ar9(mine.length)+")",(mine.length?mine.map(rd).join(""):'<p class="hint" style="margin:6px 4px">لا توجد قوائم خاصة بعد. انسخ قائمة جاهزة أو أنشئ قائمة جديدة من قسم التعديل.</p>')+'<div class="dxbar"><button data-dxnew="1">＋ قائمة جديدة</button></div>',false);
   h+=sec("__edit","✏️ ٣. تعديل القوائم",dxEditHtml(d,pr),!!DXSEL);
   h+='<div class="dxbar"><button data-ks="export">💾 نسخة احتياطية للقوائم والإعدادات</button></div>'+bnav('');app.innerHTML=h;window.scrollTo(0,keep);rdSoon(dxView)}
