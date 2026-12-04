@@ -336,3 +336,4 @@ html body .rdl.rdc::before{content:"✦";display:block;font-size:.7em;opacity:.7
 html body .kcc.today{outline:2px solid var(--acc);outline-offset:0}
 html body .kcc.sel{background:var(--acc);color:#fff;outline:3px dashed var(--gold,#e0a53a);outline-offset:2px;z-index:1;transform:scale(1.06)}
 html body .kcc.sel.today{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--acc)}
+.dxe .dxi .go small.dxsn{display:block;margin-top:3px;font-size:.78rem;color:var(--mute);line-height:1.5}
