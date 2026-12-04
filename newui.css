@@ -298,3 +298,8 @@ html body .mlist .mx.open>.mxh{background:color-mix(in srgb,var(--acc) 8%,transp
 .dxbx{display:block;margin:6px 8px;font-size:.82rem}
 .dxbx.pk{width:calc(100% - 16px);padding:8px;border:1px dashed var(--acc);border-radius:99px;background:none;color:var(--acc);font:inherit}
 .dxbb{display:flex;gap:6px;margin-top:6px}.dxbb button{flex:1;padding:6px;border:1px solid var(--acc);border-radius:99px;background:none;color:var(--acc);font:inherit}
+
+/* خط القراءات (إعدادات ← الخطوط ← القراءات) ولون ختام القراءة بين القوسين */
+html body .rdp,html body .rd .rdp,html body .rdl{font-family:var(--ff-rdg,"Amiri",serif)!important}
+.rdl.rdc{color:var(--rd-close,#2f8f5b)}
+:root[data-mode=dark] .rdl.rdc{color:var(--rd-close,#6fd1a0)}
