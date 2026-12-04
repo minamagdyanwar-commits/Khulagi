@@ -1602,7 +1602,11 @@ function rdBuild(){
   if(!window.KD||!KD.readingsFor)return;var dt=KD.dateOf(0),rd=KD.readingsFor(dt),sy=KD.synFor(dt),F=window.KG_SYNF;
   ["oshia","bakr","boulos","catholicon","abraksis","liturgy","syn"].forEach(function(k){
     var id="rd-"+k,c=null,title=RDLAB[k],it=[];
-    if(k==="syn"){if(sy){var ps=(F&&F[sy.m]&&F[sy.m][sy.i])||[];if(sy.h.length)it.push({k:"r",t:sy.h.join(" — ")});ps.forEach(function(p){it.push({k:"p",ar:p,rd:1})});if(it.length){c={range:"",notes:{},items:it};title="السنكسار — "+(sy.h[0]||"")}}}
+    if(k==="syn"){if(sy){var ps=(F&&F[sy.m]&&F[sy.m][sy.i])||[];var SW=/^(استشهاد|نياحة|تذكار|القديس[ةون]*|الشهيد[ةون]*|البابا|الأنبا|أنبا|الأب|الراهب|الأسقف|البطريرك|الثالث|الخامس|والتسعين|والعشرين|وأولادها|وزملائه|وزملاؤه|الجندي|الكاهن|النبي|الرسول)$/,SN=function(t){return String(t).replace(/[\u064B-\u0652\u0670]/g,"").replace(/[أإآ]/g,"ا").split(/[\s،.:؛()]+/).filter(function(w){return w.length>2&&!SW.test(w)})},SRE=/^(و?في مثل هذا اليوم|و?في هذا اليوم|وفيه)/,used={};
+      sy.h.forEach(function(h){it.push({k:"r",rt:1,cls:"rds",t:"• "+h})});
+      var nx=0;ps.forEach(function(p,pi){if(sy.h.length>1&&nx<sy.h.length){var sc=SN(sy.h[nx]).filter(function(w){return SN(p.slice(0,90)).indexOf(w)>=0}).length;
+          if(pi===0||SRE.test(p)||sc>=1){it.push({k:"r",rt:1,cls:"rdt",t:sy.h[nx]});nx++}}
+        it.push({k:"p",ar:p,rd:1})});if(it.length){c={range:"",notes:{},items:it};title="السنكسار — "+(sy.h[0]||"")}}}
     else if(rd){var x=rd.r.filter(function(y){return y.k===k})[0];if(x){
       var GB={"متى":"متى","مرقس":"مرقس","لوقا":"لوقا","يوحنا":"يوحنا"},gb=x.gr?(String(x.gr).split(" ")[0]):"";
       if(x.gr){it.push({k:"r",rt:1,cls:"rdp",t:"المزمور — "+x.pr});it.push({k:"p",ar:x.p,rd:1});
