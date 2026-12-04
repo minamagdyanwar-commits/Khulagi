@@ -1641,7 +1641,7 @@ function massSeq(o){o=o||{};
   var dx=o.dx?o.dx.filter(function(x){return !(BYID[x]&&BYID[x].group.id==="tawzi")}):[],tz=[];
   if(occ&&occ!=="sunday")D.groups.forEach(function(g){g.sections.forEach(function(x){var ks=x.occ?x.occ.split(" "):[];if(ks.indexOf(occ)<0)return;if(g.id==="dox"){if(dx.indexOf(x.id)<0)dx.push(x.id)}else if(g.id==="tawzi")tz.push(x.id)})});
   if(!tz.length)D.groups.forEach(function(g){if(g.id==="tawzi")g.sections.forEach(function(x){if(x.occ==="always")tz.push(x.id)})});
-  if(ok("dox_intro"))a.push("dox_intro");
+  dx=dx.filter(function(x){return x!=="dox_virgin_closing"&&x!=="dox_intro"});if(ok("dox_intro"))a.push("dox_intro");
   if(dx.length)a=a.concat(dx,["dox_virgin_morning","dox_virgin_morning_rest","dox_virgin_closing"]);
   else a=a.concat((tune==="آدام"?["dox_tk_107"]:[]),["dox_tk_108","dox_virgin_morning","dox_virgin_morning_rest","dox_tk_110","dox_tk_111","dox_tk_112","dox_tk_113","dox_tk_114","dox_virgin_closing"]);
   /* القداس: استعداد، كلمة، مؤمنين، قسمة وتناول (المشترك من باسيليوس) */
