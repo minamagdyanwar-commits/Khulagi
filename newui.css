@@ -332,3 +332,7 @@ html body .rdl.rdc::before{content:"✦";display:block;font-size:.7em;opacity:.7
 .dxe .dxbh{margin:14px 4px 4px;color:var(--mute);font-size:.9rem}
 .dxe .dxctl button.rm{font-size:1.6rem;line-height:1;color:#c0392b;font-weight:700}
 .dxe .dxfs{position:sticky;top:112px;z-index:4;background:var(--bg);padding:4px 0 8px}.dxe .dxi[hidden]{display:none}
+/* التقويم: اليوم = إطار متصل بلون الثيم، واليوم المختار = تعبئة + إطار متقطع ذهبي أكبر حتى يتميّز عن إطار اليوم */
+html body .kcc.today{outline:2px solid var(--acc);outline-offset:0}
+html body .kcc.sel{background:var(--acc);color:#fff;outline:3px dashed var(--gold,#e0a53a);outline-offset:2px;z-index:1;transform:scale(1.06)}
+html body .kcc.sel.today{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--acc)}
