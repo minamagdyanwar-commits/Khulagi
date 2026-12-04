@@ -826,6 +826,7 @@ html.ix-open #dxfab,html.ix-open #qfs{display:none!important}
 :root:root .med,.med .medc,.med .mbt,.unq,.m1{font-family:var(--ff-med,"Tajawal","Cairo",sans-serif)}
 :root:root .exp,.exp .exbody{font-family:var(--ff-exp,"Amiri",serif)}
 :root:root .wh{font-family:var(--ff-wh,"Tajawal","Cairo",sans-serif)}
+.axs{padding:0 14px 8px}.axs input,.axgb input[type=text],.axi input{width:100%;padding:11px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;box-sizing:border-box}.axg{margin:0 14px 12px;border:1px dashed var(--line);border-radius:14px;padding:8px 12px}.axg summary{cursor:pointer;font-weight:700}.axgb{display:grid;gap:8px;margin-top:8px}.axc{margin:10px 14px;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--card)}.axh{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:6px}.axk{font-size:.74rem;color:var(--acc);border:1px solid var(--acc);border-radius:20px;padding:1px 8px;white-space:nowrap}.axi{display:grid;gap:4px;margin-top:8px;font-size:.84rem;color:var(--mute)}.axb{display:flex;gap:8px;margin-top:8px}.axb select,.axb button{padding:8px;border:1.5px solid var(--line);border-radius:12px;background:var(--card2);color:var(--ink);font:inherit}
 .ffr{display:grid;grid-template-columns:7.5em 1fr;gap:4px 10px;align-items:center;margin:8px 0}.ffr span{font-size:0.92rem;color:var(--mute)}.ffr select{padding:8px;border:1.5px solid var(--line);border-radius:10px;background:var(--card2);color:var(--ink);font-family:inherit}.ffr em{grid-column:1/-1;font-style:normal;font-size:1.1rem;opacity:.9}
 .syb{color:var(--acc);font-weight:700}
 .unh .unhb{gap:6px}.unh .unhb button{height:34px;min-width:34px;padding:0 9px;font-size:1rem;border:1px solid var(--line);border-radius:10px;background:var(--card2);color:var(--ink);display:inline-flex;align-items:center;justify-content:center;gap:4px}.unh .unhb .whb{width:34px;padding:0;font-size:1rem}/*x*/.unh .unhb .syb{font-size:0.8rem;font-weight:700;color:var(--acc);border-color:var(--acc)}
@@ -1476,7 +1477,7 @@ function moreView(){
    R(I('<path d="M12 6.500C10 5 7 4.500 4 5v13c3-.5 6 0 8 1.500 2-1.500 5-2 8-1.500V5c-3-.5-6 0-8 1.500zM12 6.500v13"/>'),"القراءات","قراءات اليوم والسنكسار",'data-nav="#/read"')+
    R(I('<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>'),"التقويم","التاريخ القبطي والأصوام والأعياد",'data-nav="#/cal"')+
    R(I('<path d="M12 3l2.600 5.600 6.100.8-4.500 4.200 1.200 6L12 16.700 6.600 19.600l1.200-6L3.300 9.400l6.100-.8z"/>'),"ذكصولوجيات القديسين","الذكصولوجية الخاصة بكل قديس وشهيد",'data-nav="#/g/dox"')+
-   R(I('<path d="M12 3l2.600 5.600 6.100.8-4.500 4.200 1.200 6L12 16.700 6.600 19.600l1.200-6L3.300 9.400l6.100-.8z"/>'),"مرد أكسيوس وأكسيا","لتمجيد القديس أو القديسة",'data-nav="#/g/axs"')+
+   R(I('<path d="M12 3l2.600 5.600 6.100.8-4.500 4.200 1.200 6L12 16.700 6.600 19.600l1.200-6L3.300 9.400l6.100-.8z"/>'),"مرد أكسيوس وأكسيا","فهرس القديسين ولقب كل قديس",'data-nav="#/axios"')+
    R(I('<path d="M4 6h16M4 12h16M4 18h10"/>'),"ألحان الطقس","تي شوري وطاي شوري والهيتنيات",'data-nav="#/hymns"')+
    R(I('<path d="M5 5h14v14H5z"/><path d="M8 9h8M8 13h8"/>'),"تأملاتي","ما كتبته وملاحظاتك",'data-bn="med"')+
    R(I('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.500-3.500"/>'),"دراسة","مقارنة القداسات والقاموس والخطة",'data-bn="study"')+
@@ -1887,6 +1888,32 @@ document.addEventListener("change",function(e){if(e.target&&e.target.id==="kcys"
 function preOk(k,key){if(!k)return true;if(k==="annual")return key==="sunday"||!SEAS.some(function(z){return z[3].indexOf(key)>=0});var z=SEAS.filter(function(q){return q[0]===k})[0];return z?z[3].indexOf(key)>=0:true}
 function listOk(l,k){if(!k||!l.items.length)return true;var its=l.items.filter(function(i){return BYID[i]});if(k==="annual")return !its.some(function(i){return SEAS.some(function(z){return seasHit(z,BYID[i],BYID[i].group.id)})});var z=SEAS.filter(function(q){return q[0]===k})[0];return !z||its.some(function(i){return seasHit(z,BYID[i],BYID[i].group.id)})}
 var DDINFO=[];
+
+/* ===== فهرس مردات أكسيوس وأكسيا ===== */
+var AXQ="",AXSEL="";
+function axSaints(){var g=D.groups.filter(function(x){return x.id==="dox"})[0],seen={},out=[];if(!g)return out;
+  g.sections.forEach(function(x){if(x.l==="template")return;var n=AXV.cleanName(x.title),k=AXV.nrm(n);if(seen[k])return;seen[k]=1;out.push(n)});
+  return out.sort(function(a,b){return a.localeCompare(b,"ar")})}
+function axCard(ar,kind){var sv=AXV.load(),cop=sv[AXV.nrm(ar)]||"",k=kind||AXV.kindOf(ar),r=AXV.build(ar,k,cop),ki=AXV.kinds.filter(function(z){return z[0]===k})[0]||AXV.kinds[0];
+  var o='<div class="axc"><div class="axh"><b>'+esc(ar)+'</b><span class="axk">'+esc(ki[1])+'</span></div>';
+  o+='<div class="cell tr">'+esc(r.t)+'</div><div class="cell ar">'+esc(r.a)+'</div>';
+  o+=(r.known?'':'<p class="hint">لم يُسجَّل له لقب قبطي معروف، فالصيغة عامة حسب النوع. اكتب لقبه بالقبطي (معرَّبا) ليُحفظ على جهازك:</p>');
+  o+='<label class="axi"><span>اللقب بالقبطي (معرَّب)</span><input type="text" data-axcop="'+esc(AXV.nrm(ar))+'" value="'+esc(cop)+'" placeholder="'+esc(r.known?r.full:"مثال: فيلوباتير مرقوريوس")+'"></label>';
+  o+='<div class="axb"><select data-axkind="'+esc(ar)+'">'+AXV.kinds.map(function(z){return '<option value="'+z[0]+'"'+(z[0]===k?' selected':'')+'>'+z[1]+'</option>'}).join("")+'</select><button data-axcopy="'+esc(ar)+'">نسخ</button></div></div>';return o}
+function axView(){
+  ctl(false);document.title="مردات أكسيوس وأكسيا — الخولاجي";
+  var L=axSaints(),q=norm(AXQ),h='<div class="gh"><h2>مردات أكسيوس وأكسيا</h2><p class="gsub">للقديس «أكسيوس» وللقديسة «أكسيا» مع اللقب القبطي المعروف له. ابحث عن اسم القديس أو القديسة، وإن لم تجده فاختر النوع واكتب الاسم. (مسوّدة تحتاج مراجعة)</p></div>'+retBar();
+  h+='<div class="axs"><input id="axq" type="search" placeholder="ابحث باسم القديس أو القديسة" value="'+esc(AXQ)+'"></div>';
+  h+='<details class="axg"'+(q?'':' open')+'><summary>اسم غير موجود في الفهرس: صيغة حسب النوع</summary><div class="axgb"><input type="text" id="axname" placeholder="اسم القديس أو الشهيد…" value="'+esc(AXSEL)+'"><div id="axgen">'+(AXSEL?axCard(AXSEL):'')+'</div></div></details>';
+  var res=L.filter(function(n){return !q||norm(n).indexOf(q)>=0});
+  h+='<div id="axlist">'+res.slice(0,60).map(function(n){return axCard(n)}).join("")+(res.length>60?'<p class="hint">يُعرض أول ٦٠ نتيجة، ضيّق البحث بالاسم.</p>':'')+(res.length?'':'<p class="hint">لا نتيجة. استعمل «صيغة حسب النوع» أعلاه.</p>')+'</div>'+bnav('');
+  app.innerHTML=h;window.scrollTo(0,0)}
+document.addEventListener("input",function(e){var t=e.target;if(!t)return;
+  if(t.id==="axq"){AXQ=t.value;var q=norm(AXQ),L=axSaints().filter(function(n){return !q||norm(n).indexOf(q)>=0}),o=document.getElementById("axlist");if(o)o.innerHTML=L.slice(0,60).map(function(n){return axCard(n)}).join("")||'<p class="hint">لا نتيجة. استعمل «صيغة حسب النوع» أعلاه.</p>'}
+  else if(t.id==="axname"){AXSEL=t.value.trim();var g=document.getElementById("axgen");if(g)g.innerHTML=AXSEL?axCard(AXSEL):''}
+  else if(t.getAttribute&&t.getAttribute("data-axcop")!==null){var sv=AXV.load();sv[t.getAttribute("data-axcop")]=t.value.trim();AXV.save(sv);var c=t.closest(".axc");if(c){var ar=c.querySelector(".axh b").textContent,r=AXV.build(ar,(c.querySelector("[data-axkind]")||{}).value,t.value.trim());c.querySelector(".cell.tr").textContent=r.t}}});
+document.addEventListener("change",function(e){var t=e.target;if(t&&t.getAttribute&&t.getAttribute("data-axkind")!==null){var c=t.closest(".axc"),ar=t.getAttribute("data-axkind"),r=AXV.build(ar,t.value,(AXV.load()[AXV.nrm(ar)])||""),ki=AXV.kinds.filter(function(z){return z[0]===t.value})[0];if(c){c.querySelector(".cell.tr").textContent=r.t;c.querySelector(".cell.ar").textContent=r.a;c.querySelector(".axk").textContent=ki[1]}}});
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-axcopy]");if(!b)return;var c=b.closest(".axc"),tx=c.querySelector(".cell.tr").textContent+"\n"+c.querySelector(".cell.ar").textContent;try{navigator.clipboard.writeText(tx);b.textContent="تم النسخ ✓"}catch(x){}});
 function dxView(){
   var keep=document.querySelector(".dxsec")?window.scrollY:0;
   var d=dxd(),h='<div class="gh"><h2>📋 قوائمي</h2></div>';
@@ -2004,6 +2031,7 @@ function route(){
   else if(h==="plan"&&window.KS)KS.plan();
   else if(h==="lex"&&window.KS)KS.lex();
   else if(h==="med")medView();
+  else if(h==="axios")axView();
   else if(h==="dxlist")dxView();
   else if(h==="cal")calView();
   else if(h==="guide")guideView();
@@ -2407,7 +2435,7 @@ load();if(!S.mode)S.mode="auto";if(!THEMES_L.some(function(t){return t[0]===S.tl
 window.KH={seasonDate:seasonDate,dbg:function(){return {massPlan:massPlan,massSeq:massSeq,todayOcc:todayOcc,seasonNow:seasonNow,BYID:BYID}},bnav:bnav,ar9:ar9,trLine:trLine,unitsOf:unitsOf,toast:toast,render:function(id,u){reader(id,undefined,u)},setUnit:setUnit,unm:unmEl,fixScroll:fixScroll,pos:function(){return {id:CUR.id,u:CUR.u}},step:stepPos,nextSec:nextSecId,S:function(){return S},save:save,sheet:sheet,close:close,esc:esc,go:go,ctl:ctl,app:app,route:route,settings:settings,D:D,BYID:BYID};
 })();
 </script>
-<script src="story.js"></script>
+<script src="axios.js"></script><script src="story.js"></script>
 <script src="study-data.js"></script>
 <script src="guide-news.js"></script><script src="guide-pages.js"></script><script src="calendar.js"></script><script src="study.js"></script><script src="daily.js"></script><script src="swipe.js"></script><script src="live.js"></script>
 <script>if(window.KS){KS.apply();document.addEventListener("click",function(){KS.apply()},{once:true})}</script>
