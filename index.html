@@ -2263,7 +2263,7 @@ function massPlan(ids){
   return out}
 var MXO={};try{MXO=JSON.parse(sessionStorage.getItem("khulagi.mx")||"{}")}catch(e){}
 function massTree(plan){
-  var top=[],c1=null,c2=null,c3=null,byT=function(arr,t){return arr.filter(function(n){return n.t===t})[0]};
+  var top=[],c1=null,c2=null,c3=null,dist=0,byT=function(arr,t){return arr.filter(function(n){return n.t===t})[0]};
   var lv1=function(t,hint){var n=byT(top,t);if(!n){n={t:t,hint:hint||"",k:[]};top.push(n)}c1=n;c2=null;c3=null};
   var lv2=function(t){var n=byT(c1.k.filter(function(x){return x.k}),t);if(!n){n={t:t,k:[]};c1.k.push(n)}c2=n;c3=null};
   var lv3=function(t){var n=byT(c2.k.filter(function(x){return x.k}),t);if(!n){n={t:t,k:[]};c2.k.push(n)}c3=n};
@@ -2271,8 +2271,8 @@ function massTree(plan){
     if(r.h!==undefined){var h=r.h;
       if(h==="أرباع الناقوس (بعد صلاة الشكر)"){lv1("رفع بخور عشية");lv2("أرباع الناقوس (بعد صلاة الشكر)")}
       else if(h==="رفع بخور عشية"){lv1("رفع بخور عشية");c2=null;c3=null}
-      else if(/^القداس — /.test(h)){lv1("القداس بأقسامه");lv2(h.replace(/^القداس — /,""))}
-      else if(h==="التوزيع"){if(!c1||c1.t!=="القداس بأقسامه")lv1("القداس بأقسامه");if(!c2)lv2("التناول والبركة");lv3("التوزيع")}
+      else if(/^القداس — /.test(h)){lv1("القداس بأقسامه");var t2=h.replace(/^القداس — /,"");lv2(dist&&t2==="التناول والبركة"?"التناول إلى نهاية القداس":t2)}
+      else if(h==="التوزيع"){if(!c1||c1.t!=="القداس بأقسامه")lv1("القداس بأقسامه");dist=1;lv2("التوزيع")}
       else lv1(h,r.hint);
       return}
     var tgt=c3||c2||c1;tgt.k.push(r)});
