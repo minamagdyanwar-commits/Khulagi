@@ -310,3 +310,24 @@ html body .kdx,html body .kdx p,html body .kdl,html body .kdsp,html body .kdcl{f
 html body .rdl.rdc{font-style:normal;text-align:center;color:var(--acc);margin:18px 6px 4px;padding:10px 12px;border:0;border-radius:14px;background:color-mix(in srgb,var(--acc) 10%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--acc) 30%,transparent)}
 html body .rdl.rdc::before{content:"✦";display:block;font-size:.7em;opacity:.7;margin-bottom:2px}
 .kdcl{text-align:center;margin:14px 4px 6px}.kdcl span{display:inline-block;padding:8px 14px;border-radius:14px;color:var(--acc);background:color-mix(in srgb,var(--acc) 10%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--acc) 30%,transparent);line-height:1.8}
+/* صفحة تعديل القائمة (#/dxedit): مساحة كاملة، أقسام كبيرة وسهلة القراءة */
+.dxe{padding:0 4px 120px}
+.dxe .dxeh{display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:6;background:var(--bg);padding:10px 4px}
+.dxe .dxeh h2{margin:0;flex:1;font-size:1.25rem;line-height:1.5;color:var(--acc)}
+.dxe .dxback{flex:none;padding:10px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:700}
+.dxe .dxtabs{display:flex;gap:8px;position:sticky;top:58px;z-index:5;background:var(--bg);padding:6px 0 8px}
+.dxe .dxtabs button{flex:1;padding:13px 8px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:700}
+.dxe .dxtabs button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.dxe .dxer,.dxe .dxi{display:flex;align-items:center;gap:10px;padding:13px 12px;margin:8px 0;border:1px solid var(--line);background:var(--card);border-radius:14px;font-size:1.05rem}
+.dxe .dxer .n{flex:none;min-width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--acc) 16%,transparent);color:var(--acc);font-weight:700;font-size:.9rem}
+.dxe .dxer .go,.dxe .dxi .go{flex:1;min-width:0;text-align:start;background:none;border:0;color:var(--ink);font:inherit;padding:0;line-height:1.7}
+.dxe .dxer .go small,.dxe .dxi .go small{display:block;color:var(--mute);font-size:.78rem}
+.dxe .dxctl{display:flex;gap:6px;flex:none}
+.dxe .dxctl button,.dxe .dxi .mv{width:42px;height:42px;border-radius:11px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-size:1rem;padding:0}
+.dxe .dxctl button:disabled{opacity:.3}
+.dxe .dxi .mv.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.dxe .dxsr input{width:100%;box-sizing:border-box;padding:13px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:1.05rem}
+.dxe .dxbg{display:flex;justify-content:space-between;align-items:center;width:100%;margin:6px 0;padding:14px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:700}
+.dxe .dxbg.on{border-color:var(--acc)}
+.dxe .dxbh{margin:14px 4px 4px;color:var(--mute);font-size:.9rem}
+.dxe .dxctl button.rm{font-size:1.6rem;line-height:1;color:#c0392b;font-weight:700}
