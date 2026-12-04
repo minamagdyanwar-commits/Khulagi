@@ -75,8 +75,11 @@ function readBody(dt){
   rd.r.forEach(function(x,i){
     var ref=x.gr||x.sr||"";
     h+='<details class="kdd"><summary><div><b>'+LAB[x.k]+'</b><span>'+esc(ref)+'</span></div></summary><div class="kdx">';
-    if(x.gr)h+='<div class="kdl">'+esc(x.pr||"")+'</div><p>'+esc(x.p||"")+'</p><div class="kdl">'+esc(x.gr)+'</div><p>'+esc(x.g||"")+'</p>';
-    else h+=(x.rr?'<div class="kdl">'+esc(x.rr)+'</div>':'')+'<p>'+esc(x.p||"")+'</p>';
+    var cl=function(t){t=String(t||"");var m=t.match(/^([\s\S]*?)\s*\(([^()]{12,})\)\s*$/);return m?'<p>'+esc(m[1])+'</p><div class="kdcl"><span>'+esc(m[2].trim())+'</span></div>':'<p>'+esc(t)+'</p>'};
+    var CL={boulos:"نعمة الله الآب تحل على أرواحكم يا آبائي وإخوتي، آمين",catholicon:"لا تحبوا العالم ولا الأشياء التي في العالم، العالم يمضي وشهواته، وأما الذي يصنع إرادة الله يدوم إلى الأبد، آمين",abraksis:"لم تزل كلمة الرب تنمو وتعتز وتثبت في كنيسة الله المقدسة، آمين"};
+    var cf=function(t,k){t=String(t||"");if(/\([^()]{12,}\)\s*$/.test(t))return cl(t);return cl(t)+(CL[k]?'<div class="kdcl"><span>'+esc(CL[k])+'</span></div>':'')};
+    if(x.gr)h+='<div class="kdl">'+esc(x.pr||"")+'</div>'+cl(x.p)+'<div class="kdl">'+esc(x.gr)+'</div>'+cl(x.g)+'<div class="kdcl"><span>والمجد لله دائما</span></div>';
+    else h+=(x.rr?'<div class="kdl">'+esc(x.rr)+'</div>':'')+cf(x.p,x.k);
     h+='</div></details>'});
   return h+'<p class="hint" style="margin:10px 14px">المصدر: قطمارس الأيام — دير الشهيد العظيم مارمينا العجائبي بمريوط ٢٠٢٠ (عن مشروع «الرفيق الروحي»)، والنص من ترجمة فان دايك. <span class="tag">مسوّدة</span> تحتاج مراجعة.</p>'}
 function synBody(dt){

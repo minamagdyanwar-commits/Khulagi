@@ -301,7 +301,12 @@ html body .mlist .mx.open>.mxh{background:color-mix(in srgb,var(--acc) 8%,transp
 
 /* خط القراءات (إعدادات ← الخطوط ← القراءات) ولون ختام القراءة بين القوسين */
 html body .rdp,html body .rd .rdp,html body .rdl{font-family:var(--ff-rdg,"Amiri",serif)!important}
-.rdl.rdc{color:var(--rd-close,#2f8f5b)}
-:root[data-mode=dark] .rdl.rdc{color:var(--rd-close,#6fd1a0)}
 
 .rdl.rdsg2{margin-top:34px;padding-top:14px;border-top:3px double var(--acc)}
+
+/* خط القراءات يشمل شاشة القراءات اليومية والسنكسار */
+html body .kdx,html body .kdx p,html body .kdl,html body .kdsp,html body .kdcl{font-family:var(--ff-rdg,"Amiri",serif)!important}
+/* ختام القراءة: يتلوّن بلون الثيم (--acc) في كل الشاشات */
+html body .rdl.rdc{font-style:normal;text-align:center;color:var(--acc);margin:18px 6px 4px;padding:10px 12px;border:0;border-radius:14px;background:color-mix(in srgb,var(--acc) 10%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--acc) 30%,transparent)}
+html body .rdl.rdc::before{content:"✦";display:block;font-size:.7em;opacity:.7;margin-bottom:2px}
+.kdcl{text-align:center;margin:14px 4px 6px}.kdcl span{display:inline-block;padding:8px 14px;border-radius:14px;color:var(--acc);background:color-mix(in srgb,var(--acc) 10%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--acc) 30%,transparent);line-height:1.8}

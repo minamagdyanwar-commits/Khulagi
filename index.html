@@ -911,7 +911,7 @@ var FFL=[["amiri","أميري"],["noto","نسخ"],["sch","شهرزاد"],["lat",
 var FFMAP={amiri:'"Amiri","Noto Naskh Arabic",serif',noto:'"NotoNaskh","Noto Naskh Arabic",serif',sch:'"Scheherazade","Amiri",serif',lat:'"Lateef","Amiri",serif',mark:'"Markazi","Amiri",serif',mes:'"ElMessiri","Amiri",serif',cairo:'"CairoF","Tajawal",sans-serif',taj:'"Tajawal","Cairo",sans-serif',kufi:'"Reem Kufi","ReemKufi","Amiri",serif',ruq:'"ArefRuqaa","Amiri",serif',ruqi:'"ArefInk","ArefRuqaa","Amiri",serif',kat:'"Katibeh","Amiri",serif',lal:'"Lalezar","Amiri",serif'};
 var ROLES=[["head","العناوين والهيدر"],["ar","النص العربي"],["tr","المعرَّب"],["rub","الإرشادات الحمراء"],["med","التأملات"],["exp","الشروحات"],["wh","الهمسات"],["rdg","القراءات"]];
 var FODEF={head:"kufi",ar:"amiri",tr:"amiri",rub:"amiri",med:"taj",exp:"amiri",wh:"taj",rdg:"amiri"};
-function apply(){var r=document.documentElement;S.fo=Object.assign({},FODEF,S.fo||{});ROLES.forEach(function(x){r.style.setProperty("--ff-"+x[0],FFMAP[S.fo[x[0]]]||FFMAP.amiri)});if(S.rdc)r.style.setProperty("--rd-close",S.rdc);else r.style.removeProperty("--rd-close");S.theme=effTheme();r.setAttribute("data-theme",S.theme);r.setAttribute("data-mode",effMode());r.style.colorScheme=effMode();r.style.setProperty("--fs",S.fs+"px");r.setAttribute("data-hv",S.hv);r.setAttribute("data-ds","d1");r.removeAttribute("data-ff");r.setAttribute("data-dn",S.dn);r.setAttribute("data-slim",S.slim?"true":"false");
+function apply(){var r=document.documentElement;S.fo=Object.assign({},FODEF,S.fo||{});ROLES.forEach(function(x){r.style.setProperty("--ff-"+x[0],FFMAP[S.fo[x[0]]]||FFMAP.amiri)});S.theme=effTheme();r.setAttribute("data-theme",S.theme);r.setAttribute("data-mode",effMode());r.style.colorScheme=effMode();r.style.setProperty("--fs",S.fs+"px");r.setAttribute("data-hv",S.hv);r.setAttribute("data-ds","d1");r.removeAttribute("data-ff");r.setAttribute("data-dn",S.dn);r.setAttribute("data-slim",S.slim?"true":"false");
   var m=document.querySelector('meta[name=theme-color]');if(m){var c=getComputedStyle(r).getPropertyValue("--bg").trim();if(c)m.content=c}}
 
 var SECS=[],BYID={},LOADED={};
@@ -2183,7 +2183,6 @@ function settings(){
   var h='<div class="sth"><span>⚙ الإعدادات</span><button class="stx" data-x aria-label="إغلاق">✕</button></div><button class="ksb gbtn" data-nav="#/guide" data-gclose="1">📘 دليل البرنامج وما الجديد</button>';
   var fh='<p class="hint">لكل نوع نص خطه المستقل، ولا يؤثر في الإعدادات والقوائم.</p>';
   ROLES.forEach(function(r){fh+='<label class="ffr"><span>'+r[1]+'</span><select data-ffr="'+r[0]+'">'+FFL.map(function(x){return '<option value="'+x[0]+'"'+((S.fo&&S.fo[r[0]]||FODEF[r[0]])===x[0]?' selected':'')+'>'+x[1]+'</option>'}).join("")+'</select><em style="font-family:'+FFMAP[(S.fo&&S.fo[r[0]])||FODEF[r[0]]]+'">بسم الآب والابن</em></label>'});
-  fh+='<label class="ffr"><span>لون ختام القراءة بين القوسين</span><input type="color" id="rdcol" value="'+(S.rdc||(effMode()==="dark"?"#6fd1a0":"#2f8f5b"))+'"><button class="tg" id="rdcolx">الأصلي</button></label>';
   h+=grp("look","🎨","المظهر وحجم الخط",look);h+=grp("fonts","🔤","الخطوط",fh);
   h+=grp("start","🚀","بداية التطبيق",startH);
   h+=grp("lay","🧩","التخطيط والكثافة",lay);
@@ -2354,7 +2353,6 @@ document.addEventListener("click",function(e){
   if(e.target.closest("[data-ixset]")){closeIdx();settings();return}
   if(e.target.closest("[data-ixc]")){closeIdx();return}
 });
-document.addEventListener("input",function(e){var t=e.target;if(t&&t.id==="rdcol"){S.rdc=t.value;save();apply()}});document.addEventListener("click",function(e){var t=e.target;if(t&&t.id==="rdcolx"){S.rdc="";save();apply();var c=document.getElementById("rdcol");if(c)c.value=effMode()==="dark"?"#6fd1a0":"#2f8f5b"}});
 document.addEventListener("change",function(e){var t=e.target;if(t&&t.getAttribute&&t.getAttribute("data-ffr")){S.fo=Object.assign({},FODEF,S.fo||{});S.fo[t.getAttribute("data-ffr")]=t.value;save();apply();var em=t.parentNode.querySelector("em");if(em)em.style.fontFamily=FFMAP[t.value]}});
 document.addEventListener("input",function(e){if(e.target&&e.target.id==="ixq"){IXQ=e.target.value;var l=document.getElementById("ixl");if(l)l.innerHTML=idxList()}});
 document.addEventListener("keydown",function(e){if(e.key==="Escape")closeIdx()});
