@@ -1657,7 +1657,7 @@ function massSeq(o){o=o||{};
   if(!tz.length)D.groups.forEach(function(g){if(g.id==="tawzi")g.sections.forEach(function(x){if(x.occ==="always")tz.push(x.id)})});
   dx=dx.filter(function(x){return x!=="dox_virgin_closing"&&x!=="dox_intro"});if(ok("dox_intro"))a.push("dox_intro");a=a.concat(dxCust(lit));
   if(dx.length)a=a.concat(dx,["dox_virgin_morning","dox_virgin_morning_rest","dox_virgin_closing"]);
-  else a=a.concat((tune==="آدام"?["dox_tk_107"]:[]),["dox_tk_108","dox_virgin_morning","dox_virgin_morning_rest","dox_tk_110","dox_tk_111","dox_tk_112","dox_tk_113","dox_tk_114","dox_virgin_closing"]);
+  else a=a.concat((tune==="آدام"?["dox_tk_107"]:[]),["dox_virgin_morning","dox_virgin_morning_rest","dox_tk_110","dox_tk_111","dox_tk_112","dox_tk_113","dox_tk_114","dox_virgin_closing"]);
   /* القداس: استعداد، كلمة، مؤمنين، قسمة وتناول (المشترك من باسيليوس) */
   var ids=function(L,st){return stageSecs(L,st).map(function(x){return x.id})};
   var s0=ids("bas",0),s1=ids("bas",1),s2=ids(lit,2),s3=ids(lit,3);
@@ -1951,7 +1951,7 @@ function dxEditView(){
     var isDox=sel.kind==="dox";
     if(!isDox)h+='<div class="dxsr"><input id="dxq" type="search" placeholder="🔎 ابحث عن قسم لإضافته" autocomplete="off"><div id="dxres"></div></div>';
     if(isDox){var fq=DXO.__fq||"",nq=norm(fq);
-      h+='<div class="dxsr dxfs"><input id="dxfq" type="search" value="'+esc(fq)+'" placeholder="🔎 ابحث في الذكصولوجيات (اسم القديس أو الملاك…)" autocomplete="off"></div>';var dl=Object.keys(BYID).filter(function(id){return BYID[id].has&&BYID[id].group.id==="dox"&&id!=="dox_intro"&&id!=="dox_virgin_closing"});
+      h+='<div class="dxsr dxfs"><input id="dxfq" type="search" value="'+esc(fq)+'" placeholder="🔎 ابحث في الذكصولوجيات (اسم القديس أو الملاك…)" autocomplete="off"></div>';var dl=Object.keys(BYID).filter(function(id){return BYID[id].has&&BYID[id].group.id==="dox"&&id!=="dox_intro"&&id!=="dox_virgin_closing"&&id!=="dox_tk_108"});
       h+='<div class="dxbr"><div class="dxbh">الذكصولوجيات ('+ar9(dl.length)+') — اضغط ＋ لإضافة واحدة</div>'+dl.map(function(id){var inL=sel.items.indexOf(id)>=0;var sn=dxSnip(id),tn=norm(BYID[id].title+" "+sn),hid=nq.length>=1&&tn.indexOf(nq)<0;return '<div class="dxi" data-t="'+esc(tn)+'"'+(hid?' hidden':'')+'><span class="go">'+esc(BYID[id].title)+(sn?'<small class="dxsn">'+esc(sn)+'</small>':'')+'</span><button class="mv'+(inL?' on':'')+'" '+(inL?'data-dxdel="'+id+'"':'data-dxaddp="'+id+'"')+' data-lid="'+lid+'" aria-label="'+(inL?'حذف':'إضافة')+'">'+(inL?'✓':'＋')+'</button></div>'}).join("")+'<p class="hint dxno" hidden style="margin:10px 4px">لا نتائج.</p></div>';
       return dxEditEnd(h,keep)}
     h+='<div class="dxbr"><div class="dxbh">أو تصفّح المجموعات</div>'+D.groups.filter(function(g){return g.sections.some(function(x){return BYID[x.id]&&BYID[x.id].has})}).map(function(g){var open=DXO.__bg===g.id,nn=g.sections.filter(function(x){return BYID[x.id]&&BYID[x.id].has}),cnt=nn.filter(function(x){return sel.items.indexOf(x.id)>=0}).length;
@@ -2261,7 +2261,7 @@ var IXSN={raf:"البخور",canons:"القوانين",bas:"باسيلي",greg:"
 function plGroupOf(id){if(/^rd-/.test(id))return "قراءات اليوم";var b=BYID[id],g=b&&b.group&&b.group.id;if(g==='raf')return "رفع البخور";if(g==='dox')return "ذكصولوجيات";if(g==='tawzi')return "ألحان التوزيع";var m=(window.KS_DATA&&KS_DATA.stageOf&&KS_DATA.stageOf[g])||{},st=m[id];var N=(window.KS_DATA&&KS_DATA.stages)||[];if(st!==undefined&&N[st])return N[st][0];return b&&b.group?b.group.title:""}
 function dxRaw(){try{return JSON.parse(localStorage.getItem("khulagi.dxlists")||"null")||{lists:[]}}catch(e){return {lists:[]}}}
 function dxDoxSel(lit){var d=dxRaw(),id=(d.dsel||{})[lit||S.lit||"bas"];if(!id)return null;return (d.lists||[]).filter(function(x){return x.id===id&&x.kind==="dox"})[0]||null}
-function dxCust(lit){var l=dxDoxSel(lit);if(!l)return [];return l.items.filter(function(i){return BYID[i]&&BYID[i].has&&BYID[i].group.id==="dox"&&i!=="dox_intro"&&i!=="dox_virgin_closing"})}
+function dxCust(lit){var l=dxDoxSel(lit);if(!l)return [];return l.items.filter(function(i){return BYID[i]&&BYID[i].has&&BYID[i].group.id==="dox"&&i!=="dox_intro"&&i!=="dox_virgin_closing"&&i!=="dox_tk_108"})}
 function dxBoxHtml(){var l=dxDoxSel();if(l)return '<div class="dxbx"><small>قائمتك «'+esc(l.name)+'» مضافة قبل ذكصولوجيات اليوم</small><div class="dxbb"><button data-dxsel="pick">تبديل القائمة ▾</button><button data-dxsel="none">إخفاء</button></div></div>';
   return '<button class="dxbx pk" data-dxsel="pick">＋ أضف قائمة ذكصولوجياتي ▾</button>'}
 function dxPickSheet(){try{closeIdx()}catch(e){}var d=dxRaw(),ls=(d.lists||[]).filter(function(x){return x.kind==="dox"}),sel=dxDoxSel();
