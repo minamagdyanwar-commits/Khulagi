@@ -19,6 +19,20 @@ function readingsFor(dt){
   if(dt.getDay()===0&&!(d&&d.f)){var w=Math.min(Math.ceil(c.d/7),5),u=R.u[c.m+"-"+w];if(u)return {t:u.t,r:sortR(u.r),sunday:true}}
   if(!d)return null;return {t:d.t,r:sortR(R.r[d.x]||[])}}
 function sortR(a){return a.slice().sort(function(x,y){return ORDER.indexOf(x.k)-ORDER.indexOf(y.k)})}
+
+/* تقسيم نص السنكسار إلى مجموعات: عنوان كل قديس وفقراته */
+function synGroups(s,ps){
+  var SW=/^(استشهاد|نياحة|تذكار|القديس[ةون]*|الشهيد[ةون]*|البابا|الأنبا|أنبا|الأب|الراهب|الأسقف|البطريرك|الثالث|الخامس|والتسعين|والعشرين|وأولادها|وزملائه|وزملاؤه|الجندي|الكاهن|النبي|الرسول)$/;
+  var SN=function(t){return String(t).replace(/[ً-ْٰ]/g,"").replace(/[أإآ]/g,"ا").split(/[\s،.:؛()]+/).filter(function(w){return w.length>2&&!SW.test(w)})};
+  var SRE=/^(و?في مثل هذا اليوم|و?في هذا اليوم|وفيه)/,H=s.h||[],g=[],nx=0,cur=null;
+  ps.forEach(function(p,pi){
+    var st=false,hd="";
+    if(pi===0||SRE.test(p)){st=true}
+    if(nx<H.length&&!st){var pw=SN(p.slice(0,90));if(SN(H[nx]).filter(function(w){return pw.indexOf(w)>=0}).length>=1)st=true}
+    if(st&&H.length>1||pi===0){if(nx<H.length){hd=H[nx];nx++}cur=null}
+    if(!cur||(st&&H.length>1)){cur={h:hd,ps:[]};g.push(cur)}
+    cur.ps.push(p)});
+  return g}
 function synFor(dt){var c=cop(dt),H=window.KG_SYNH;if(!c||!H)return null;var m=Math.min(c.m,13)-1,i=c.d-1;return {h:(H.h[m]||[])[i]||[],i:i,m:m}}
 function dateStr(dt){var c=cop(dt);return {cop:c?ar(c.d)+" "+CMN[c.m-1]+" "+ar(c.y):"",gre:DAYS[dt.getDay()]+" "+ar(dt.getDate())+"/"+ar(dt.getMonth()+1)+"/"+ar(dt.getFullYear())}}
 function fastInfo(dt){try{var i=KCAL.dayInfo(dt),l=KCAL.label(dt);return {fast:!!i.fast,text:l&&l.text||"",feasts:(i.feasts||[]).map(function(f){return f.name||f})}}catch(e){return {fast:false,text:"",feasts:[]}}}
@@ -68,13 +82,14 @@ function readBody(dt){
 function synBody(dt){
   var s=synFor(dt),F=window.KG_SYNF;if(!s)return '';
   var h='<h2 class="kdt">سنكسار اليوم</h2>';
-  if(s.h.length)h+='<ul class="kdu kdsh">'+s.h.map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ul>';
   var ps=(F&&F[s.m]&&F[s.m][s.i])||[];
-  h+=ps.map(function(p){return '<p class="kdsp">'+esc(p)+'</p>'}).join("")||'<p class="kdp kdm" style="padding:14px">لا نص مسجّل لهذا اليوم.</p>';
+  if(!ps.length)h+='<p class="kdp kdm" style="padding:14px">لا نص مسجّل لهذا اليوم.</p>';
+  else if(s.h.length>1)synGroups(s,ps).forEach(function(g){h+='<section class="kdsg">'+(g.h?'<h3>'+esc(g.h)+'</h3>':'')+g.ps.map(function(p){return '<p class="kdsp">'+esc(p)+'</p>'}).join("")+'</section>'});
+  else{if(s.h.length)h+='<ul class="kdu kdsh">'+s.h.map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ul>';h+=ps.map(function(p){return '<p class="kdsp">'+esc(p)+'</p>'}).join("")}
   return h+'<p class="hint" style="margin:10px 14px">المصدر: كتاب السنكسار — مكتبة دير السيدة العذراء السريان (عن مشروع «الرفيق الروحي»)، نص مستخرج بالمسح الضوئي وقد تظهر فيه أخطاء إملائية. <span class="tag">مسوّدة</span> تحتاج مراجعة.</p>'}
 document.addEventListener("click",function(e){
   var o=e.target.closest("[data-kdo]");if(o){var v=+o.getAttribute("data-kdo");OFF=v===0?0:OFF+v;view(/^#\/syn/.test(location.hash)?"syn":"read");return}
   var t=e.target.closest("[data-kdt]");if(t){location.hash="#/"+t.getAttribute("data-kdt");return}
 });
-window.KD={view:view,fillHome:fillHome,load:need,readingsFor:readingsFor,synFor:synFor,dateOf:dateOf};
+window.KD={synGroups:synGroups,view:view,fillHome:fillHome,load:need,readingsFor:readingsFor,synFor:synFor,dateOf:dateOf};
 })();

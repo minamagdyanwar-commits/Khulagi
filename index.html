@@ -653,7 +653,7 @@ html[data-pg="h"] #topbar .banner{background:linear-gradient(180deg,rgba(10,8,6,
 .kdt{margin:8px 14px 4px;font-size:1.02rem}
 .kdd{margin:0 12px 6px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}.kdd>summary{display:flex;justify-content:space-between;gap:8px;padding:8px 12px;cursor:pointer;font-size:.88rem}.kdd>summary span{color:var(--mute);font-size:.8rem}
 .kdx{padding:2px 12px 10px;line-height:1.9}.kdx p{margin:4px 0 8px}.kdl{font-weight:700;color:var(--lk);font-size:.85rem}
-.kdsh{margin:0 14px 6px;font-weight:700}.kdsp{margin:6px 14px;line-height:1.9;font-size:.95rem}
+.kdsg{margin:14px 12px;padding:4px 0 8px;border-top:2px solid var(--acc)}.kdsg h3{margin:10px 14px 6px;font-size:1.05rem;color:var(--acc)}.kdsh{margin:0 14px 6px;font-weight:700}.kdsp{margin:6px 14px;line-height:1.9;font-size:.95rem}
 .splash{position:fixed;inset:0;z-index:5;pointer-events:none;background:linear-gradient(180deg,rgba(10,8,6,.55),transparent 28%,transparent 72%,rgba(10,8,6,.6))}
 .sd{position:absolute;inset-inline:0;top:70px;text-align:center;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.7)}.sd .sub{font-size:0.92rem;opacity:.95}.sd .hd{font-family:var(--fa,serif);font-size:2.6rem;line-height:1.3}
 .sgrab{position:absolute;inset-inline:0;bottom:58px;pointer-events:auto;display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 0 calc(18px + env(safe-area-inset-bottom));color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.8);font-size:0.86rem}
@@ -1603,11 +1603,8 @@ function rdBuild(){
   if(!window.KD||!KD.readingsFor)return;var dt=KD.dateOf(0),rd=KD.readingsFor(dt),sy=KD.synFor(dt),F=window.KG_SYNF;
   ["oshia","bakr","boulos","catholicon","abraksis","liturgy","syn"].forEach(function(k){
     var id="rd-"+k,c=null,title=RDLAB[k],it=[];
-    if(k==="syn"){if(sy){var ps=(F&&F[sy.m]&&F[sy.m][sy.i])||[];var SW=/^(استشهاد|نياحة|تذكار|القديس[ةون]*|الشهيد[ةون]*|البابا|الأنبا|أنبا|الأب|الراهب|الأسقف|البطريرك|الثالث|الخامس|والتسعين|والعشرين|وأولادها|وزملائه|وزملاؤه|الجندي|الكاهن|النبي|الرسول)$/,SN=function(t){return String(t).replace(/[\u064B-\u0652\u0670]/g,"").replace(/[أإآ]/g,"ا").split(/[\s،.:؛()]+/).filter(function(w){return w.length>2&&!SW.test(w)})},SRE=/^(و?في مثل هذا اليوم|و?في هذا اليوم|وفيه)/,used={};
-      sy.h.forEach(function(h){it.push({k:"r",rt:1,cls:"rds",t:"• "+h})});
-      var nx=0;ps.forEach(function(p,pi){if(sy.h.length>1&&nx<sy.h.length){var sc=SN(sy.h[nx]).filter(function(w){return SN(p.slice(0,90)).indexOf(w)>=0}).length;
-          if(pi===0||SRE.test(p)||sc>=1){it.push({k:"r",rt:1,cls:"rdt",t:sy.h[nx]});nx++}}
-        it.push({k:"p",ar:p,rd:1})});if(it.length){c={range:"",notes:{},items:it};title="السنكسار — "+(sy.h[0]||"")}}}
+    if(k==="syn"){if(sy){var ps=(F&&F[sy.m]&&F[sy.m][sy.i])||[];if(sy.h.length>1&&KD.synGroups){KD.synGroups(sy,ps).forEach(function(g,gi){it.push({k:"r",rt:1,cls:"rdt rdsg"+(gi?" rdsg2":""),t:g.h||"* * *"});g.ps.forEach(function(p){it.push({k:"p",ar:p,rd:1})})})}
+      else{if(sy.h.length)it.push({k:"r",t:sy.h.join(" — ")});ps.forEach(function(p){it.push({k:"p",ar:p,rd:1})})}if(it.length){c={range:"",notes:{},items:it};title="السنكسار — "+(sy.h[0]||"")}}}
     else if(rd){var x=rd.r.filter(function(y){return y.k===k})[0];if(x){
       var GB={"متى":"متى","مرقس":"مرقس","لوقا":"لوقا","يوحنا":"يوحنا"},gb=x.gr?(String(x.gr).split(" ")[0]):"";
       if(x.gr){it.push({k:"r",rt:1,cls:"rdp",t:"المزمور — "+x.pr});it.push({k:"p",ar:x.p,rd:1});

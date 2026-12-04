@@ -303,3 +303,5 @@ html body .mlist .mx.open>.mxh{background:color-mix(in srgb,var(--acc) 8%,transp
 html body .rdp,html body .rd .rdp,html body .rdl{font-family:var(--ff-rdg,"Amiri",serif)!important}
 .rdl.rdc{color:var(--rd-close,#2f8f5b)}
 :root[data-mode=dark] .rdl.rdc{color:var(--rd-close,#6fd1a0)}
+
+.rdl.rdsg2{margin-top:34px;padding-top:14px;border-top:3px double var(--acc)}
