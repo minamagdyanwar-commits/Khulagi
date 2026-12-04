@@ -1657,7 +1657,7 @@ function massSeq(o){o=o||{};
   if(!tz.length)D.groups.forEach(function(g){if(g.id==="tawzi")g.sections.forEach(function(x){if(x.occ==="always")tz.push(x.id)})});
   dx=dx.filter(function(x){return x!=="dox_virgin_closing"&&x!=="dox_intro"});if(ok("dox_intro"))a.push("dox_intro");a=a.concat(dxCust(lit));
   if(dx.length)a=a.concat(dx,["dox_virgin_morning","dox_virgin_morning_rest","dox_virgin_closing"]);
-  else a=a.concat((tune==="آدام"?["dox_tk_107"]:[]),["dox_virgin_morning","dox_virgin_morning_rest","dox_tk_110","dox_tk_111","dox_tk_112","dox_tk_113","dox_tk_114","dox_virgin_closing"]);
+  else a=a.concat(["dox_virgin_morning","dox_virgin_morning_rest","dox_virgin_closing"]);
   /* القداس: استعداد، كلمة، مؤمنين، قسمة وتناول (المشترك من باسيليوس) */
   var ids=function(L,st){return stageSecs(L,st).map(function(x){return x.id})};
   var s0=ids("bas",0),s1=ids("bas",1),s2=ids(lit,2),s3=ids(lit,3);
