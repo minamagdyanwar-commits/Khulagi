@@ -995,6 +995,7 @@ var VGD={
  dawra:{n:"ليلويا دورة الحمل",o:[["fai","الأعياد وأيام الإفطار: ليلويا فاي بيه بي"],["fast","الأربعاء والجمعة وأصوام الميلاد والرسل والعذراء، وسبوت وآحاد الصوم الكبير: ليلويا چيه إفميڤي"],["lent","الصوم الكبير (غير السبت والأحد) وصوم يونان: ليلويا إي إيه إيخون"]]},
  sos:{n:"سوتيس آمين",o:[["ann","أيام السنة وسبوت وآحاد الصوم الكبير: سوتيس آمين (باللحن السنوي)"],["lent","الصوم الكبير (غير السبت والأحد) وصوم يونان: نفسنتي (أساساته في الجبال المقدسة)"]]},
  krd:{n:"مرد بعد الكاثوليكون",o:[["ann","أيام السنة والأعياد: «حينئذ بالحقيقة…» ثم «مبارك أنت بالحقيقة…»"],["lent","الصوم الكبير (غير السبت والأحد) وصوم يونان: «شاري إفنوتي — الله يرفع خطايا الشعب»"]]},
+ arbt:{n:"مقدمة أرباع الناقوس",o:[["adam","أيام آدام (الأحد والاثنين والثلاثاء): مقدمة «تعالوا فلنسجد للثالوث»"],["watos","أيام واطس (الأربعاء إلى السبت): مقدمة «نسجد للآب والابن والروح القدس»"]]},
  akee:{n:"آك إي",o:[["ord","أيام السنة: أك إي"],["nat","الميلاد: أكماسك"],["epi","الغطاس: أكتشيومس"],["cross","الصليب: أكتافوك"],["res","القيامة والخمسين: أكتونك"]]}};
 var CHS={};var VGO={};try{VGO=JSON.parse(sessionStorage.getItem("khulagi.vg")||"{}")}catch(e){}
 /* فئات اليوم (من «ملاحظات طقسية» في كتاب ألحان الطقس السنوي — أسامة لطفي):
@@ -1029,6 +1030,7 @@ function vgCtx(){var dt=new Date(),wd=dt.getDay();
   else if(c&&c.d===29&&c.m!==5&&c.m!==6)ak="res";
   return {cat:cat,ak:ak}}
 function vgDef(g,x){
+  if(g==="arbt"){var tl=null;try{var lq=PL?dxc():null;if(lq&&lq.tune)tl=lq.tune}catch(e){}if(!tl){try{tl=KCAL.rite(new Date()).tune}catch(e){}}return tl==="آدام"?"adam":"watos"}
   if(g==="dawra")return x.cat==="L"?"lent":(x.cat==="W"||x.cat==="LW")?"fast":"fai";
   if(g==="tish")return x.cat==="L"?"lent":(x.cat==="F")?"long":"short";
   if(g==="akee")return x.ak;
@@ -1624,7 +1626,7 @@ function massSeq(o){o=o||{};
   var pasc=/^(resurrection|pascha|thomas|ascension|pentecost|pascha-sun\d)$/.test(occ);
   var lit1=both?["raf-musafirin","raf-qarabin"]:[(sun||feast||satd)?"raf-qarabin":"raf-musafirin"];
   var tune=o.tune;if(tune===undefined){try{tune=window.KCAL&&KCAL.rite?KCAL.rite(dt).tune:""}catch(e){tune=""}}
-  var arbIds=[];if(tune){arbIds.push(tune==="آدام"?"tk-137":"tk-138");var oq=[];D.groups.forEach(function(g){if(g.id==="arb")g.sections.forEach(function(x){if(occ&&x.occ===occ&&x.cat==="occ")oq.push(x.id)})});arbIds=arbIds.concat(oq.length?oq:[tune==="آدام"?"tk-385":"tk-386"])}
+  var arbIds=[];if(tune){var oq=[];D.groups.forEach(function(g){if(g.id==="arb")g.sections.forEach(function(x){if(occ&&x.occ===occ&&x.cat==="occ")oq.push(x.id)})});if(oq.length)arbIds=[tune==="آدام"?"tk-137":"tk-138"].concat(oq);else if(ok("os-arba"))arbIds=["os-arba"];else arbIds=[tune==="آدام"?"tk-137":"tk-138",tune==="آدام"?"tk-385":"tk-386"]}
   var wdo=dt.getDay(),mkm=function(re){var r=[];if(occ&&occ!=="sunday"&&occ!=="always")D.groups.forEach(function(g){if(g.id==="mrd")g.sections.forEach(function(x){var ks=x.occ?x.occ.split(" "):[],t=x.title||"";
     if(ks.indexOf(occ)<0||!re.test(x.kind||"")||!ok(x.id))return;
     if(/الصعود/.test(t)&&occ!=="ascension")return;
@@ -1639,6 +1641,7 @@ function massSeq(o){o=o||{};
   var dx=o.dx?o.dx.filter(function(x){return !(BYID[x]&&BYID[x].group.id==="tawzi")}):[],tz=[];
   if(occ&&occ!=="sunday")D.groups.forEach(function(g){g.sections.forEach(function(x){var ks=x.occ?x.occ.split(" "):[];if(ks.indexOf(occ)<0)return;if(g.id==="dox"){if(dx.indexOf(x.id)<0)dx.push(x.id)}else if(g.id==="tawzi")tz.push(x.id)})});
   if(!tz.length)D.groups.forEach(function(g){if(g.id==="tawzi")g.sections.forEach(function(x){if(x.occ==="always")tz.push(x.id)})});
+  if(ok("dox_intro"))a.push("dox_intro");
   if(dx.length)a=a.concat(dx,["dox_virgin_morning","dox_virgin_morning_rest","dox_virgin_closing"]);
   else a=a.concat((tune==="آدام"?["dox_tk_107"]:[]),["dox_tk_108","dox_virgin_morning","dox_virgin_morning_rest","dox_tk_110","dox_tk_111","dox_tk_112","dox_tk_113","dox_tk_114","dox_virgin_closing"]);
   /* القداس: استعداد، كلمة، مؤمنين، قسمة وتناول (المشترك من باسيليوس) */
@@ -1673,7 +1676,7 @@ var FXL=[["fx-sun","قداس سنوي: الأحد",{sun:true,tune:"آدام"}],[
 function dxFixed(d){var keep=d.lists.filter(function(x){return !x.fixed&&x.id.indexOf("fx-")!==0}),ov=d.ov||{},hid=d.hid||[];
   var today=new Date(),oc=todayOcc(today),dxs=[];try{if(window.KS&&KS.forDate&&forcedOcc(today)===null)dxs=KS.forDate(today).dx.map(function(x){return x.id}).filter(function(id){return BYID[id]&&BYID[id].has})}catch(e){}
   var on="";OCCL.forEach(function(o){if(o[0]===oc)on=o[1]});
-  var all=[{id:"fx-today",name:d.tn||(forcedOcc(today)!==null&&on?"قداس "+on+" ("+LNAME[S.lit||"bas"]+")":"قداس اليوم ("+LNAME[S.lit||"bas"]+") — "+DAYS[today.getDay()]+" "+ar9(today.getDate())+"/"+ar9(today.getMonth()+1)+((function(){try{var r=KCAL.rite(today);return r&&r.tune?" · "+r.tune:""}catch(e){return ""}})())+(on?" · "+on:"")),items:massSeq({dt:today,occ:oc,dx:dxs}),fixed:true}].concat(FXL.map(function(f){return {id:f[0],name:f[1],items:massSeq(f[2]),fixed:true,occ:""}}));
+  var all=[{id:"fx-today",name:d.tn||(forcedOcc(today)!==null&&on?"قداس "+on+" ("+LNAME[S.lit||"bas"]+")":"قداس اليوم ("+LNAME[S.lit||"bas"]+") — "+DAYS[today.getDay()]+" "+ar9(today.getDate())+"/"+ar9(today.getMonth()+1)+((function(){try{var r=KCAL.rite(today);return r&&r.tune?" · "+r.tune:""}catch(e){return ""}})())+(on?" · "+on:"")),items:massSeq({dt:today,occ:oc,dx:dxs}),fixed:true,tune:(function(){try{return KCAL.rite(today).tune}catch(e){return ""}})()}].concat(FXL.map(function(f){return {id:f[0],name:f[1],items:massSeq(f[2]),fixed:true,occ:"",tune:f[2].tune||""}}));
   all=all.filter(function(l){return hid.indexOf(l.id)<0}).map(function(l){var o=l.id==="fx-today"?null:ov[l.id];if(o){if(o.name)l.name=o.name;if(o.items)l.items=o.items.slice();l.ed=true}return l});
   d.lists=all.concat(keep);return d}
 function dxd(){var d=null;try{d=JSON.parse(localStorage.getItem("khulagi.dxlists")||"null")}catch(e){}
