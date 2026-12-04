@@ -292,3 +292,11 @@ html body .mlist .mx.open>.mxh{background:color-mix(in srgb,var(--acc) 8%,transp
 .hmv>div{opacity:.7;padding:1px 0}.hmv>.hmon{opacity:1;font-weight:700;color:#2e7d32}
 .ctxi{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:#8881;line-height:1.7;font-size:.9rem}
 .ctxi .ctxf{margin-top:6px;padding-top:6px;border-top:1px dashed #8886}
+/* روابط سريعة نصية بلا أيقونات */
+html body .ixqj{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:6px;padding:0;margin:2px 0 10px;background:none;border:0;border-radius:0}
+html body .ixqj button{flex-direction:row;padding:5px 12px;border:1px solid var(--line,#0002);border-radius:99px;background:none;font-size:.8rem}
+html body .ixqj button i{display:none}
+html body .ixqj button span{font-size:.8rem;max-width:none}
+html body #idx .ixqj button.on{background:var(--acc);color:var(--onacc,#fff);border-color:var(--acc)}
+html body #idx .ixqj button.cur:not(.on){background:none;color:var(--acc);border-color:var(--acc);font-weight:700}
+html body .ixqj button{flex:0 0 auto;white-space:nowrap}
