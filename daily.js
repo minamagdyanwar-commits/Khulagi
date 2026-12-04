@@ -11,7 +11,7 @@ var LP={};
 function load(src){if(LP[src])return LP[src];LP[src]=new Promise(function(res,rej){var s=document.createElement("script");s.src=src;s.onload=function(){res()};s.onerror=function(){delete LP[src];rej(new Error(src))};document.head.appendChild(s)});return LP[src]}
 function need(list){return Promise.all(list.map(load))}
 var OFF=0;
-function dateOf(off){var d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+(off||0));return d}
+function dateOf(off){var d=null;try{d=K.seasonDate&&K.seasonDate()}catch(e){}d=d?new Date(d.getTime()):new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+(off||0));return d}
 function cop(dt){return window.KCAL?KCAL.coptic(dt):null}
 function readingsFor(dt){
   var c=cop(dt),R=window.KG_READ;if(!c||!R)return null;
