@@ -292,3 +292,9 @@ html body .mlist .mx.open>.mxh{background:color-mix(in srgb,var(--acc) 8%,transp
 .hmv>div{opacity:.7;padding:1px 0}.hmv>.hmon{opacity:1;font-weight:700;color:#2e7d32}
 .ctxi{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:#8881;line-height:1.7;font-size:.9rem}
 .ctxi .ctxf{margin-top:6px;padding-top:6px;border-top:1px dashed #8886}
+/* قائمة ذكصولوجياتي في فهرس القداس */
+.mx.dxm{border:2px solid var(--acc);border-radius:14px;background:color-mix(in srgb,var(--acc) 12%,transparent);margin:6px 0 10px;overflow:hidden}
+.mx.dxm>.mxh::before{content:"🟦 ";margin-inline-end:4px}
+.dxbx{display:block;margin:6px 8px;font-size:.82rem}
+.dxbx.pk{width:calc(100% - 16px);padding:8px;border:1px dashed var(--acc);border-radius:99px;background:none;color:var(--acc);font:inherit}
+.dxbb{display:flex;gap:6px;margin-top:6px}.dxbb button{flex:1;padding:6px;border:1px solid var(--acc);border-radius:99px;background:none;color:var(--acc);font:inherit}
