@@ -1374,7 +1374,7 @@ function todayView(){
   var nfx=fx?fx.items.filter(function(id){return BYID[id]&&BYID[id].has}).length:0;
   var litG=D.groups.filter(function(x){return x.id===(S.lit||"bas")})[0];var lts=0;try{lts=+localStorage.getItem('khulagi.lastts')||0}catch(e){}var resumed=!!(ri&&ri.id&&lastGet()&&BYID[lastGet()]&&new Date(lts).toDateString()===now.toDateString()&&fx&&fx.items.indexOf(lastGet())>=0);
   var h='<div class="hm">'+
-   '<div class="hmt"><span class="brand">الخولاجي</span><span class="hmb"><button class="ib" data-bn="search" aria-label="بحث"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.500-3.500"/></svg></button><button class="ib" data-opensettings="1" aria-label="الإعدادات"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg></button></span></div>'+
+   '<div class="hmt"><span class="brand">الخولاجي</span><span class="hmb"><button class="ib" data-bn="search" aria-label="بحث"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.500-3.500"/></svg></button><button class="ib" data-opensettings="1" aria-label="الإعدادات"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></span></div>'+
    ctxBar(1)+'<p class="hms">'+DAYS[now.getDay()]+' '+(t.cd?ar9(t.cd.d)+' '+CMN[t.cd.m]+' '+ar9(t.cd.y)+' للشهداء':'')+' · '+ar9(now.getDate())+'/'+ar9(now.getMonth()+1)+'/'+ar9(now.getFullYear())+'</p>'+
    '<h2 class="hmh">'+esc(FSN()||(sea.length?sea[0].split(" — ")[0]:"يوم من أيام السنة"))+'</h2>'+
    (chips.length||sea.length>1?'<div class="hmc">'+sea.slice(1).concat(chips).map(function(x){return '<span class="chip">'+esc(x)+'</span>'}).join("")+'</div>':'')+
@@ -1483,7 +1483,7 @@ function moreView(){
    R(I('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.500-3.500"/>'),"دراسة","مقارنة القداسات والقاموس والخطة",'data-bn="study"')+
    R(I('<path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/>'),"خريطة الألحان والمردات","كل لحن ومرد: مكانه ومتى يظهر",'data-nav="#/hymnmap"')+
    R(I('<path d="M4 4h16v16H4z"/><path d="M8 8h8M8 12h8M8 16h5"/>'),"دليل البرنامج","شرح كل صفحة بلقطات",'data-nav="#/guide"')+
-   R(I('<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>'),"الإعدادات","المظهر والخط والقراءة",'data-opensettings="1"')+
+   R(I('<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>'),"الإعدادات","المظهر والخط والقراءة",'data-opensettings="1"')+
    '</div>'+bnav('more');
   app.innerHTML=h;window.scrollTo(0,0)}
 function partsView(){
@@ -2162,7 +2162,10 @@ app.addEventListener("click",function(e){
 
 /* sheets */
 var sh=$("#sheet"),sc=$("#scrim");
-function sheet(html,dr){sh.innerHTML=html;sh.classList.toggle("drawer",!!dr);sh.classList.add("on");sc.classList.add("on")}
+function sheet(html,dr){dr=!!dr;sh.innerHTML=html;
+  /* الإعدادات (الدرج) تدخل دائما من الشمال لليمين؛ عند تبديل النوع نثبّت الوضع الجديد بلا حركة قبل الإظهار حتى لا تنزلق من تحت */
+  if(sh.classList.contains("drawer")!==dr){var wasOn=sh.classList.contains("on");sh.style.transition="none";sh.classList.remove("on");sh.classList.toggle("drawer",dr);void sh.offsetWidth;sh.style.transition="";if(wasOn)void sh.offsetWidth}
+  sh.classList.add("on");sc.classList.add("on")}
 function close(){STG={};sh.classList.remove("on");sc.classList.remove("on");var ix=document.getElementById("idx");if(ix){ix.classList.remove("on");ix.style.transform=""}}
 sc.addEventListener("click",close);
 document.addEventListener("keydown",function(e){if(e.key==="Escape")close()});
