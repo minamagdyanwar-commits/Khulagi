@@ -1658,7 +1658,7 @@ function massSeq(o){o=o||{};
   /* الأسبسمس: القداسان الغريغوري والكيرلسي يُحيلان عليه ويقال بعد صلاة الصلح كما في الباسيلي */
   if(lit!=="bas"&&ok("bas-aspasmos")&&s2.indexOf("bas-aspasmos")<0){var sk=lit==="greg"?(s2.indexOf("greg-solh2")>=0?"greg-solh2":"greg-solh"):"cyr-solh",si=s2.indexOf(sk);s2.splice(si>=0?si+1:0,0,"bas-aspasmos")}
   /* الهيتنيات بعد الشورية وقبل البولس: الخاصة بالمناسبة أو بقديس اليوم، وإلا العامة؛ ثم ختام الهيتنيات */
-  var HETOCC={nativity:["tk-189","ok-2-15"],kiahk:["ok-1-20"],epiphany:["oe-4-3"],nineveh:["tk-207","ol-1-17"],lent:["ol-1-17"],"lent-sun1":["ol-1-17"],"lent-sun2":["ol-1-17"],"lent-sun3":["ol-1-17"],"lent-sun4":["ol-1-17"],"lent-sun5":["ol-1-17"],"lent-sun6":["ol-1-17"],lazarus:["op-2-1"],palm:["op-6-2"],resurrection:["tk-242","tk-243","os-2-6"],pascha:["os-2-6"],apostlesfast:["or-3-8"],apostles:["or-6-4"],cross:["oc-6-4"]};
+  var HETOCC={nativity:["tk-189","ok-2-15"],kiahk:["ok-1-20"],epiphany:["oe-4-3"],nineveh:["tk-207","ol-1-17"],lent:["ol-1-17"],"lent-sun1":["ol-1-17"],"lent-sun2":["ol-1-17"],"lent-sun3":["ol-1-17"],"lent-sun4":["ol-1-17"],"lent-sun5":["ol-1-17"],"lent-sun6":["ol-1-17"],lazarus:["op-2-1"],palm:["op-6-2"],resurrection:["tk-242","tk-243","os-2-6"],pascha:["os-2-6"],apostlesfast:["or-3-8"],apostles:["or-6-4"],cross:["oc-6-4"],"nativity-monthly":["oc-9-3"]};
   var hetIds=[],hSpec=(HETOCC[occ]||[]).filter(ok);
   var dxTitle=dx.map(function(i){return BYID[i]?BYID[i].title:""}).join(" ");if(/مارمينا|مار مينا|أبا مينا/.test(dxTitle)&&ok("tk-293"))hSpec.push("tk-293");
   if(hSpec.length)hetIds=hSpec;else if(ok("tk-48"))hetIds=["tk-48"];
