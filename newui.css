@@ -331,3 +331,4 @@ html body .rdl.rdc::before{content:"✦";display:block;font-size:.7em;opacity:.7
 .dxe .dxbg.on{border-color:var(--acc)}
 .dxe .dxbh{margin:14px 4px 4px;color:var(--mute);font-size:.9rem}
 .dxe .dxctl button.rm{font-size:1.6rem;line-height:1;color:#c0392b;font-weight:700}
+.dxe .dxfs{position:sticky;top:112px;z-index:4;background:var(--bg);padding:4px 0 8px}.dxe .dxi[hidden]{display:none}
