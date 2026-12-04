@@ -1659,7 +1659,7 @@ function massSeq(o){o=o||{};
   /* ذكصولوجيات باكر (تقال في الأعياد السيدية الكبرى فقط، بترتيب «طقس باكر» عند الأنبا تكلا): يسوع ← العذراء ← الملائكة ← الرسل ← الشهداء ← القديسين ← الآباء والأنبياء */
   var FE7=/^(nativity|epiphany|annunciation|palm|resurrection|ascension|pentecost)$/.test(String(occ||"").split(" ")[0]);
   if(FE7)a=a.concat(dx,[].concat(tune==="آدام"?["dox_tk_107"]:[],["dox_tk_108","dox_virgin_morning","dox_virgin_morning_rest","dox_tk_109p","dox_tk_110","dox_tk_111","dox_tk_112","dox_tk_113","dox_tk_114","dox_virgin_closing"]).filter(function(x){return ok(x)}));
-  else a=a.concat(dx,["dox_virgin_morning","dox_virgin_closing"]);
+  else a=a.concat(dx.indexOf("dox_virgin_morning")<0?["dox_virgin_morning"]:[],dx,["dox_virgin_closing"]);
   /* القداس: استعداد، كلمة، مؤمنين، قسمة وتناول (المشترك من باسيليوس) */
   var ids=function(L,st){return stageSecs(L,st).map(function(x){return x.id})};
   var s0=ids("bas",0),s1=ids("bas",1),s2=ids(lit,2),s3=ids(lit,3);
