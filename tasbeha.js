@@ -52,7 +52,25 @@ function season(keys,rite,wd){keys=keys||[];
   if(keys.indexOf("jonah")>=0)return {id:"nineveh",name:"صوم نينوى",kind:"صوم",desc:SEAS_LIST[20][3]};
   return {id:"annual",name:"الأيام العادية (الطقس السنوي)",kind:"عادي",desc:"تسبحة السنة العادية: الهوسات الأربعة ثم إبصالية وثيؤطوكية يوم الأسبوع."}}
 function uniq(a,has){var s={};return a.filter(function(x){if(s[x]||(has&&!has(x)))return false;s[x]=1;return true})}
-function build(o){o=o||{};var dt=o.dt||new Date(),has=o.has||function(){return true},wd=(o.wd===undefined||o.wd===null)?dt.getDay():o.wd,rite=null,keys=o.keys;
+/* عشية كيهك (سهر ليلة الأحد): الكتاب «مقدمات في تسبحة نصف الليل» ص١٩ — ثيؤطوكية السبت بنظام القطعة ثم المعقبات ثم المدائح */
+var EVE_MO={1:["kd-04","kd-05","kd-06"],2:["kd-07","kd-08","kd-09"],3:["kd-10","kd-11"],4:["kd-12","kd-15"],5:["kd-16","kd-17","kd-18"],6:["kd-19","kd-20","kd-21"],7:["kd-22","kd-23"],8:["kd-24","kd-25"],9:["kd-26","kd-27"]};
+function eveBuild(o,has){var P=[],add=function(k,h,sub,ids,tag){ids=uniq(ids,has);if(ids.length)P.push({k:k,h:h,sub:sub||"",ids:ids,opt:false,tag:tag||""})};
+  add("open","المزامير و«تي إثنوس تيرو»","مزامير التاسعة والغروب والنوم تُقرأ من المزمور (غير منقولة هنا) ثم لحن «تي إثنوس تيرو»",["kd-01"]);
+  add("h4","الهوس الرابع","مزمور ١٤٨–١٥٠ وإبصالية وطرح آدام عليه",["ps-012","kd-55","kd-56"]);
+  add("eps","إبصالية واطس لشهر كيهك","«أمويني تيرو خين أو راشي» بنغمة كيهك",["kd-02"]);
+  add("mdh","مديح (إبصالية) واطس عربي","«أمدح في عذراء وبتول»",["dr-007"]);
+  add("intro","مقدمة الثيؤطوكية بالطريقة الكيهكية","«إشوب إن شان أريبسالين» و«ليبون إنشان»",["kd-03","kd-39"]);
+  var th=["ps-095","ps-096","ps-097","ps-098","ps-099","ps-100","ps-101","ps-102","ps-103"],nm=["الأولى","الثانية","الثالثة","الرابعة","الخامسة","السادسة","السابعة","الثامنة","التاسعة"];
+  for(var i=1;i<=9;i++){var md=[];for(var j=0;j<4;j++)md.push("dr-"+("000"+(8+(i-1)*4+j)).slice(-3));
+    add("p"+i,"القطعة "+nm[i-1]+" من ثيؤطوكية السبت","القطعة ثم (الرومي) ثم المعقبات ثم المدائح العربية",[th[i-1]].concat(EVE_MO[i]).concat(md))}
+  add("shirat","الشيرات الأولى والثانية","باللحن الكيهكي",["ps-104","ps-105"]);
+  add("taroh","الطرح (طروح الأحد الأربعة)","لكل أحد من أحاد كيهك طرحه",["kd-28","kd-29","kd-30","kd-31","kd-32","kd-33","kd-34","kd-35","ps-189"]);
+  add("close","ختام الثيؤطوكيات","«ربنا يسوع المسيح» ثم ختام التسبحة",["ps-106","ps-044","tk-80","tk-116"],"");
+  var flat=uniq([].concat.apply([],P.map(function(p){return p.ids})),has);
+  return {season:{id:"kiahk-eve",name:"عشية كيهك (سهر ليلة الأحد)",kind:"كيهك",desc:"سهرة كيهك المريمية: ثيؤطوكية السبت بنظام خاص — لكل قطعة معقباتها ومدائحها — ثم الشيرات والطرح والختام."},
+    diffs:["الترتيب مأخوذ من كتاب الأنبا بنيامين (التسبحة الكيهكية)","القطع الرومية لكل قطعة غير منقولة بعد (تُقال بعد القطعة وقبل المعقب)","الثيؤطوكية بلحن واطس والمدائح لأبو السعد والمعلم غبريال والبطريرك وأنبا مرقس"],
+    holy:false,holyMiss:false,parts:P,flat:flat,tune:"واطس",rite:null,wd:6,day:DAYS[6],kiahk:true,fe7:false,keys:["kiahk"],notes:["عشية كيهك"],eve:true}}
+function build(o){o=o||{};if(o.eve)return eveBuild(o,o.has||function(){return true});var dt=o.dt||new Date(),has=o.has||function(){return true},wd=(o.wd===undefined||o.wd===null)?dt.getDay():o.wd,rite=null,keys=o.keys;
   try{if(window.KCAL&&KCAL.rite)rite=KCAL.rite(dt)}catch(e){}
   if(!keys){keys=[];try{var oc=KCAL.occasions(dt);keys=oc.keys.slice();(KCAL.dayInfo(dt).seasons||[]).forEach(function(z){if(keys.indexOf(z.k)<0)keys.push(z.k)})}catch(e){}}
   try{var cp=KCAL.coptic(dt);if(!o.keys&&cp&&cp.m===4&&cp.d===28&&keys.indexOf("paramoun")<0)keys=keys.concat(["paramoun"])}catch(e){}
