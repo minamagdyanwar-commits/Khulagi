@@ -2058,25 +2058,29 @@ window.addEventListener("resize",function(){tbh()});
 /* ===== كتاب التسبيحة ===== */
 function tsbOk(id){return !!(BYID[id]&&BYID[id].has)}
 function tsbBuild(){var dt=new Date(),wd=(S.tsbWd===undefined||S.tsbWd===null||S.tsbWd==="")?dt.getDay():+S.tsbWd,oc=S.tsbOc||"",o={dt:dt,wd:wd,has:tsbOk},isToday=wd===dt.getDay();
-  if(oc==="annual")o.keys=[];else if(oc)o.keys=[oc];
+  if(oc==="annual")o.keys=[];else if(oc)o.keys=[oc];if(S.tsbKs)o.ks=S.tsbKs;
   var arb=[];D.groups.forEach(function(g){if(g.id==="arb")g.sections.forEach(function(x){arb.push({id:x.id,occ:x.occ,cat:x.cat})})});o.arb=arb;
   try{if(!oc&&isToday&&window.KS&&KS.forDate&&forcedOcc(dt)===null)o.dx=KS.forDate(dt).dx.map(function(x){return x.id}).filter(tsbOk)}catch(e){}
   try{o.custom=dxCust("bas")}catch(e){o.custom=[]}
   return TSB.build(o)}
 function tsbName(tb){var n=[];if(tb.kiahk)n.push("شهر كيهك");(tb.notes||[]).forEach(function(x){if(n.indexOf(x)<0)n.push(x)});if(!n.length)n.push("السنوي");return n.join(" · ")+" · لحن "+tb.tune}
-var TSBO=[["","اليوم (تلقائي)"],["annual","سنوي"],["kiahk","شهر كيهك"],["nativity","الميلاد"],["lent","الصوم الكبير"],["resurrection","القيامة"],["pascha","الخمسين"],["ascension","الصعود"],["pentecost","العنصرة"],["apostlesfast","صوم الرسل"],["nayrouz","النيروز"]];
+var TSBO=[["","اليوم (تلقائي)"],["annual","عادي (سنوي)"],["kiahk","شهر كيهك"],["paramoun","برمون الميلاد"],["nativity","الميلاد"],["epiphany","الغطاس"],["nineveh","صوم نينوى"],["lent","الصوم الكبير"],["holyweek","أسبوع الآلام"],["resurrection","القيامة"],["pascha","الخمسين"],["ascension","الصعود"],["pentecost","العنصرة"],["apostlesfast","صوم الرسل"],["virginfast","صوم العذراء"],["nayrouz","النيروز"],["cross","الصليب"]];
 function tsbView(){
   ctl(false);document.title="كتاب التسبيحة — الخولاجي";
   var tb=tsbBuild(),dt=new Date(),cd=null;try{cd=dxToday().cd}catch(e){}
-  var wd=tb.wd,oc=S.tsbOc||"",gd=dt.toLocaleDateString("ar-EG",{weekday:"long",day:"numeric",month:"long"});
-  var h='<div class="gh"><h2>🎼 كتاب التسبيحة</h2></div><p class="hint" style="margin:2px 14px 0">تسبحة نصف الليل وباكر بترتيبها الكامل — مختلفة باختلاف اليوم والموسم. النصوص عربية وقبطية معرّبة، ومسوّدة تحتاج مراجعة.</p>';
-  h+='<div class="tsb"><div class="tsbd"><b>'+esc(tb.day)+'</b> · '+esc(tsbName(tb))+(tb.rite?'<small>الطقس: '+esc(tb.rite.rite)+' · اليوم '+esc(gd)+(cd?' · '+ar9(cd.d)+' '+esc(CMN[cd.m]):'')+'</small>':'')+'</div>';
-  h+='<div class="tsbw">'+TSB.DAYS.map(function(n,i){return '<button data-tsbwd="'+i+'" class="'+(i===wd?'on':'')+(i===dt.getDay()?' td':'')+'">'+n+'</button>'}).join("")+'</div>';
-  h+='<div class="tsbs">'+TSBO.map(function(x){return '<button data-tsboc="'+x[0]+'" class="'+(oc===x[0]?'on':'')+'">'+x[1]+'</button>'}).join("")+'</div>';
-  h+='<div class="tsba"><button class="mv" data-tsbstart="1">▶ ابدأ القراءة بالترتيب</button><button data-tsbcopy="1">📋 انسخ إلى قائمتي (لأرتّب وأعدّل)</button></div>';
+  var wd=tb.wd,oc=S.tsbOc||"",gd=dt.toLocaleDateString("ar-EG",{weekday:"long",day:"numeric",month:"long"}),sea=tb.season;
+  var h='<div class="gh"><h2>🎼 كتاب التسبيحة</h2></div><p class="hint" style="margin:2px 14px 0">تسبحة نصف الليل وباكر لأيام السنة كلها: يعرف التطبيق موسم النهارده ويوم الأسبوع ويرتّب لك التسبحة. النصوص عربية وقبطية معرّبة، ومسوّدة تحتاج مراجعة.</p>';
+  var real=!oc&&wd===dt.getDay();
+  h+='<div class="tsb"><div class="tsbc k-'+esc(sea.kind)+'"><small>'+(real?'تسبحة النهارده · '+esc(gd)+(cd?' · '+ar9(cd.d)+' '+esc(CMN[cd.m]):''):'تسبحة محدّدة بالاختيار (ليست اليوم)')+'</small><b>'+esc(sea.name)+'</b><span class="tsbk">'+esc(sea.kind)+'</span><div class="tsbm">يوم <b>'+esc(tb.day)+'</b> · لحن <b>'+esc(tb.tune)+'</b>'+(tb.rite&&real?' · '+esc(tb.rite.rite):'')+'</div><p>'+esc(sea.desc)+'</p><ul>'+tb.diffs.map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ul></div>';
+  h+='<div class="tsbl">اليوم من الأسبوع</div><div class="tsbw">'+TSB.DAYS.map(function(n,i){return '<button data-tsbwd="'+i+'" class="'+(i===wd?'on':'')+(i===dt.getDay()?' td':'')+'">'+n+'</button>'}).join("")+'</div>';
+  h+='<div class="tsbl">الموسم</div><div class="tsbs">'+TSBO.map(function(x){return '<button data-tsboc="'+x[0]+'" class="'+(oc===x[0]?'on':'')+'">'+x[1]+'</button>'}).join("")+'</div>';
+  if(tb.kiahk)h+='<div class="tsbl">الأحد من كيهك (للأحد فقط)</div><div class="tsbs">'+[["","اليوم"],["1","الأول"],["2","الثاني"],["3","الثالث"],["4","الرابع"]].map(function(x){return '<button data-tsbks="'+x[0]+'" class="'+((S.tsbKs||"")===x[0]?'on':'')+'">'+x[1]+'</button>'}).join("")+'</div>';
+  h+='<div class="tsba"><button class="mv" data-tsbstart="1"'+(tb.flat.length?'':' disabled')+'>▶ ابدأ القراءة بالترتيب</button><button data-tsbcopy="1"'+(tb.flat.length?'':' disabled')+'>📋 انسخ إلى قائمتي (لأرتّب وأعدّل)</button></div>';
   var n=0;
-  tb.parts.forEach(function(p,pi){h+='<details class="tsbp"'+(pi<2||p.k==="theo"?' open':'')+'><summary><b>'+esc(p.h)+'</b><small>'+ar9(p.ids.length)+' · '+esc(p.sub)+'</small></summary><div class="tsl">'+p.ids.map(function(id){n++;var b=BYID[id];return '<div class="tsi"><span class="tsn">'+ar9(n)+'</span><button class="tsg" data-tsbgo="'+id+'">'+esc(b.title)+'<small>'+esc(b.sub||b.group.title.replace(/ — .*$/,""))+'</small></button></div>'}).join("")+'</div></details>'});
-  h+='<div class="tdl">مراجع إضافية</div><div class="chips"><button data-nav="#/g/ot">🎼 ألحان التسبحة (أسامة لطفي)</button><button data-nav="#/g/psl">الإبصلمودية (الأنبا تكلا)</button><button data-nav="#/g/eps">الإبصاليات</button><button data-nav="#/g/mdk">مدائح كيهك</button><button data-nav="#/g/arb">أرباع الناقوس</button></div></div>';
+  if(tb.holy)h+='<div class="tsbn"><b>'+esc(sea.name)+' لا يُصلَّى بالتسبحة السنوية.</b> تسبحة البصخة لها ترتيب خاص بالطقس الحزايني في كتاب «ترتيب وألحان البصخة المقدسة»، '+(tb.holyMiss?'ونصوصها لم تُنقل إلى التطبيق بعد (قريبا). افتح الكتاب من «تسبحة البصخة» أسفل الصفحة لتتصفح أقسامه.':'وهذه أقسامها المتاحة.')+'</div>';
+  tb.parts.forEach(function(p,pi){h+='<details class="tsbp'+(p.tag?' sp':'')+'"'+(pi<2||p.k==="theo"?' open':'')+'><summary><b>'+ar9(pi+1)+'. '+esc(p.h)+(p.tag?'<i class="tsbg">'+esc(p.tag)+'</i>':'')+'</b><small>'+ar9(p.ids.length)+' · '+esc(p.sub)+'</small></summary><div class="tsl">'+p.ids.map(function(id){n++;var b=BYID[id];return '<div class="tsi"><span class="tsn">'+ar9(n)+'</span><button class="tsg" data-tsbgo="'+id+'">'+esc(b.title)+'<small>'+esc(b.sub||b.group.title.replace(/ — .*$/,""))+'</small></button></div>'}).join("")+'</div></details>'});
+  h+='<div class="tsbo"><b>ترتيب التسبحة بالكامل</b><ol>'+tb.parts.map(function(p){return '<li>'+esc(p.h)+(p.tag?' <i class="tsbg">'+esc(p.tag)+'</i>':'')+'<small>'+ar9(p.ids.length)+' قطعة</small></li>'}).join("")+'</ol><small>العلامات (يوم · موسم · كيهك · عيد) تعني أن الجزء يتغير اليوم عن التسبحة العادية.</small></div>';
+  h+='<div class="tdl">مراجع إضافية</div><div class="chips"><button data-nav="#/g/ot">🎼 ألحان التسبحة (أسامة لطفي)</button><button data-nav="#/g/psl">الإبصلمودية (الأنبا تكلا)</button><button data-nav="#/g/eps">الإبصاليات</button><button data-nav="#/g/mdk">مدائح كيهك</button><button data-nav="#/g/arb">أرباع الناقوس</button><button data-nav="#/g/ob">تسبحة البصخة</button></div></div>';
   app.innerHTML=h+bnav("tsb");window.scrollTo(0,0)}
 function route(){
   var h=location.hash.replace(/^#\/?/,"");if(h.indexOf("s/")!==0){var bt=document.getElementById("bsub");if(bt)bt.hidden=true}document.documentElement.setAttribute("data-pg",h.indexOf("s/")===0?"r":h===""?"h":"l");
@@ -2204,6 +2208,7 @@ app.addEventListener("click",function(e){
   var qf=e.target.closest("[data-qfs]");if(qf){S.fs=Math.max(14,Math.min(40,S.fs+parseInt(qf.getAttribute("data-qfs"),10)));save();apply();document.querySelectorAll(".fsr span").forEach(function(n){n.textContent=ar9(S.fs)});return}
   var tsbw1=e.target.closest("[data-tsbwd]");if(tsbw1){S.tsbWd=+tsbw1.getAttribute("data-tsbwd");save();tsbView();return}
   var tsbo1=e.target.closest("[data-tsboc]");if(tsbo1){S.tsbOc=tsbo1.getAttribute("data-tsboc");save();tsbView();return}
+  var tsbk1=e.target.closest("[data-tsbks]");if(tsbk1){S.tsbKs=tsbk1.getAttribute("data-tsbks");save();tsbView();return}
   var tsbg1=e.target.closest("[data-tsbgo]");if(tsbg1){var dq=dxd();dq.cur="fx-tsb";dxw(dq);PL=true;location.hash="#/s/"+tsbg1.getAttribute("data-tsbgo");return}
   var tsbs1=e.target.closest("[data-tsbstart]");if(tsbs1){var dq2=dxd();dq2.cur="fx-tsb";dxw(dq2);var f0=tsbBuild().flat[0];if(f0){PL=true;location.hash="#/s/"+f0}return}
   var tsbc1=e.target.closest("[data-tsbcopy]");if(tsbc1){var tb2=tsbBuild(),dq3=dxd(),nid="l"+Date.now();dq3.lists.push({id:nid,name:"تسبحتي — "+tb2.day+" · "+tsbName(tb2),items:tb2.flat.slice()});dq3.cur=nid;dxw(dq3);DXSEL=nid;toast("نُسخت التسبحة إلى قائمة خاصة بك");location.hash="#/dxedit";return}

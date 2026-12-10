@@ -357,3 +357,16 @@ html body .kcc.sel.today{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--acc)}
 .tsbp .tsi .tsg{flex:1;min-width:0;text-align:start;background:none;border:0;color:var(--ink);font:inherit;padding:0;line-height:1.6}
 .tsbp .tsi .tsg small{display:block;color:var(--mute);font-size:.76rem}
 html body .bnav button.on b{padding:2px 8px}
+.tsbc{border:1px solid var(--line);border-inline-start:5px solid var(--acc);border-radius:14px;background:var(--card);padding:12px 14px;margin:10px 0}
+.tsbc small{color:var(--mute);font-size:.78rem}.tsbc>b{display:block;font-size:1.35rem;margin:3px 0}
+.tsbk{display:inline-block;background:var(--acc);color:#fff;font-size:.72rem;padding:1px 9px;border-radius:99px;margin-inline-end:6px}
+.tsbm{margin:6px 0;color:var(--ink)}.tsbc p{margin:6px 0;color:var(--mute);font-size:.88rem;line-height:1.7}
+.tsbc ul{margin:6px 0 0;padding-inline-start:18px;font-size:.88rem;line-height:1.8}
+.tsbc.k-صوم{border-inline-start-color:#6b3fa0}.tsbc.k-عيد,.tsbc.k-فرح{border-inline-start-color:#c4962c}.tsbc.k-حزين{border-inline-start-color:#8a2b2b}.tsbc.k-كيهك{border-inline-start-color:#2f7a8c}
+.tsbl{font-size:.78rem;color:var(--mute);margin:8px 0 2px}
+.tsbg{font-style:normal;background:color-mix(in srgb,var(--acc) 16%,transparent);color:var(--acc);font-size:.68rem;padding:1px 8px;border-radius:99px;margin-inline-start:6px;font-weight:600}
+.tsbp.sp{border-color:color-mix(in srgb,var(--acc) 45%,var(--line))}
+.tsbo{border:1px dashed var(--line);border-radius:14px;padding:12px 14px;margin:14px 0}
+.tsbo ol{margin:8px 0;padding-inline-start:22px;line-height:2}.tsbo li small{color:var(--mute);margin-inline-start:8px;font-size:.75rem}
+.tsbn{border:1px solid #8a2b2b;border-radius:14px;padding:12px 14px;margin:10px 0;line-height:1.8;background:color-mix(in srgb,#8a2b2b 8%,transparent)}
+.tsba button[disabled]{opacity:.45}
