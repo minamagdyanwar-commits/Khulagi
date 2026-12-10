@@ -337,3 +337,23 @@ html body .kcc.today{outline:2px solid var(--acc);outline-offset:0}
 html body .kcc.sel{background:var(--acc);color:#fff;outline:3px dashed var(--gold,#e0a53a);outline-offset:2px;z-index:1;transform:scale(1.06)}
 html body .kcc.sel.today{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--acc)}
 .dxe .dxi .go small.dxsn{display:block;margin-top:3px;font-size:.78rem;color:var(--mute);line-height:1.5}
+
+/* ===== كتاب التسبيحة (#/tsb) ===== */
+.tsb{padding:6px 14px 90px}
+.tsbd{margin:8px 0;font-size:1.15rem}.tsbd small{display:block;color:var(--mute);font-size:.8rem;margin-top:3px}
+.tsbw{display:flex;gap:6px;overflow-x:auto;padding:4px 0;scrollbar-width:none}.tsbw::-webkit-scrollbar{display:none}
+.tsbw button,.tsbs button{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:.9rem;padding:7px 12px;border-radius:999px}
+.tsbw button.td{border-color:var(--acc)}
+.tsbw button.on,.tsbs button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.tsbs{display:flex;gap:6px;overflow-x:auto;padding:4px 0 8px;scrollbar-width:none}.tsbs::-webkit-scrollbar{display:none}
+.tsba{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px}
+.tsba button{border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;padding:9px 14px;border-radius:12px}
+.tsba button.mv{background:var(--acc);color:#fff;border-color:var(--acc)}
+.tsbp{border:1px solid var(--line);border-radius:14px;margin:8px 0;background:var(--card);padding:0 10px}
+.tsbp>summary{cursor:pointer;padding:12px 4px;list-style:none;font-size:1.05rem}.tsbp>summary::-webkit-details-marker{display:none}
+.tsbp>summary small{display:block;color:var(--mute);font-size:.78rem;margin-top:2px}
+.tsbp .tsi{display:flex;align-items:center;gap:10px;padding:9px 2px;border-top:1px solid var(--line)}
+.tsbp .tsi .tsn{min-width:1.6em;color:var(--mute);font-size:.8rem;text-align:center}
+.tsbp .tsi .tsg{flex:1;min-width:0;text-align:start;background:none;border:0;color:var(--ink);font:inherit;padding:0;line-height:1.6}
+.tsbp .tsi .tsg small{display:block;color:var(--mute);font-size:.76rem}
+html body .bnav button.on b{padding:2px 8px}
