@@ -1098,7 +1098,7 @@ var VSC={};
 function isVerse(s){if(!s||!s.group)return false;if(s.group.id==="tawzi")return /مديح/.test(s.title);
   if(!/^(mdd|mdk|kp|dk)$/.test(s.group.id))return false;var c=D.content&&D.content[s.id];if(!c)return false;
   if(VSC[s.id]!==undefined)return VSC[s.id];var p=c.items.filter(function(i){return i.k==="p"}),v=p.filter(function(i){return i.ar&&!i.cop&&!i.tr&&i.ar.split(" / ").length>=3}).length;
-  return VSC[s.id]=p.length>0&&v/p.length>=.8}
+  return VSC[s.id]=p.length>0&&(v/p.length>=.8||(v>=4&&v/p.length>=.3))}
 function verseHtml(it,st,q){
   var P=fnify(it.ar,q).split(" / ");st.vn=(st.vn||0)+1;var rows="",i;
   var first=st.vn===1,R=st.ref?esc(st.ref):"";
@@ -1114,10 +1114,11 @@ function fitVerses(){
     rd.style.setProperty("--vz",String(Math.max(.3,Math.floor(sc*97)/100)))})}
 var FVT=0;function fitSoon(){cancelAnimationFrame(FVT);FVT=requestAnimationFrame(fitVerses)}
 try{new MutationObserver(function(){if(document.querySelector(".vs"))fitSoon()}).observe(document.getElementById("app")||document.body,{childList:true,subtree:true});window.addEventListener("resize",fitSoon)}catch(e){}
-function verseCount(us,u){var n=0,i;for(i=0;i<u;i++)us[i].items.forEach(function(x){if(x.k==="p"&&x.ar&&!x.cop&&!x.tr)n++});return n}
+function isLongV(x){return x.ar.split(" / ").length>=3}
+function verseCount(us,u,tw){var n=0,i;for(i=0;i<u;i++)us[i].items.forEach(function(x){if(x.k==="p"&&x.ar&&!x.cop&&!x.tr&&(tw||isLongV(x)))n++});return n}
 function rowHtml(it,cols,isDox,st,q){
   if(it.rd)return '<div class="rdp">'+fnify(it.ar,q)+'</div>';
-  if(st.vs&&it.k==="p"&&it.ar&&!it.cop&&!it.tr&&S.ar)return verseHtml(it,st,q);
+  if(st.vs&&it.k==="p"&&it.ar&&!it.cop&&!it.tr&&S.ar&&(st.tw||isLongV(it)))return verseHtml(it,st,q);
   if(isExp(it)){st.ex=(st.ex||0)+1;if(st.dr)return '<button class="exm" data-ut="e" data-exn="'+st.ex+'" aria-label="شرح '+ar9(st.ex)+' في الدرج السفلي">📝 شرح '+ar9(st.ex)+'</button>';return expHtml(it,q,st.ex)}
   var zc="";if(isDox&&!it.sp){zc=(st.alt++%2)?' zb':' za'}
   var h='<div class="row'+(it.sp?' sp-'+it.sp:'')+zc+'">';
@@ -1130,7 +1131,7 @@ function rowHtml(it,cols,isDox,st,q){
 function cnt(n){return '<span class="cnt" dir="ltr">('+String(n).replace(/\d/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[d]})+')</span>'}
 function plain(t){return String(t).replace(/<[^>]*>/g,"").replace(/\[\^\d+\]/g,"")}
 function unitParts(id,s,c,us,u,q,cols){
-  var U=us[u],n=us.length,isDox=isZG(s.group.id),st={alt:0,dr:S.ex==="drawer"},pct=Math.round((u+1)/n*100);if(isVerse(s)){st.vs=1;st.vn=verseCount(us,u);st.ref=refOf(c)}
+  var U=us[u],n=us.length,isDox=isZG(s.group.id),st={alt:0,dr:S.ex==="drawer"},pct=Math.round((u+1)/n*100);if(isVerse(s)){st.vs=1;st.tw=s.group.id==="tawzi";st.vn=verseCount(us,u,st.tw);st.ref=refOf(c)}
   var si=(S.story!==false&&window.KST)?storyIdx(id):-1,few=U.med.length<=2;
   var syo=window.KS?KS.syncOthers(id):null,syb=syo?syo.map(function(x){return x.id?'<button data-syncgo="'+x.id+'" data-sl="'+x.lit+'" class="syb" aria-label="انتقل إلى '+KS.lname[x.lit]+'" title="'+esc(x.title)+' — اضغط مطولا لكل المقابلات">⇄ '+KS.lshort[x.lit]+'</button>':'<button class="syb off" disabled aria-label="لا مقابل في '+KS.lname[x.lit]+'">⇄ '+KS.lshort[x.lit]+'</button>'}).join(""):'';
   var inner=(si>=0?stripHtml(si):'')+'<div class="unh"><span>القطعة '+ar9(u+1)+' من '+ar9(n)+(U.who?' · '+esc(U.who):'')+'</span><span class="unhb"><button data-more="1" aria-label="خيارات القراءة" title="الهمسات ووضع الكنيسة">⋯</button>'+syb+'<button data-uidx="1" aria-label="فهرس القطع" title="فهرس القطع">☰</button></span></div><div class="unb"><i style="width:'+pct+'%"></i></div>';
@@ -1209,7 +1210,7 @@ function reader(id,q,u){
   else{
     var art=c.items.every(function(i){return i.k!=="p"||isExp(i)});
     h+=orderBar(id)+partsBar(id)+vgBar(c)+trdNote(c.items,cols)+'<div class="rd'+(art?' art':'')+(isDox?' rdz':'')+'" style="--n:'+Math.max(cols.length,1)+'">';
-    var st={alt:0},isDox=isZG(s.group.id);if(isVerse(s)){st.vs=1;st.vn=0;st.ref=refOf(c);h+='<div class="vt">'+esc(s.title)+'</div>'+(st.ref?'<div class="vrb"><small>الرد (يُقال بعد كل بيت)</small><b>'+esc(st.ref)+'</b></div>':'')}
+    var st={alt:0},isDox=isZG(s.group.id);if(isVerse(s)){st.vs=1;st.tw=s.group.id==="tawzi";st.vn=0;st.ref=refOf(c);h+='<div class="vt">'+esc(s.title)+'</div>'+(st.ref?'<div class="vrb"><small>الرد (يُقال بعد كل بيت)</small><b>'+esc(st.ref)+'</b></div>':'')}
     vitems(c).forEach(function(it){
       if(it.k==="pg"){if(S.pg)h+='<div class="pgm">ص '+it.n+'</div>'}
       else if(it.k==="r"&&it.rt){h+='<div class="rdl '+it.cls+'">'+esc(it.t)+'</div>'}
