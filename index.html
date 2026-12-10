@@ -1091,6 +1091,8 @@ function expHtml(it,q,n){var nl=n?' '+ar9(n):'';var b=fnify(it.ar,q).replace(/ \
   var lead=plain(it.ar||"").split(/\s+/).slice(0,8).join(" ");
   return '<div class="exp xf"><button class="exb" data-exp="1" aria-expanded="false"><span class="expl">شرح'+nl+'</span><span class="ext">'+esc(lead)+'…</span><span class="exc">▾</span></button><div class="exbody" hidden>'+b+'</div></div>'}
 function refOf(c){if(!c)return"";var r="";c.items.some(function(i){if(i.k==="r"){var m=String(i.t).match(/بعد كل (?:بيت|ربع)[^«]*«([^»]+)»/)||String(i.t).match(/مرد بعد كل (?:بيت|ربع)[^«]*«([^»]+)»/);if(m){r=m[1];return true}}return false});return r}
+/* مجموعات الألحان والتسابيح: كل ربع/مقطع في صف بخلفية متبادلة (لا تُدمج المقاطع) */
+function isZG(g){return /^(dox|arb|het|tmj|mrd|psl|eps|mdk|mdd|kp|oa|oc|ok|oe|ol|op|oj|os|or|ot|ob|oz)$/.test(g)}
 function isVerse(s){return !!s&&s.group&&s.group.id==="tawzi"&&/مديح/.test(s.title)}
 function verseHtml(it,st,q){
   var P=fnify(it.ar,q).split(" / ");st.vn=(st.vn||0)+1;var rows="",i;
@@ -1123,7 +1125,7 @@ function rowHtml(it,cols,isDox,st,q){
 function cnt(n){return '<span class="cnt" dir="ltr">('+String(n).replace(/\d/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[d]})+')</span>'}
 function plain(t){return String(t).replace(/<[^>]*>/g,"").replace(/\[\^\d+\]/g,"")}
 function unitParts(id,s,c,us,u,q,cols){
-  var U=us[u],n=us.length,isDox=/^(dox|arb|het)$/.test(s.group.id),st={alt:0,dr:S.ex==="drawer"},pct=Math.round((u+1)/n*100);if(isVerse(s)){st.vs=1;st.vn=verseCount(us,u);st.ref=refOf(c)}
+  var U=us[u],n=us.length,isDox=isZG(s.group.id),st={alt:0,dr:S.ex==="drawer"},pct=Math.round((u+1)/n*100);if(isVerse(s)){st.vs=1;st.vn=verseCount(us,u);st.ref=refOf(c)}
   var si=(S.story!==false&&window.KST)?storyIdx(id):-1,few=U.med.length<=2;
   var syo=window.KS?KS.syncOthers(id):null,syb=syo?syo.map(function(x){return x.id?'<button data-syncgo="'+x.id+'" data-sl="'+x.lit+'" class="syb" aria-label="انتقل إلى '+KS.lname[x.lit]+'" title="'+esc(x.title)+' — اضغط مطولا لكل المقابلات">⇄ '+KS.lshort[x.lit]+'</button>':'<button class="syb off" disabled aria-label="لا مقابل في '+KS.lname[x.lit]+'">⇄ '+KS.lshort[x.lit]+'</button>'}).join(""):'';
   var inner=(si>=0?stripHtml(si):'')+'<div class="unh"><span>القطعة '+ar9(u+1)+' من '+ar9(n)+(U.who?' · '+esc(U.who):'')+'</span><span class="unhb"><button data-more="1" aria-label="خيارات القراءة" title="الهمسات ووضع الكنيسة">⋯</button>'+syb+'<button data-uidx="1" aria-label="فهرس القطع" title="فهرس القطع">☰</button></span></div><div class="unb"><i style="width:'+pct+'%"></i></div>';
@@ -1202,7 +1204,7 @@ function reader(id,q,u){
   else{
     var art=c.items.every(function(i){return i.k!=="p"||isExp(i)});
     h+=orderBar(id)+partsBar(id)+vgBar(c)+trdNote(c.items,cols)+'<div class="rd'+(art?' art':'')+(isDox?' rdz':'')+'" style="--n:'+Math.max(cols.length,1)+'">';
-    var st={alt:0},isDox=/^(dox|arb|het)$/.test(s.group.id);if(isVerse(s)){st.vs=1;st.vn=0;st.ref=refOf(c);h+='<div class="vt">'+esc(s.title)+'</div>'+(st.ref?'<div class="vrb"><small>الرد (يُقال بعد كل بيت)</small><b>'+esc(st.ref)+'</b></div>':'')}
+    var st={alt:0},isDox=isZG(s.group.id);if(isVerse(s)){st.vs=1;st.vn=0;st.ref=refOf(c);h+='<div class="vt">'+esc(s.title)+'</div>'+(st.ref?'<div class="vrb"><small>الرد (يُقال بعد كل بيت)</small><b>'+esc(st.ref)+'</b></div>':'')}
     vitems(c).forEach(function(it){
       if(it.k==="pg"){if(S.pg)h+='<div class="pgm">ص '+it.n+'</div>'}
       else if(it.k==="r"&&it.rt){h+='<div class="rdl '+it.cls+'">'+esc(it.t)+'</div>'}
