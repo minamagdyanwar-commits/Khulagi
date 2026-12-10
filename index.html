@@ -1093,7 +1093,12 @@ function expHtml(it,q,n){var nl=n?' '+ar9(n):'';var b=fnify(it.ar,q).replace(/ \
 function refOf(c){if(!c)return"";var r="";c.items.some(function(i){if(i.k==="r"){var m=String(i.t).match(/بعد كل (?:بيت|ربع)[^«]*«([^»]+)»/)||String(i.t).match(/مرد بعد كل (?:بيت|ربع)[^«]*«([^»]+)»/);if(m){r=m[1];return true}}return false});return r}
 /* مجموعات الألحان والتسابيح: كل ربع/مقطع في صف بخلفية متبادلة (لا تُدمج المقاطع) */
 function isZG(g){return /^(dox|arb|het|tmj|mrd|psl|eps|mdk|mdd|kp|oa|oc|ok|oe|ol|op|oj|os|or|ot|ob|oz)$/.test(g)}
-function isVerse(s){return !!s&&s.group&&s.group.id==="tawzi"&&/مديح/.test(s.title)}
+var VSC={};
+/* قسم مدائح (أبيات من أربعة أشطر «ي١ / ش١ / ي٢ / ش٢»): مدائح التوزيع، ومدائح الأنبا تكلا وكيهك المخزّنة بنفس الصيغة */
+function isVerse(s){if(!s||!s.group)return false;if(s.group.id==="tawzi")return /مديح/.test(s.title);
+  if(!/^(mdd|mdk|kp|dk)$/.test(s.group.id))return false;var c=D.content&&D.content[s.id];if(!c)return false;
+  if(VSC[s.id]!==undefined)return VSC[s.id];var p=c.items.filter(function(i){return i.k==="p"}),v=p.filter(function(i){return i.ar&&!i.cop&&!i.tr&&i.ar.split(" / ").length>=3}).length;
+  return VSC[s.id]=p.length>0&&v/p.length>=.8}
 function verseHtml(it,st,q){
   var P=fnify(it.ar,q).split(" / ");st.vn=(st.vn||0)+1;var rows="",i;
   var first=st.vn===1,R=st.ref?esc(st.ref):"";
