@@ -2068,23 +2068,22 @@ function tsbBuild(){var dt=new Date(),wd=(S.tsbWd===undefined||S.tsbWd===null||S
 function tsbName(tb){var n=[];if(tb.kiahk)n.push("شهر كيهك");(tb.notes||[]).forEach(function(x){if(n.indexOf(x)<0)n.push(x)});if(!n.length)n.push("السنوي");return n.join(" · ")+" · لحن "+tb.tune}
 var TSBO=[["","اليوم (تلقائي)"],["annual","عادي (سنوي)"],["kiahk","شهر كيهك"],["kiahk-eve","عشية كيهك"],["paramoun","برمون الميلاد"],["nativity","الميلاد"],["epiphany","الغطاس"],["nineveh","صوم نينوى"],["lent","الصوم الكبير"],["holyweek","أسبوع الآلام"],["resurrection","القيامة"],["pascha","الخمسين"],["ascension","الصعود"],["pentecost","العنصرة"],["apostlesfast","صوم الرسل"],["virginfast","صوم العذراء"],["nayrouz","النيروز"],["cross","الصليب"]];
 function tsbView(){
-  ctl(false);document.title="كتاب التسبيحة — الخولاجي";
-  var tb=tsbBuild(),dt=new Date(),cd=null;try{cd=dxToday().cd}catch(e){}
-  var wd=tb.wd,oc=S.tsbOc||"",gd=dt.toLocaleDateString("ar-EG",{weekday:"long",day:"numeric",month:"long"}),sea=tb.season;
-  var h='<div class="gh"><h2>🎼 كتاب التسبيحة</h2></div><p class="hint" style="margin:2px 14px 0">يعرف التطبيق موسم اليوم ويرتّب تسبحته (مسوّدة للمراجعة).</p>';
-  var real=!oc&&wd===dt.getDay();
-  h+='<div class="tsb"><div class="tsbc k-'+esc(sea.kind)+'"><small>'+(real?'تسبحة النهارده · '+esc(gd)+(cd?' · '+ar9(cd.d)+' '+esc(CMN[cd.m]):''):'تسبحة محدّدة بالاختيار (ليست اليوم)')+'</small><b>'+esc(sea.name)+'</b><span class="tsbk">'+esc(sea.kind)+'</span><div class="tsbm">يوم <b>'+esc(tb.day)+'</b> · لحن <b>'+esc(tb.tune)+'</b>'+(tb.rite&&real?' · '+esc(tb.rite.rite):'')+'</div><details class="tsbx"><summary>عن هذه التسبحة</summary><p>'+esc(sea.desc)+'</p><ul>'+tb.diffs.map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ul></details></div>';
-  h+='<div class="tsba"><button class="mv" data-tsbstart="1"'+(tb.flat.length?'':' disabled')+'>▶ ابدأ القراءة</button><button data-tsbcopy="1"'+(tb.flat.length?'':' disabled')+'>📋 انسخ لقائمتي</button></div>';
-  h+='<div class="tsbk2">';
-  if(!tb.eve)h+='<div class="tsbl">اليوم من الأسبوع</div><div class="tsbw">'+TSB.DAYS.map(function(n,i){return '<button data-tsbwd="'+i+'" class="'+(i===wd?'on':'')+(i===dt.getDay()?' td':'')+'">'+n+'</button>'}).join("")+'</div>';
-  h+='<div class="tsbl">الموسم</div><div class="tsbs">'+TSBO.map(function(x){return '<button data-tsboc="'+x[0]+'" class="'+(oc===x[0]?'on':'')+'">'+x[1]+'</button>'}).join("")+'</div>';
-  if(tb.kiahk)h+='<div class="tsbl">الأحد من كيهك (للأحد فقط)</div><div class="tsbs">'+[["","اليوم"],["1","الأول"],["2","الثاني"],["3","الثالث"],["4","الرابع"]].map(function(x){return '<button data-tsbks="'+x[0]+'" class="'+((S.tsbKs||"")===x[0]?'on':'')+'">'+x[1]+'</button>'}).join("")+'</div>';
-  h+='</div>';
-  var n=0;
-  if(tb.holy)h+='<div class="tsbn"><b>'+esc(sea.name)+' لا يُصلَّى بالتسبحة السنوية.</b> تسبحة البصخة لها ترتيب خاص بالطقس الحزايني في كتاب «ترتيب وألحان البصخة المقدسة»، '+(tb.holyMiss?'ونصوصها لم تُنقل إلى التطبيق بعد (قريبا). افتح الكتاب من «تسبحة البصخة» أسفل الصفحة لتتصفح أقسامه.':'وهذه أقسامها المتاحة.')+'</div>';
-  tb.parts.forEach(function(p,pi){h+='<details class="tsbp'+(p.tag?' sp':'')+'"'+'><summary><b>'+ar9(pi+1)+'. '+esc(p.h)+(p.tag?'<i class="tsbg">'+esc(p.tag)+'</i>':'')+'</b><small>'+ar9(p.ids.length)+' · '+esc(p.sub)+'</small></summary><div class="tsl">'+p.ids.map(function(id){n++;var b=BYID[id];return '<div class="tsi"><span class="tsn">'+ar9(n)+'</span><button class="tsg" data-tsbgo="'+id+'">'+esc(b.title)+'<small>'+esc(b.sub||b.group.title.replace(/ — .*$/,""))+'</small></button></div>'}).join("")+'</div></details>'});
-  if(!tb.holy)h+='<div class="tsbn dn"><b>الدفنار</b> — سيرة مختصرة لقديس اليوم تُقال بالترتيل بعد الطرح وقبل ختام الثيؤطوكيات. <button data-nav="#/syn">افتح سنكسار اليوم ‹</button></div>';
-  h+='<details class="tsbx tsbr"><summary>مراجع إضافية</summary><div class="chips"><button data-nav="#/g/ot">🎼 ألحان التسبحة (أسامة لطفي)</button><button data-nav="#/g/psl">الإبصلمودية (الأنبا تكلا)</button><button data-nav="#/g/eps">الإبصاليات</button><button data-nav="#/g/mdk">مدائح كيهك</button><button data-nav="#/g/arb">أرباع الناقوس</button><button data-nav="#/g/ob">تسبحة البصخة</button></div></details></div>';
+  ctl(false);document.title="التسبيحة — الخولاجي";
+  var tb=tsbBuild(),dt=new Date(),wd=tb.wd,oc=S.tsbOc||"",sea=tb.season,seen=seenGet(),l=lastGet(),real=!oc&&wd===dt.getDay();
+  var done=tb.flat.filter(function(i){return seen[i]}).length,pc=tb.flat.length?Math.round(done/tb.flat.length*100):0;
+  var h='<div class="hd" style="padding:6px 14px 0">التسبيحة</div>';
+  if(!tb.eve)h+='<div class="seg tsbseg">'+TSB.DAYS.map(function(n,i){return '<button data-tsbwd="'+i+'" class="'+(i===wd?'on':'')+(i===dt.getDay()?' td':'')+'">'+n+'</button>'}).join("")+'</div>';
+  h+='<select id="tsbse" class="tsel" aria-label="الموسم">'+TSBO.map(function(x){return '<option value="'+x[0]+'"'+(oc===x[0]?' selected':'')+'>'+(x[0]===""?'الموسم: اليوم (تلقائي)':'الموسم: '+x[1])+'</option>'}).join("")+'</select>';
+  if(tb.kiahk&&!tb.eve)h+='<div class="seg tsbseg">'+[["","أحد اليوم"],["1","الأول"],["2","الثاني"],["3","الثالث"],["4","الرابع"]].map(function(x){return '<button data-tsbks="'+x[0]+'" class="'+((S.tsbKs||"")===x[0]?'on':'')+'">'+x[1]+'</button>'}).join("")+'</div>';
+  h+='<div class="lprog"><i style="width:'+pc+'%"></i></div><p class="hint" style="margin:4px 14px 0"><b>'+esc(sea.name)+'</b> · '+(tb.eve?'سهر ليلة الأحد':'يوم '+esc(tb.day))+' · لحن '+esc(tb.tune)+(real?' · اليوم':'')+' — '+ar9(tb.flat.length)+' قطعة، '+ar9(done)+' مقروءة. افتح أي قطعة فتبقى داخل التسبحة: السابق والتالي والفهرس كلها لها. (نصوص مسوّدة تحتاج مراجعة)</p>';
+  if(tb.holy)h+='<div class="tsbn"><b>'+esc(sea.name)+' لا يُصلَّى بالتسبحة السنوية.</b> تسبحة البصخة لها ترتيب خاص'+(tb.holyMiss?' ونصوصها لم تُنقل بعد (قريبا). افتح «تسبحة البصخة» أسفل الصفحة لتتصفح أقسامها.':'.')+'</div>';
+  var n=0,nodes=tb.parts.map(function(p){return {t:p.h+(p.tag&&!tb.kiahk?' · '+p.tag:''),hint:p.sub,k:p.ids.map(function(id){return {id:id}})}});
+  if(!tb.holy)nodes.push({t:"الدفنار",hint:"سيرة مختصرة لقديس اليوم تُقال بالترتيل بعد الطرح وقبل ختام الثيؤطوكيات.",k:[{link:"#/syn",t:"سنكسار اليوم",sub:"افتح سيرة قديس اليوم"}]});
+  h+='<div class="mlist">'+nodes.map(function(nd){return massNodeHtml(nd,"tsb",{cur:l,row:function(r){
+    if(r.link)return '<button class="mr lk" data-plout2="'+r.link+'"><i>◈</i><span>'+esc(r.t)+'<small>'+esc(r.sub)+'</small></span><u>‹</u></button>';
+    n++;var id=r.id,cur=l===id;return '<button class="mr'+(seen[id]?' dn':'')+(cur?' cur':'')+'" data-tsbgo="'+id+'"><i>'+ar9(n)+'</i><span>'+esc(BYID[id].title)+'</span><u>'+(cur?'●':(seen[id]?'✓':'‹'))+'</u></button>'}},1)}).join("")+'</div>';
+  h+='<button class="tdstart" data-tsbstart="1"'+(tb.flat.length?'':' disabled')+'>ابدأ التسبحة ‹</button><button class="tdalt" data-tsbcopy="1"'+(tb.flat.length?'':' disabled')+'>انسخ التسبحة إلى قائمة خاصة بي لأعدّلها ‹</button>'+
+    '<button class="tdalt" data-nav="#/g/psl">كل أقسام «الإبصلمودية» ‹</button><button class="tdalt" data-nav="#/g/mdk">مدائح كيهك والإبصاليات ‹</button><button class="tdalt" data-nav="#/g/ob">تسبحة البصخة ‹</button>';
   app.innerHTML=h+bnav("tsb");window.scrollTo(0,0)}
 function route(){
   var h=location.hash.replace(/^#\/?/,"");if(h.indexOf("s/")!==0){var bt=document.getElementById("bsub");if(bt)bt.hidden=true}document.documentElement.setAttribute("data-pg",h.indexOf("s/")===0?"r":h===""?"h":"l");
@@ -2134,7 +2133,7 @@ window.addEventListener("hashchange",route);
   document.addEventListener("touchend",function(e){if(y0===null)return;var dy=y0-e.changedTouches[0].clientY,sh=document.getElementById("tsheet");y0=null;
     if(!root.classList.contains("sheet-open")){if(dy>60)open(true)}else if(dy<-70&&sh&&sh.scrollTop<=2)open(false)},{passive:true});
   document.body.addEventListener("click",function(e){var b=e.target.closest("[data-sheet]");if(b)open(b.getAttribute("data-sheet")==="open")})})();
-document.addEventListener("change",function(e){if(e.target&&e.target.id==="startsel"){S.startPage=e.target.value;save();toast("تم الحفظ")}});
+document.addEventListener("change",function(e){if(e.target&&e.target.id==="tsbse"){S.tsbOc=e.target.value;save();tsbView();return}if(e.target&&e.target.id==="startsel"){S.startPage=e.target.value;save();toast("تم الحفظ")}});
 document.body.addEventListener("click",function(e){
   if(e.target.closest("[data-opensettings]")){settings();return}
   var mns=e.target.closest("[data-mnsave]");if(mns){var q2=mns.getAttribute("data-mnsave").split("|"),all=mnGet(),val=mns.getAttribute("data-del")?"":document.getElementById("mnt").value.trim();all[q2[0]]=all[q2[0]]||{};if(val)all[q2[0]][q2[1]]=val;else delete all[q2[0]][q2[1]];mnSet(all);close();reader(CUR.id,undefined,CUR.u);return}
