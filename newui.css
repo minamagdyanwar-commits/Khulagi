@@ -370,3 +370,4 @@ html body .bnav button.on b{padding:2px 8px}
 .tsbo ol{margin:8px 0;padding-inline-start:22px;line-height:2}.tsbo li small{color:var(--mute);margin-inline-start:8px;font-size:.75rem}
 .tsbn{border:1px solid #8a2b2b;border-radius:14px;padding:12px 14px;margin:10px 0;line-height:1.8;background:color-mix(in srgb,#8a2b2b 8%,transparent)}
 .tsba button[disabled]{opacity:.45}
+.tsbn.dn{border-color:var(--line);background:var(--card)}.tsbn.dn button{border:0;background:none;color:var(--acc);font:inherit;padding:0 6px}

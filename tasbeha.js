@@ -63,30 +63,33 @@ function build(o){o=o||{};var dt=o.dt||new Date(),has=o.has||function(){return t
       fe7=keys.some(function(k){return FE7.test(k)}),P=[],notes=[];
   function add(k,h,sub,ids,opt,tag){ids=uniq(ids,has);if(ids.length)P.push({k:k,h:h,sub:sub||"",ids:ids,opt:!!opt,tag:tag||""})}
   var kx=function(a){return kiahk?a:[]};
-  add("open","افتتاح التسبحة","المزمور ١١٦ ثم «تين ثينو»"+(easter?" و«تين ناف» في الخمسين":""),["ps-001","ps-002"].concat(easter?["ps-003"]:[]).concat(kx(["kd-01"])));
-  add("h1","الهوس الأول (خروج ١٥)","هوس ولبش آدام"+(kiahk?" + طرح كيهك":""),["ps-004","ps-005"].concat(kx(K_H[1])),false,kiahk?"كيهك":"");
-  add("h2","الهوس الثاني (مزمور ١٣٥)","هوس ولبش"+(kiahk?" + إبصالية ومديح وطرح كيهك":""),["ps-006","ps-007"].concat(kx(K_H[2])),false,kiahk?"كيهك":"");
-  add("h3","الهوس الثالث (الثلاثة فتية)","الهوس ثم إبصالية الفتية ومجمع القديسين"+(kiahk?" + ألحان كيهك":""),["ps-008","ps-009","ps-010","ps-011"].concat(kx(K_H[3])),false,kiahk?"كيهك":"");
-  add("h4","الهوس الرابع (مزمور ١٤٨ – ١٥٠)","","ps-012".split(",").concat(kx(K_H[4])),false,kiahk?"كيهك":"");
-  /* ألحان الموسم */
+  var kt=kiahk?"كيهك":"";
+  /* الترتيب كما في كتاب «مقدمات في تسبحة نصف الليل» للأنبا بنيامين (موقع الأنبا تكلا) */
+  add("open","المزامير وافتتاح التسبحة","المزمور ١١٦ ثم «تين ثينو»"+(easter?" و«تين ناف» في الخمسين":""),["ps-001","ps-002"].concat(easter?["ps-003"]:[]),false,"");
+  add("h1","الهوس الأول (خروج ١٥) ولبشه","نجاة الشعب من فرعون"+(kiahk?" + طرح كيهك":""),["ps-004","ps-005"].concat(kx(K_H[1])),false,kt);
+  add("h2","الهوس الثاني (مزمور ١٣٥) ولبشه","هوس ولبش"+(kiahk?" + إبصالية ومديح وطرح كيهك":""),["ps-006","ps-007"].concat(kx(K_H[2])),false,kt);
+  add("h3","الهوس الثالث (الثلاثة فتية)","هوس «إك إزماروؤت»"+(kiahk?" + إبصالية كيهك":""),["ps-008"].concat(kx(["kd-48","kd-49"])),false,kt);
+  add("arep","أريبسالين (إبصالية الفتية)","من الألفا إلى الأوميجا، ثابتة لا تتغير بالمناسبات",["ps-009"].concat(kx(["kd-50"])),false,kt);
+  add("follow","لحن «نتبعك بكل قلوبنا»","مديح واطس للثلاثة فتية ولبش الهوس الثالث",["ps-010"],false,"");
+  add("saints","مجمع القديسين","ألحان التسبحة: الأنبياء والرسل والشهداء",["ps-011"].concat(kx(["kd-51"])),false,kt);
+  add("dxday","الذكصولوجيات (المناسبة والقديس)","تُقال بعد المجمع وقبل الهوس الرابع — حسب تقويم اليوم",o.dx||[],false,"");
+  add("dxmy","ذكصولوجياتي","من قائمة الذكصولوجيات التي اخترتها",o.custom||[],false,"");
+  add("h4","الهوس الرابع (مزمور ١٤٨ – ١٥٠)","تسبيح الخليقة كلها"+(kiahk?" + «تي إثنوس تيرو» وألحان كيهك":""),kx(["kd-01"]).concat(["ps-012"]).concat(kx(K_H[4])),false,kt);
   var se=[];keys.forEach(function(k){if(SEAS[k]&&!(k==="pascha"&&keys.indexOf("resurrection")>=0)){se=se.concat(SEAS[k][adam?0:1]);if(SEAS_NAME[k])notes.push(SEAS_NAME[k])}});
-  if(kiahk&&wd===0){keys.forEach(function(k){if(K_SUN[k])se=se.concat(K_SUN[k])});se.push("ps-189")}
-  add("season","ألحان الموسم","إبصاليات وألحان خاصة بموسم اليوم",se,false,"موسم");
-  /* إبصالية اليوم ومقدمة الثيؤطوكيات */
+  add("season","إبصالية الموسم","إبصاليات وألحان خاصة بموسم اليوم",se,false,"موسم");
   var epi=EP[wd].slice().concat(kx(K_EP[wd]));
   add("epsalia","إبصالية "+DAYS[wd]+" ومقدمة الثيؤطوكيات","بلحن "+tune,epi.concat(["ps-016"]).concat(kx([adam?"kd-39":"kd-03"])),false,"يوم");
-  /* ثيؤطوكية اليوم */
   var th=TH[wd].slice();if(kiahk)th=th.concat(K_TH[wd]);
-  add("theo","ثيؤطوكية يوم "+DAYS[wd],"بلحن "+tune,th,false,"يوم");
-  add("close","ختام الثيؤطوكيات والطلبة",adam?"لحن مراحمك يا إلهي":"لحن «أوبنشويس إيسوس بخرستوس»",[adam?"ps-043":"ps-106","ps-044"],false,"يوم");
-  /* الذكصولوجيات */
+  add("theo","ثيؤطوكية يوم "+DAYS[wd]+" ولبشها","بلحن "+tune+(wd===0?" (لا لبش للأحد)":wd<=2?" (اللبش بطريقة الهوس "+(wd===1?"الأول":"الثاني")+")":" (اللبش واطس)"),th,false,"يوم");
+  var tr=[];if(kiahk){keys.forEach(function(k){if(K_SUN[k])tr=tr.concat(K_SUN[k])});if(wd===0)tr.push("ps-189")}
+  add("taroh","الطرح","طرح أحد كيهك الخاص بالأسبوع",tr,false,"كيهك");
+  add("close","ختام الثيؤطوكيات",adam?"لحن «مراحمك يا إلهي» (أيام آدام)":"لحن «ربنا يسوع المسيح» (أيام واطس)",[adam?"ps-043":"ps-106"],false,"يوم");
+  add("end","ختام التسبحة","كيرياليسون ٤١ مرة · قدوس · الصلاة الربانية · قانون الإيمان · تحليل نصف الليل",["ps-044","tk-80","tk-116"],false,"");
+  /* تسبحة باكر */
   var d1=[];if(adam)d1.push("dox_tk_107");
   if(fe7)d1=d1.concat(["dox_7ways","dox_virgin_morning_rest"]);else d1.push("dox_tk_108");
   d1=d1.concat(["dox_tk_109p","dox_tk_110","dox_tk_111","dox_tk_112","dox_tk_113","dox_tk_114"]);
-  add("dox","ذكصولوجيات باكر",fe7?"بالسبع طرائق (عيد سيدي كبير)":"ذكصولوجيات باكر المعتادة",d1,false,fe7?"عيد":"");
-  add("dxday","ذكصولوجيات المناسبة والقديس","حسب تقويم اليوم",o.dx||[]);
-  add("dxmy","ذكصولوجياتي","من قائمة الذكصولوجيات التي اخترتها",o.custom||[]);
-  /* أرباع الناقوس */
+  add("dox","تسبحة باكر: ذكصولوجيات رفع بخور باكر",fe7?"بالسبع طرائق (عيد سيدي كبير)":"ذكصولوجيات باكر المعتادة",d1,false,fe7?"عيد":"");
   var oq=[],all=o.arb||[];all.forEach(function(x){if(x.occ&&keys.indexOf(x.occ)>=0&&x.cat==="occ")oq.push(x.id)});
   var ar=[adam?"tk-137":"tk-138"].concat(oq);if(kiahk)ar.push("kd-123");if(oq.length===0)ar.push(adam?"tk-385":"tk-386");
   add("arb","أرباع الناقوس","بلحن "+tune,ar,false,(oq.length||kiahk)?"موسم":"");
@@ -94,7 +97,7 @@ function build(o){o=o||{};var dt=o.dt||new Date(),has=o.has||function(){return t
   if(holy){P=[];add("holy","تسبحة البصخة","ترتيب خاص بالطقس الحزايني — من كتاب البصخة",["ob-1-3","ob-1-6"],false,"موسم");holyMiss=!P.length}
   var diffs=[],kh=P.filter(function(p){return p.tag==="كيهك"}).length;
   if(kh)diffs.push("شهر كيهك: بعد كل هوس طروح وإبصاليات ومدائح كيهك");
-  P.forEach(function(p){if(p.k==="epsalia")diffs.push("إبصالية "+DAYS[wd]+" ومقدمة الثيؤطوكيات"+(kiahk?" + إضافات كيهك":""));else if(p.k==="theo")diffs.push("ثيؤطوكية يوم "+DAYS[wd]+" ("+String(p.ids.length).replace(/\d/g,function(c){return "٠١٢٣٤٥٦٧٨٩".charAt(+c)})+" قطعة)"+(kiahk?" + طروح كيهك":""));else if(p.tag==="موسم"&&p.k==="season")diffs.push("ألحان "+sea.name+" مضافة");else if(p.tag==="عيد")diffs.push("ذكصولوجيات باكر بالسبع طرائق (عيد سيدي كبير)");else if(p.tag==="موسم"&&p.k==="arb")diffs.push("أرباع الناقوس الخاصة بالموسم")});
+  P.forEach(function(p){if(p.k==="epsalia")diffs.push("إبصالية "+DAYS[wd]+" ومقدمة الثيؤطوكيات"+(kiahk?" + إضافات كيهك":""));else if(p.k==="theo")diffs.push("ثيؤطوكية يوم "+DAYS[wd]+" ("+String(p.ids.length).replace(/\d/g,function(c){return "٠١٢٣٤٥٦٧٨٩".charAt(+c)})+" قطعة)"+(kiahk?" + طروح كيهك":""));else if(p.k==="season")diffs.push("إبصالية "+sea.name+" مضافة");else if(p.tag==="عيد")diffs.push("ذكصولوجيات باكر بالسبع طرائق (عيد سيدي كبير)");else if(p.k==="arb"&&p.tag)diffs.push("أرباع الناقوس الخاصة بالموسم")});
   diffs.push("اللحن: "+tune+" ("+(adam?"الأحد والاثنين والثلاثاء":"الأربعاء والخميس والجمعة والسبت")+")");
   return {season:sea,diffs:diffs,holy:holy,holyMiss:holyMiss,parts:P,flat:uniq([].concat.apply([],P.map(function(p){return p.ids})),has),tune:tune,rite:rite,wd:wd,day:DAYS[wd],kiahk:kiahk,fe7:fe7,keys:keys,notes:notes}}
 window.TSB={build:build,season:season,DAYS:DAYS,SEASONS:SEAS_NAME};
