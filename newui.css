@@ -371,3 +371,12 @@ html body .bnav button.on b{padding:2px 8px}
 .tsbn{border:1px solid #8a2b2b;border-radius:14px;padding:12px 14px;margin:10px 0;line-height:1.8;background:color-mix(in srgb,#8a2b2b 8%,transparent)}
 .tsba button[disabled]{opacity:.45}
 .tsbn.dn{border-color:var(--line);background:var(--card)}.tsbn.dn button{border:0;background:none;color:var(--acc);font:inherit;padding:0 6px}
+
+/* 1.48.6: تخفيف زحمة صفحة التسبيحة */
+.tsbc{padding:10px 12px;margin:8px 0}.tsbc>b{font-size:1.2rem}.tsbm{margin:4px 0;font-size:.9rem}
+.tsbx{margin-top:6px}.tsbx>summary{cursor:pointer;color:var(--acc);font-size:.82rem;list-style:none;padding:2px 0}.tsbx>summary::-webkit-details-marker{display:none}.tsbx>summary::before{content:"‹ "}.tsbx[open]>summary::before{content:"⌄ "}
+.tsbr{margin:14px 2px 0}.tsbr .chips{margin-top:6px}
+.tsba{margin:0 0 8px;flex-wrap:nowrap}.tsba button{flex:1;padding:10px 8px;font-size:.92rem;white-space:nowrap}
+.tsbk2{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:2px 10px 6px;margin:0 0 10px}
+.tsbk2 .tsbl{margin:6px 0 0;font-size:.72rem}.tsbk2 .tsbw button,.tsbk2 .tsbs button{padding:4px 11px;font-size:.82rem}.tsbk2 .tsbs{padding:3px 0 2px}.tsbk2 .tsbw{padding:3px 0}
+.tsbp{margin:6px 0;padding:0 8px}.tsbp>summary{padding:9px 2px;font-size:.98rem}
