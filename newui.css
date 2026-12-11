@@ -126,6 +126,7 @@ html body .hmc{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 2px}
 html body .hmc .chip{background:color-mix(in srgb,#b58a2a 16%,transparent);color:#9a7418;border-radius:99px;padding:3px 12px;font-size:.78rem;font-weight:600}
 :root[data-theme=ink] html body .hmc .chip{color:#e2b85b}
 html body .hhero{margin-top:16px;border-radius:20px;padding:18px;color:var(--onacc,#fff);background:linear-gradient(160deg,var(--acc),color-mix(in srgb,var(--acc) 58%,#000))}
+html body .hhero.tsh{background:linear-gradient(160deg,color-mix(in srgb,var(--acc) 35%,#5b3f9a),color-mix(in srgb,var(--acc) 20%,#2a1d52))}
 html body .hhero small{opacity:.85}
 html body .hhero h3{font-family:var(--e-head);font-size:1.65rem;margin:4px 0 2px;line-height:1.3}
 html body .hhero p{margin:0;opacity:.88;font-size:.86rem}
