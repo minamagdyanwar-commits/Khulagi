@@ -122,7 +122,7 @@ var SYNC=[
  [["bas-qabl-itiraf:450"],["greg-tahalil:616"],["cyr-after-qisma:788-789"]],
  [["bas-qabl-itiraf:451"],["greg-itiraf:617"],["cyr-after-qisma:789"]],
  [["bas-itiraf"],["greg-itiraf:618-622"],["cyr-itiraf"]],
- [["bas-before-comm"],["greg-tarheem:590-591"],["cyr-before-comm:795-796"]],
+ [["bas-before-comm"],null,["cyr-before-comm:795-796"]],
  [["bas-comm"],null,["cyr-before-comm:797-798"]],
  [["bas-after-comm:468-471"],["greg-after-comm:623-625"],["cyr-after-comm:799-802"]],
  [["bas-wad-yad","bas-tasrih"],["greg-after-comm:626-633"],["cyr-after-comm:803-805"]],
@@ -138,12 +138,15 @@ var COM_PICK_A=["bas-istid","bas-shukr","bas-taqdima","bas-paul","bas-sir-ing"];
 function cellId(c){return String(c).split(":")[0]}
 function cellRange(c){var p=String(c).split(":")[1];if(!p)return null;var a=p.split("-");return [+a[0],+(a[1]||a[0])]}
 function syncTargets(id,pg){
-  var out=[],row=null,best=1e9;
+  var out=[],row=null,best=1e9,srg=null;
   SYNC.forEach(function(r){r.forEach(function(c){if(!c)return;c.forEach(function(x){if(cellId(x)!==id)return;
     var rg=cellRange(x),d=(pg==null||!rg)?(rg?500:1000):(pg>=rg[0]&&pg<=rg[1]?0:Math.min(Math.abs(pg-rg[0]),Math.abs(pg-rg[1])));
-    if(d<best){best=d;row=r}})})});
+    if(d<best){best=d;row=r;srg=rg}})})});
+  /* نقطة الوصول: بداية نطاق المقابل، وإن كان نطاق القراءة الحالي ونطاق المقابل معروفين فبنسبة موضع الصفحة داخل نطاقها */
+  var land=function(rg){if(!rg)return null;if(pg==null||!srg||srg[1]<=srg[0]||rg[1]<=rg[0])return rg[0];
+    var f=Math.min(1,Math.max(0,(pg-srg[0])/(srg[1]-srg[0])));return rg[0]+Math.round(f*(rg[1]-rg[0]))};
   if(row){var me=-1;row.forEach(function(c,i){if(c&&c.some(function(x){return cellId(x)===id}))me=i});
-    row.forEach(function(c,i){if(i===me||!c)return;c.forEach(function(t,k){var b=cellId(t),rg=cellRange(t);if(K.BYID[b]&&K.BYID[b].has)out.push({lit:i,id:b,pg:rg?rg[0]:null,primary:k===0,title:K.BYID[b].title})})})}
+    row.forEach(function(c,i){if(i===me||!c)return;c.forEach(function(t,k){var b=cellId(t),rg=cellRange(t);if(K.BYID[b]&&K.BYID[b].has)out.push({lit:i,id:b,pg:land(rg),primary:k===0,title:K.BYID[b].title})})})}
   var add=function(lit,t,primary,note){if(K.BYID[t]&&K.BYID[t].has&&!out.some(function(x){return x.id===t}))out.push({lit:lit,id:t,primary:primary,note:note,title:K.BYID[t].title})};
   var nx=null;if(COM_A.indexOf(id)>-1)nx=["greg-hijab","cyr-hijab"];else if(COM_B.indexOf(id)>-1)nx=["greg-solh","cyr-solh"];
   if(nx){add(1,nx[0],true,"يتبع هذا الجزء في هذا القداس");add(2,nx[1],true,"يتبع هذا الجزء في هذا القداس")}
