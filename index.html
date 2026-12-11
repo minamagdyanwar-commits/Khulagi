@@ -1151,9 +1151,9 @@ function rowHtml(it,cols,isDox,st,q){
 function cnt(n){return '<span class="cnt" dir="ltr">('+String(n).replace(/\d/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[d]})+')</span>'}
 function plain(t){return String(t).replace(/<[^>]*>/g,"").replace(/\[\^\d+\]/g,"")}
 function pgNum(it){var n=String(it.n).replace(/[٠-٩]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".indexOf(d)});n=parseInt(n,10);return isNaN(n)?null:n}
-function unitSpan(us,u){var cur=null;for(var i=0;i<=u&&us[i];i++){var lead=null,last=null,np=0;us[i].items.forEach(function(it){if(it.k==="p")np++;if(it.k!=="pg")return;var n=pgNum(it);if(n===null)return;if(lead===null&&np<=2)lead=n;last=n});
-  if(i===u)return lead!==null?lead:(cur!==null?cur:last);if(last!==null)cur=last}return null}
-function unitPg(us,u){return unitSpan(us,u)}
+function unitSpan(us,u,mid){var cur=null;for(var i=0;i<=u&&us[i];i++){var lead=null,last=null,np=0;us[i].items.forEach(function(it){if(it.k==="p")np++;if(it.k!=="pg")return;var n=pgNum(it);if(n===null)return;if(lead===null&&np<=2)lead=n;last=n});
+  if(i===u){var st=lead!==null?lead:(cur!==null?cur:last);return(mid&&st!==null&&last!==null&&last-st>=6)?Math.round((st+last)/2):st}if(last!==null)cur=last}return null}
+function unitPg(us,u){return unitSpan(us,u,true)}
 function unitAtPg(id,pg){var us=unitsOf(id);if(!us||pg==null)return 0;var res=0;for(var i=0;i<us.length;i++){var st=unitSpan(us,i);if(st!==null&&st<=pg)res=i}return res}
 function unitParts(id,s,c,us,u,q,cols){
   var U=us[u],n=us.length,isDox=isZG(s.group.id),st={alt:0,dr:S.ex==="drawer",tx:txtSec(c)},pct=Math.round((u+1)/n*100);if(isVerse(s)){st.vs=1;st.tw=s.group.id==="tawzi";st.vn=verseCount(us,u,st.tw);st.ref=refOf(c)}
