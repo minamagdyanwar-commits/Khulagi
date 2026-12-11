@@ -86,16 +86,21 @@ function refsOf(c){var seen={},list=[];Object.keys(c.notes||{}).forEach(function
    التقسيم في الكتاب بحسب الصفحات، فالمقابلة تقريبية بحسب المعنى والموضع من الأنافورا. */
 var SYNC=[
  [["bas-hijab"],["greg-hijab","greg-hijab2"],["cyr-hijab"]],
- [["bas-solh","bas-aspasmos"],["greg-solh","greg-solh2"],["cyr-solh"]],
- [["bas-anaphora"],["greg-anaphora"],["cyr-solh"]],
+ [["bas-solh","bas-aspasmos"],["greg-solh","greg-solh2"],["cyr-solh:652-664"]],
+ [["bas-anaphora"],["greg-anaphora"],["cyr-solh:665-666"]],
  [["bas-mustahiq"],["greg-mustahiq","greg-feto"],["cyr-mustahiq"]],
  [["bas-qudduus"],["greg-qudduus","greg-ntok"],["cyr-qudduus","cyr-laanka"]],
  [["bas-tajassud","bas-qam"],["greg-anta-sayyidi","greg-anta-kain","greg-uqaddim"],null],
- [["bas-taqdis"],["greg-laannaka"],["cyr-rushum1"]],
- [["bas-hulul"],["greg-taqdis"],["cyr-holool","cyr-shabak","cyr-rushum2"]],
+ [["bas-taqdis:363-364"],["greg-laannaka"],["cyr-rushum1:735-737"]],
+ [["bas-taqdis:365-371"],["greg-taqdis:550-556"],["cyr-rushum1:738-744"]],
+ [["bas-hulul:372"],["greg-taqdis:557"],["cyr-rushum1:745-747","cyr-shabak"]],
+ [["bas-hulul:373-375"],["greg-taqdis:558-559"],["cyr-holool","cyr-rushum2"]],
  [["bas-ajalna"],["greg-talba1"],["cyr-talba"]],
- [["bas-ewash-before"],["greg-ewash"],["cyr-ewash1"]],
- [["bas-ewash-after"],["greg-talba2"],["cyr-ewash2"]],
+ [["bas-ewash-before:377-381"],["greg-ewash:563-568"],["cyr-ewash1:671-676"]],
+ [["bas-ewash-before:382-383"],["greg-talba2:581"],["cyr-ewash2:715"]],
+ [["bas-ewash-before:384-385"],["greg-ewash:572-575"],["cyr-ewash1:683-686"]],
+ [["bas-ewash-after:386-388"],["greg-ewash:576-578"],["cyr-ewash1:687-690"]],
+ [["bas-ewash-after:389"],["greg-talba2:579"],["cyr-ewash2:704"]],
  [["bas-majma"],["greg-majma"],["cyr-majma"]],
  [["bas-tarheem","bas-euxes","bas-pinishti","bas-raqdeen","bas-nhmen"],["greg-tarheem"],["cyr-tarheem"]],
  [["bas-qisma-intro","bas-tartib"],["greg-qisma-intro"],["cyr-qisma-intro"]],
@@ -110,10 +115,16 @@ var LNAME=["القداس الباسيلي","القداس الغريغوري","ا
 var COM_A=["bas-istid","bas-hamal","bas-tazkarat","bas-dawra","bas-shukr","bas-taqdima","bas-qiraat-tahlil","bas-tahlil-khuddam","bas-paul","bas-kathulikon","bas-ibraxis","bas-qadasat","bas-ewash-ing","bas-sir-ing"];
 var COM_B=["bas-after-ing","bas-amana"];
 var COM_PICK_A=["bas-istid","bas-shukr","bas-taqdima","bas-paul","bas-sir-ing"];
-function syncTargets(id){
-  var out=[],row=null;SYNC.forEach(function(r){if(!row&&r.some(function(c){return c&&c.indexOf(id)>-1}))row=r});
-  if(row){var me=-1;row.forEach(function(c,i){if(c&&c.indexOf(id)>-1)me=i});
-    row.forEach(function(c,i){if(i===me||!c)return;c.forEach(function(t,k){if(K.BYID[t]&&K.BYID[t].has)out.push({lit:i,id:t,primary:k===0,title:K.BYID[t].title})})})}
+/* خلية المقابلة قد تحمل نطاق صفحات «id:من-إلى»: نحدد به الصف المناسب للصفحة الحالية، ونقفز إلى بداية النطاق في القسم الهدف */
+function cellId(c){return String(c).split(":")[0]}
+function cellRange(c){var p=String(c).split(":")[1];if(!p)return null;var a=p.split("-");return [+a[0],+(a[1]||a[0])]}
+function syncTargets(id,pg){
+  var out=[],row=null,best=1e9;
+  SYNC.forEach(function(r){r.forEach(function(c){if(!c)return;c.forEach(function(x){if(cellId(x)!==id)return;
+    var rg=cellRange(x),d=(pg==null||!rg)?(rg?500:1000):(pg>=rg[0]&&pg<=rg[1]?0:Math.min(Math.abs(pg-rg[0]),Math.abs(pg-rg[1])));
+    if(d<best){best=d;row=r}})})});
+  if(row){var me=-1;row.forEach(function(c,i){if(c&&c.some(function(x){return cellId(x)===id}))me=i});
+    row.forEach(function(c,i){if(i===me||!c)return;c.forEach(function(t,k){var b=cellId(t),rg=cellRange(t);if(K.BYID[b]&&K.BYID[b].has)out.push({lit:i,id:b,pg:rg?rg[0]:null,primary:k===0,title:K.BYID[b].title})})})}
   var add=function(lit,t,primary,note){if(K.BYID[t]&&K.BYID[t].has&&!out.some(function(x){return x.id===t}))out.push({lit:lit,id:t,primary:primary,note:note,title:K.BYID[t].title})};
   var nx=null;if(COM_A.indexOf(id)>-1)nx=["greg-hijab","cyr-hijab"];else if(COM_B.indexOf(id)>-1)nx=["greg-solh","cyr-solh"];
   if(nx){add(1,nx[0],true,"يتبع هذا الجزء في هذا القداس");add(2,nx[1],true,"يتبع هذا الجزء في هذا القداس")}
@@ -125,10 +136,10 @@ function syncTargets(id){
 /* القفزة بضغطة واحدة: من القداس الحالي إلى مقابله في القداس التالي (باسيلي ← غريغوري ← كيرلسي ← باسيلي) */
 var LSHORT=["باسيلي","غريغوري","كيرلسي"];
 function litOf(id){return id.indexOf("bas-")===0?0:id.indexOf("greg-")===0?1:id.indexOf("cyr-")===0?2:-1}
-function syncOthers(id){
-  var l0=litOf(id);if(l0<0)return null;var cand=syncTargets(id).filter(function(x){return x.primary});
+function syncOthers(id,pg){
+  var l0=litOf(id);if(l0<0)return null;var cand=syncTargets(id,pg).filter(function(x){return x.primary});
   var out=[];[0,1,2].forEach(function(L){if(L===l0)return;var c=null;for(var q=0;q<cand.length;q++)if(cand[q].lit===L){c=cand[q];break}
-    out.push({lit:L,id:c?c.id:null,title:c?c.title:""})});
+    out.push({lit:L,id:c?c.id:null,pg:c?c.pg:null,title:c?c.title:""})});
   return out.some(function(x){return x.id})?out:null}
 function syncBar(id){
   var tg=syncTargets(id).filter(function(x){return x.primary&&!x.note});if(!tg.length)return"";
