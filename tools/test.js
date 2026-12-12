@@ -45,7 +45,7 @@ async function page(b,settings,hash,opts){
     await p.evaluate(()=>document.querySelector('#untabs button').click());await p.waitForTimeout(250);ok('الضغط على أيقونة وهو مغلق لا يفتحه',await h()==='0');
     await p.evaluate(()=>{const t=document.querySelector('#untabs'),r=t.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;const mk=(ty,yy)=>{const c=new Touch({identifier:1,target:t,clientX:x,clientY:yy});return new TouchEvent(ty,{touches:ty==='touchend'?[]:[c],changedTouches:[c],bubbles:true,cancelable:true})};t.dispatchEvent(mk('touchstart',y));t.dispatchEvent(mk('touchmove',y-40));t.dispatchEvent(mk('touchend',y-80))});
     await p.waitForTimeout(350);ok('السحب لأعلى يفتحه',await h()==='1');
-    ok('الأيقونات بلا نص ظاهر',await p.evaluate(()=>[...document.querySelectorAll('#untabs button')].every(x=>!/[؀-ۿ]/.test(x.textContent))));
+    ok('كل تبويب بأيقونة واسم قصير',await p.evaluate(()=>[...document.querySelectorAll('#untabs button:not(.dnav)')].every(x=>x.querySelector('svg')&&x.querySelector('small')&&x.querySelector('small').textContent.length>1)));
     ok('بلا أخطاء جافاسكربت',p.__errs.length===0,p.__errs);await p.context().close();
 
     console.log('ألوان التأمل والشرح والهمسة');
