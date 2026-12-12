@@ -91,14 +91,18 @@ function build(o){o=o||{};if(o.eve)return eveBuild(o,o.has||function(){return tr
   var kt=kiahk?"كيهك":"";
   if(kiahk){
     /* تسبحة كيهك (٧ و٤) كما في «دلال شهر كيهك» (الأنبا تكلا): كل الثيؤطوكيات السبع والأهواس الأربعة في كل ليلة */
-    var KPD={mon:kr(63,66),tue:kr(67,70),wed:kr(77,83),thu:kr(84,87),fri:kr(98,104),sat:kr(105,107),shirat:kr(108,114)},
-        KPP={h1:["kp-059","kp-060","kp-061"],h2:["kp-071","kp-072"],h4:["kp-115","kp-116","kp-117"],sun:kr(118,119)},
-        DAYG={mon:1,tue:2,wed:3,thu:4,fri:5,sat:6,shirat:6,sun:0};
+    var kp3=function(a){return a.map(function(n){return "kp-"+("000"+n).slice(-3)})},
+        KPD={mon:kp3([64,66]),tue:kp3([70]),wed:kp3([81,82,83]),thu:kp3([85,86,87]),fri:kp3([101,103,104]),sat:kp3([107]),shirat:kr(108,114)},
+        KPP={h1:["kp-059","kp-060","kp-061"],h2:["kp-071","kp-072"],h4:["kp-115","kp-116","kp-117"],sun:kr(118,119),mon:kp3([63,65]),tue:kp3([67,68,69]),wed:kp3([77,78,79,80]),thu:kp3([84]),fri:kp3([98,99,100,102]),sat:kp3([105,106])},
+        DAYG={mon:1,tue:2,wed:3,thu:4,fri:5,sat:6,shirat:6,sun:0},
+        emit=function(x){add(x[0],x[1],x[2],(KPP[x[0]]||[]).concat(x[3]).concat(KPD[x[0]]||[]),false,"كيهك")};
     var kk=[];keys.forEach(function(k){if(K_SUN[k])kk=kk.concat(K_SUN[k])});if(wd===0)kk.push("ps-189");
+    var dayG=KORD.filter(function(x){return DAYG[x[0]]!==undefined&&DAYG[x[0]]===wd&&wd!==0});
     KORD.forEach(function(x){
-      if(x[0]==="end0")add("taroh","الطرح","طرح أحد كيهك الخاص بالأسبوع",kk,false,"كيهك");
-      if(DAYG[x[0]]!==undefined&&DAYG[x[0]]!==wd)return;
-      add(x[0],x[1],x[2],(KPP[x[0]]||[]).concat(x[3]).concat(KPD[x[0]]||[]),false,"كيهك");
+      if(x[0]==="end0"){dayG.forEach(emit);add("taroh","الطرح","طرح أحد كيهك الخاص بالأسبوع",kk,false,"كيهك")}
+      if(DAYG[x[0]]!==undefined&&(wd!==0||x[0]!=="sun"))return;
+      if(wd!==0&&x[0]==="ayq")return;
+      emit(x);
       if(x[0]==="dxk"){add("dxday","الذكصولوجيات (المناسبة والقديس)","حسب تقويم اليوم",o.dx||[],false,"");add("dxmy","ذكصولوجياتي","من قائمة الذكصولوجيات التي اخترتها",o.custom||[],false,"")}});
   }else{
   /* الترتيب كما في كتاب «مقدمات في تسبحة نصف الليل» للأنبا بنيامين (موقع الأنبا تكلا) */
