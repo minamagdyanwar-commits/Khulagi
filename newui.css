@@ -392,17 +392,17 @@ html body .bnav button.on b{padding:2px 8px}
 .tsbn{margin:10px 14px}
 
 /* 1.48.27: درج القراءة بدوائر وعدّاد (د٤) + لسان الفهرس بنص «الفهرس» (ج٣) — 1.48.34: أصغر وأبسط: الاسم للتبويب النشط فقط */
-html body .dsheet[data-h="0"]{height:calc(58px + env(safe-area-inset-bottom))}
+html body .dsheet[data-h="0"]{height:calc(64px + env(safe-area-inset-bottom))}
 html body .dgrab{height:18px}
-html body .dtabs{align-items:flex-start;gap:2px;padding:0 4px 2px}
+html body .dtabs{align-items:flex-start;gap:2px;padding:6px 4px 2px}
 html body .dtabs button:not(.dnav){position:relative;display:block;flex:1 1 0;min-width:0;height:auto;border:0;background:transparent;color:var(--mute);padding:0;font-size:.6rem;line-height:1.1;font-weight:700;text-align:center}
 html body .dtabs button:not(.dnav) i{display:grid;place-items:center;width:30px;height:30px;margin:0 auto;border-radius:50%;background:color-mix(in srgb,var(--acc) 13%,transparent);color:var(--lk,var(--acc))}
 html body .dtabs button:not(.dnav) i svg{width:16px;height:16px}
 html body .dtabs button:not(.dnav).on{background:transparent;color:var(--lk,var(--acc))}
 html body .dtabs button:not(.dnav).on i{background:var(--lk,var(--acc));color:var(--card)}
-html body .dtabs button em{position:absolute;top:-3px;inset-inline-start:calc(50% - 20px);min-width:14px;height:14px;padding:0 3px;border-radius:7px;background:#c44a3a;color:#fff;font:700 .56rem/14px var(--e-ui,sans-serif);font-style:normal}
+html body .dtabs button em{position:absolute;top:-4px;inset-inline-start:calc(50% - 20px);min-width:14px;height:14px;padding:0 3px;border-radius:7px;background:#c44a3a;color:#fff;font:700 .56rem/14px var(--e-ui,sans-serif);font-style:normal}
 html body .dtabs button small{display:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
 html body .dsheet:not([data-h="0"]) .dtabs button small,html body .dtabs button.on small{display:block;font-size:.58rem}
 html body .dsheet[data-h="0"] .dtabs button.on small{display:none}
-html body .dtabs .dnav{margin-top:0;width:28px;height:30px}
+html body .dtabs .dnav{margin-top:2px;width:28px;height:30px}
 html body .idxh{width:26px;height:auto;padding:12px 0;top:38%;border:0;border-radius:11px 0 0 11px;background:var(--acc);color:var(--onacc,#fff);writing-mode:vertical-rl;text-orientation:mixed;font:700 .78rem var(--e-ui,inherit);letter-spacing:.5px;opacity:.95;box-shadow:-2px 2px 8px rgba(0,0,0,.25)}
