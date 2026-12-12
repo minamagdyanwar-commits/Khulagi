@@ -93,9 +93,9 @@ function build(o){o=o||{};if(o.eve)return eveBuild(o,o.has||function(){return tr
     /* تسبحة كيهك (٧ و٤) كما في «دلال شهر كيهك» (الأنبا تكلا): كل الثيؤطوكيات السبع والأهواس الأربعة في كل ليلة */
     var kp3=function(a){return a.map(function(n){return "kp-"+("000"+n).slice(-3)})},
         KPD={mon:kp3([64,66]),tue:kp3([70]),wed:kp3([81,82,83]),thu:kp3([85,86,87]),fri:kp3([101,103,104]),sat:kp3([107]),shirat:kr(108,114)},
-        KPP={h1:["kp-059","kp-060","kp-061"],h2:["kp-071","kp-072"],h4:["kp-115","kp-116","kp-117"],sun:kr(118,119),mon:kp3([63,65]),tue:kp3([67,68,69]),wed:kp3([77,78,79,80]),thu:kp3([84]),fri:kp3([98,99,100,102]),sat:kp3([105,106])},
+        KPP={h1:["kp-059","kp-060","kp-061"],h2:["kp-071","kp-072"],h4:["kp-115","kp-116","kp-117"],sun:kr(118,119),mon:kp3([63,65]),tue:kp3([67,68,69]),wed:kp3([77,78,79]).concat(["dr-053"],kp3([80])),thu:kp3([84]),fri:kp3([98,99,100,102]),sat:kp3([105,106])},
         DAYG={mon:1,tue:2,wed:3,thu:4,fri:5,sat:6,shirat:6,sun:0},
-        emit=function(x){add(x[0],x[1],x[2],(KPP[x[0]]||[]).concat(x[3]).concat(KPD[x[0]]||[]),false,"كيهك")};
+        emit=function(x){if(x[0]==="end0"&&wd>=3)x=[x[0],"ختام الثيؤطوكيات الواطس","«يا ربنا يسوع المسيح» وطلبة الكاهن",["ps-106","kd-68","ps-044"]];add(x[0],x[1],x[2],(KPP[x[0]]||[]).concat(x[3]).concat(KPD[x[0]]||[]),false,"كيهك")};
     var kk=[];keys.forEach(function(k){if(K_SUN[k])kk=kk.concat(K_SUN[k])});if(wd===0)kk.push("ps-189");
     var dayG=KORD.filter(function(x){return DAYG[x[0]]!==undefined&&DAYG[x[0]]===wd&&wd!==0});
     KORD.forEach(function(x){
