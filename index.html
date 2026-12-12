@@ -1184,7 +1184,6 @@ function unitParts(id,s,c,us,u,q,cols){
     U.med.forEach(function(it){var ctx=(U.med.length===1?U.head:plain(it.ar||"").split(/\s+/).slice(0,9).join(" "));tx+='<div class="unq">'+(U.med.length===1?'تأمل في هذه القطعة':'تأمل في')+': «'+esc(ctx)+'…»</div>'+medHtml(it).replace('<div class="medc" hidden>','<div class="medc">').replace('aria-expanded="false"','aria-expanded="true"').replace('▾','▴')})}
   tx+=noteHtml(id,u);
   var sp=stepPos(-1),sn=stepPos(1);
-  tx+='<div class="pager"><button data-ustep="-1" '+(sp?'':'disabled')+'>→ السابق</button><button data-ustep="1" '+(sn?'':'disabled')+'>التالي ←</button></div>';
   var nsx=nextSecId(id,1);
   if(nsx)tx+='<button class="nsec" data-nsec="'+nsx+'"><small>إلى فقرة</small><b>'+esc(BYID[nsx].title)+'</b><small>التالية ‹</small></button>';
   inner+='<div class="unp" data-up="a">'+tx+'</div>';
@@ -1247,7 +1246,6 @@ function reader(id,q,u){
   }
   var i=SECS.indexOf(s),nx=SECS[i+1]?SECS[i+1].id:'',pv=SECS[i-1]?SECS[i-1].id:'';
   if(PL&&dxl().indexOf(id)>=0){nx=dxNb(id,1)||'';pv=dxNb(id,-1)||''}
-  if(us)h+='<div class="pager"><button data-go="'+pv+'" '+(pv?'':'disabled')+'>→ السابق</button><button data-go="'+nx+'" '+(nx?'':'disabled')+'>التالي ←</button></div>';
   if(!us){var fp=stepPos(-1),fn=stepPos(1);h+='<div class="fbar"><button data-ustep="-1" '+(fp?'':'disabled')+'>→ السابق</button><button data-ustep="1" '+(fn?'':'disabled')+'>التالي ←</button></div>'}
   app.innerHTML=h;window.scrollTo(0,0);
   if(q){var m=$("mark");if(m)m.scrollIntoView({block:"center"})}
