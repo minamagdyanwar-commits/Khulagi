@@ -2518,6 +2518,22 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")closeIdx()})
     },P);
 })();
 
+/* سحب يمينا/يسارا داخل القراءة للتنقل بين القطع: يسارا = التالي، يمينا = السابق */
+(function(){
+  var st=null,P={passive:true};
+  function blocked(t){return t.closest&&t.closest("#idx,.sheet,.scrim,#dsheet,#ddm,.tsheet,table,input,textarea,select,.dtabs,.sts,#qfs,#dxfab,.live")}
+  document.addEventListener("touchstart",function(e){
+    st=null;if(e.touches.length!==1||document.documentElement.getAttribute("data-pg")!=="r"||S.rm!=="unit")return;
+    var x=e.touches[0].clientX;if(x>=window.innerWidth-22||x<=14||blocked(e.target))return;
+    var ix=idxEl();if(ix&&ix.classList.contains("on"))return;
+    st={x:x,y:e.touches[0].clientY,t:Date.now()}},P);
+  document.addEventListener("touchend",function(e){
+    var s2=st;st=null;if(!s2)return;var p=e.changedTouches[0],dx=p.clientX-s2.x,dy=p.clientY-s2.y;
+    if(Math.abs(dx)<80||Math.abs(dy)>Math.abs(dx)*.5||Date.now()-s2.t>800)return;
+    var sel=window.getSelection&&String(window.getSelection());if(sel)return;
+    var pp=stepPos(dx<0?1:-1);if(pp){goPos(pp);window.scrollTo(0,0)}},P);
+})();
+
 /* قائمة الأجزاء المنسدلة من عنوان الجزء */
 function closeDD(){var d=document.getElementById("ddm");if(d)d.remove()}
 function toggleDD(){
