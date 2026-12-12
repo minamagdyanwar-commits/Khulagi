@@ -390,3 +390,16 @@ html body .bnav button.on b{padding:2px 8px}
 .tsbseg button{font-size:.8rem;padding:9px 0}.tsbseg button.td:not(.on){color:var(--acc);font-weight:700}
 .tsel{display:block;width:calc(100% - 28px);margin:0 14px 10px;padding:11px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit}
 .tsbn{margin:10px 14px}
+
+/* 1.48.27: درج القراءة بدوائر وعدّاد (د٤) + لسان الفهرس بنص «الفهرس» (ج٣) */
+html body .dsheet[data-h="0"]{height:calc(84px + env(safe-area-inset-bottom))}
+html body .dtabs{align-items:flex-start;gap:2px;padding:0 4px 4px}
+html body .dtabs button:not(.dnav){position:relative;display:block;flex:1 1 0;min-width:0;height:auto;border:0;background:transparent;color:var(--mute);padding:0;font-size:.62rem;line-height:1.2;font-weight:700;text-align:center}
+html body .dtabs button:not(.dnav) i{display:grid;place-items:center;width:36px;height:36px;margin:0 auto 2px;border-radius:50%;background:color-mix(in srgb,var(--acc) 13%,transparent);color:var(--lk,var(--acc))}
+html body .dtabs button:not(.dnav) i svg{width:18px;height:18px}
+html body .dtabs button:not(.dnav).on{background:transparent;color:var(--lk,var(--acc))}
+html body .dtabs button:not(.dnav).on i{background:var(--lk,var(--acc));color:var(--card)}
+html body .dtabs button em{position:absolute;top:-2px;inset-inline-start:calc(50% - 24px);min-width:16px;height:16px;padding:0 3px;border-radius:8px;background:#c44a3a;color:#fff;font:700 .62rem/16px var(--e-ui,sans-serif);font-style:normal}
+html body .dtabs button small{display:block;font-size:.62rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body .dtabs .dnav{margin-top:6px}
+html body .idxh{width:26px;height:auto;padding:12px 0;top:38%;border:0;border-radius:11px 0 0 11px;background:var(--acc);color:var(--onacc,#fff);writing-mode:vertical-rl;text-orientation:mixed;font:700 .78rem var(--e-ui,inherit);letter-spacing:.5px;opacity:.95;box-shadow:-2px 2px 8px rgba(0,0,0,.25)}

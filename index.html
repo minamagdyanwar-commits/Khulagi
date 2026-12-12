@@ -881,7 +881,7 @@ html[data-mode="dark"] :root:root .exp .expl,html[data-mode="dark"] .exp .expl{c
 <main id="app"></main>
 
 <div class="scrim" id="scrim"></div>
-<aside class="idx" id="idx" aria-label="الفهرس"></aside><button class="idxh" id="idxh" aria-label="فتح الفهرس">‹</button>
+<aside class="idx" id="idx" aria-label="الفهرس"></aside><button class="idxh" id="idxh" aria-label="فتح الفهرس">الفهرس</button>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
 <div class="toast" id="toast"></div>
 
@@ -1172,7 +1172,7 @@ function unitParts(id,s,c,us,u,q,cols){
   if(window.KS)tabs.push(["g","📖","دليل"]);
   var tab=tabs.some(function(t){return t[0]===UT})?UT:"a";
   var sp0=stepPos(-1),sn0=stepPos(1),CH='<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>',CH2='<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>';
-  var th='<div class="dtabs" id="untabs" role="tablist"><button class="dnav" data-ustep="-1" aria-label="السابق" '+(sp0?'':'disabled')+'>'+CH+'</button>'+tabs.map(function(t){return '<button role="tab" data-ut="'+t[0]+'" class="'+(t[0]===tab?'on':'')+'" aria-selected="'+(t[0]===tab)+'" aria-label="'+t[2]+'" title="'+t[2]+'">'+(DTI[t[0]]||t[1])+'</button>'}).join("")+'<button class="dnav" data-ustep="1" aria-label="التالي" '+(sn0?'':'disabled')+'>'+CH2+'</button></div>';
+  var th='<div class="dtabs" id="untabs" role="tablist"><button class="dnav" data-ustep="-1" aria-label="السابق" '+(sp0?'':'disabled')+'>'+CH+'</button>'+tabs.map(function(t){var cn={b:U.med.length,e:exs.length,w:whs.length,c:U.rub.length,d:U.notes.length}[t[0]],sn={b:"تأمل",e:"شروح",w:"همسات",c:"إرشادات",d:"هوامش",s:"المحطة",g:"دليل"}[t[0]]||"";return '<button role="tab" data-ut="'+t[0]+'" class="'+(t[0]===tab?'on':'')+'" aria-selected="'+(t[0]===tab)+'" aria-label="'+t[2]+'" title="'+t[2]+'"><i>'+(DTI[t[0]]||t[1])+'</i>'+(cn>0?'<em>'+ar9(cn)+'</em>':'')+'<small>'+sn+'</small></button>'}).join("")+'<button class="dnav" data-ustep="1" aria-label="التالي" '+(sn0?'':'disabled')+'>'+CH2+'</button></div>';
   var tx=orderBar(id)+partsBar(id)+vgBar(c)+trdNote(U.items,cols)+'<div class="rd'+(isDox?' rdz':'')+'" style="--n:'+Math.max(cols.length,1)+'">'+(st.vs&&u===0?'<div class="vt">'+esc(s.title)+'</div>'+(st.ref?'<div class="vrb"><small>الرد (يُقال بعد كل بيت)</small><b>'+esc(st.ref)+'</b></div>':''):'');
   U.items.forEach(function(it){
     if(it.k==="pg"){if(S.pg)tx+='<div class="pgm">ص '+it.n+'</div>'}
