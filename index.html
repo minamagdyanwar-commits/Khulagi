@@ -706,7 +706,7 @@ html .banner h1,html[data-pg] .banner h1{position:static;font-family:"Reem Kufi"
 html .banner h1::before,html .banner h1::after,html[data-pg=r] .banner h1::after{content:"";display:block;width:44px;height:1.5px;background:linear-gradient(90deg,transparent,#ebb96a);opacity:1;font-size:0}
 html .banner h1::after,html[data-pg=r] .banner h1::after{transform:scaleX(-1)}
 :root:root:root[data-pg=r] .banner h1::after,:root:root:root[data-pg=l] .banner h1::after{content:"";font-size:0;opacity:1;width:30px;height:1.5px;background:linear-gradient(90deg,transparent,#ebb96a);transform:scaleX(-1)}
-#bsub{margin-top:1px;font-size:0.86rem;color:#f3dfb8;cursor:pointer;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-shadow:0 1px 6px rgba(0,0,0,.7)}#bsub::after{content:" ▾";opacity:.85}
+#bsub{margin-top:1px;font-size:0.86rem;color:#f3dfb8;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-shadow:0 1px 6px rgba(0,0,0,.7)}
 :root:root:root[data-pg=r] .banner,:root:root:root[data-pg=l] .banner{height:80px;padding-top:env(safe-area-inset-top,0px)}
 :root:root:root[data-pg=r] .banner h1,:root:root:root[data-pg=l] .banner h1{font-size:1.25rem}:root:root:root[data-pg=r] .banner h1::before,:root:root:root[data-pg=r] .banner h1::after{width:30px}
 .mn{margin:10px 8px 4px}.mnb{display:block;width:100%;padding:9px;border-radius:12px;border:1.5px dashed var(--gold,var(--acc));color:var(--gold,var(--acc));font-weight:700}.mnt{margin:8px 2px 0;padding:10px 12px;border-radius:12px;background:var(--card2);border-inline-start:3px solid var(--gold,var(--acc));line-height:1.9;white-space:pre-wrap}
@@ -2450,7 +2450,6 @@ function openIdx(){buildIdx();var ix=idxEl();document.documentElement.classList.
 function closeIdx(){var ix=idxEl();document.documentElement.classList.remove("ix-open");ix.classList.remove("on");ix.style.transform="";if(!sh.classList.contains("on"))sc.classList.remove("on")}
 document.addEventListener("click",function(e){
   var ix=idxEl();if(!ix)return;
-  if(e.target.closest("#bsub")&&document.documentElement.getAttribute("data-pg")==="r"){toggleDD();return}
   var ddi=e.target.closest("[data-dd2]");if(ddi){closeDD();var did=ddi.getAttribute("data-dd2");usave(did,0);location.hash="#/s/"+did;return}
   if(e.target.closest("[data-ddmap]")){closeDD();openIdx();return}
   if(document.getElementById("ddm")&&!e.target.closest("#ddm"))closeDD();
