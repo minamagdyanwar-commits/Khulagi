@@ -255,7 +255,7 @@ function homeHtml(){
     var oc=occNow();if(oc&&oc.label&&oc.label.text)h+='<div class="hqr"><b>الموسم</b>'+esc(oc.label.text)+'</div>';
     if(dx.length)h+='<div class="hqc">'+dx.map(function(x){return chip('#/s/'+x.id,esc(x.title))}).join("")+'</div>'}
   h+='<div class="hqr"><b>خطتي</b>'+ar(done)+' من '+ar(all.length)+' جزءًا</div><div class="hqc">'+wk.map(function(x){return chip('#/s/'+x.id,esc(x.title))}).join("")+chip('#/plan','فتح الخطة ‹')+'</div>';
-  h+='<div class="hqr"><b>دراسة</b></div><div class="hqc">'+chip('#/compare','مقارنة القداسات')+chip('#/lex','قاموس القبطي المعرَّب')+chip('#/g/taqs','دليل الطقس')+chip('#/dxlist','📋 قوائمي')+'</div>';
+  h+='<div class="hqr"><b>دراسة</b></div><div class="hqc">'+chip('#/compare','مقارنة القداسات')+chip('#/lex','قاموس القبطي المعرَّب')+chip('#/cop','الخولاجي القبطي الدراسي')+chip('#/g/taqs','دليل الطقس')+chip('#/dxlist','📋 قوائمي')+'</div>';
   return h+'</div></details>'}
 document.addEventListener("toggle",function(e){var t=e.target;if(t&&t.classList&&t.classList.contains("hq")){S().hqo=t.open;K.save()}},true);
 

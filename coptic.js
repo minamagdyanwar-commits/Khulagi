@@ -1,0 +1,102 @@
+/* الخولاجي القبطي الدراسي — قسم مستقل عن القداس. الترجمة الحرفية مسوّدة (cop-data.js مولَّد من tools/cop-lit.txt). */
+(function(){
+var K=window.KH,DT=window.KS_DATA||{},CD=(window.KCOP_DATA||{}),CDd=CD.d||{};
+if(!K)return;
+var esc=K.esc;
+var css='.kc-bar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin:8px 0;position:sticky;top:0;z-index:5}'
++'.kc-bar label{display:flex;align-items:center;gap:4px;font-size:.85rem;color:var(--ink);white-space:nowrap}'
++'.kc-st{margin:14px 0 4px;color:var(--acc);font-weight:700}'
++'.kc-sec{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:5px 0;cursor:pointer}'
++'.kc-sec b{flex:1;font-weight:600}.kc-sec small{color:var(--mute)}'
++'.kc-pc{background:var(--card2,var(--card));border:1px solid var(--line);border-radius:10px;margin:6px 0 6px 0;overflow:hidden}'
++'.kc-pc>summary,.kc-hd{padding:8px 12px;cursor:pointer;display:flex;gap:8px;align-items:center;list-style:none}'
++'.kc-pc>summary::-webkit-details-marker{display:none}'
++'.kc-pc .kc-who{font-size:.72rem;color:var(--mute);border:1px solid var(--line);border-radius:8px;padding:0 6px}'
++'.kc-pc .kc-first{flex:1;direction:ltr;text-align:left;font-family:CopticNoto,serif}'
++'.kc-bd{padding:6px 12px 12px;border-top:1px solid var(--line)}'
++'.kc-bd [hidden]{display:none!important}'
++'.kc-bd .kc-cop{direction:ltr;text-align:left;font-family:CopticNoto,serif;font-size:1.25rem;line-height:1.9;color:var(--c-cop,var(--cop,var(--ink)))}'
++'.kc-bd .kc-tr{color:var(--c-tr,var(--mute));line-height:1.9;margin:4px 0}'
++'.kc-bd .kc-lit{color:var(--c-ar,var(--ink));line-height:1.9;margin:4px 0}'
++'.kc-bd .kc-na{color:var(--mute);font-size:.8rem}'
++'.kc-draft{display:inline-block;background:var(--rub);color:#fff;border-radius:6px;font-size:.68rem;padding:0 6px;margin-inline-start:4px}'
++'.kc-w{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}'
++'.kc-w span{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:3px 8px;text-align:center}'
++'.kc-w span i{display:block;font-style:normal;direction:ltr;font-family:CopticNoto,serif;color:var(--c-cop,var(--ink))}'
++'.kc-w span em{display:block;font-style:normal;font-size:.8rem;color:var(--mute)}'
++'.kc-play{background:var(--acc);color:var(--onacc,#000);border:0;border-radius:8px;padding:4px 12px;margin:4px 0;cursor:pointer}'
++'.kc-hl{background:var(--acc);color:var(--onacc,#000);border-radius:4px}';
+var st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
+
+function norm(c){return String(c||"").normalize("NFC").replace(/[^Ⲁ-⳿Ϣ-ϯͰ-Ͽ]/g,"")}
+function hash(c){var s=norm(c),h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0}return h.toString(36)}
+function jget(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
+var L=jget("khulagi.cop",{c:1,t:1,l:1,w:0}),OPEN=null;
+function saveL(){try{localStorage.setItem("khulagi.cop",JSON.stringify(L))}catch(e){}}
+var SPN={pr:"الكاهن",di:"الشماس",pe:"الشعب"};
+function ar(n){return String(n).replace(/\d/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[d]})}
+
+function bar(){var o=[["c","القبطي"],["t","النطق"],["l","الترجمة الحرفية"],["w","كلمة بكلمة"]];
+  return '<div class="kc-bar">'+o.map(function(x){return '<label><input type="checkbox" data-kc="'+x[0]+'"'+(L[x[0]]?' checked':'')+'>'+x[1]+'</label>'}).join("")+'</div>'}
+
+function pieces(sid){var c=K.D.content[sid];return c?c.items.filter(function(i){return i.k==="p"&&i.cop}):[]}
+function pieceHtml(it,n){
+  var hh=hash(it.cop),d=CDd[hh],first=String(it.cop).split(/\s+/).slice(0,4).join(" ");
+  var who=SPN[it.sp]||"";
+  var h='<details class="kc-pc"><summary><span class="kc-who">'+(who||ar(n))+'</span><span class="kc-first">'+esc(first)+'…</span></summary><div class="kc-bd">';
+  h+='<div data-l="c"'+(L.c?'':' hidden')+'><div class="kc-cop">'+esc(it.cop)+'</div></div>';
+  h+='<div data-l="t"'+(L.t?'':' hidden')+'>'+(it.tr?'<div class="kc-tr">'+esc(it.tr)+'</div>':'<div class="kc-na">لا نطق مكتوب لهذه القطعة.</div>')+'</div>';
+  h+='<div data-l="l"'+(L.l?'':' hidden')+'>'+(d&&d.l?'<div class="kc-lit">'+esc(d.l)+' <span class="kc-draft">مسوّدة</span></div>':'<div class="kc-na">الترجمة الحرفية لم تُكتب بعد.</div>')+'</div>';
+  h+='<div data-l="w"'+(L.w?'':' hidden')+'>'+(d&&d.w&&d.w.length?'<div class="kc-w">'+d.w.map(function(w){return '<span><i>'+esc(w[0])+'</i><em>'+esc(w[1])+(w[2]?' ؟':'')+'</em></span>'}).join("")+'</div>':'<div class="kc-na">لا تحليل كلمة بكلمة لهذه القطعة بعد.</div>')+'</div>';
+  if(it.tr)h+='<button class="kc-play" data-kcplay="1">🔊 اقرأ القطعة</button>';
+  return h+'</div></details>'}
+
+function secBody(sid){var ps=pieces(sid);if(!ps.length)return '<p class="hint">لا قطع قبطية في هذا القسم.</p>';
+  return ps.map(function(it,i){return pieceHtml(it,i+1)}).join("")}
+
+function view(){
+  K.ctl(false);
+  var g=K.D.groups.filter(function(x){return x.id==="bas"})[0],h='<div class="crumb"><button data-nav="#/">⌂ الرئيسية</button></div><div class="gh"><h2>الخولاجي القبطي الدراسي</h2></div>';
+  h+='<p class="hint">قسم دراسي مستقل: النص القبطي + النطق + ترجمة حرفية. الترجمة مسوّدة وتحتاج مراجعة، والقراءة الصوتية تقريبية.</p>'+bar();
+  K.app.innerHTML=h+'<p class="hint">جارٍ التحميل…</p>';
+  var go=function(){
+    var st=(DT.stageOf&&DT.stageOf.bas)||{},names=DT.stages||[];
+    var o=h;
+    names.forEach(function(nm,si){
+      var secs=g.sections.filter(function(s){return st[s.id]===si});if(!secs.length)return;
+      o+='<div class="kc-st">'+esc(nm[0])+'</div>';
+      secs.forEach(function(s){var n=pieces(s.id).length,tr=0;pieces(s.id).forEach(function(i){if(CDd[hash(i.cop)])tr++});
+        o+='<div class="kc-sec" data-kcsec="'+s.id+'"><b>'+esc(s.title)+'</b><small>'+(tr?ar(tr)+'/'+ar(n)+' · ':'')+'ص '+ar(s.page||"")+'</small><span>'+(OPEN===s.id?'▼':'◀')+'</span></div>'+(OPEN===s.id?'<div data-kcbody="'+s.id+'">'+secBody(s.id)+'</div>':'')});
+    });
+    K.app.innerHTML=o;
+  };
+  Promise.resolve(K.ensure?K.ensure("bas"):0).then(go,go);
+}
+
+var timer=null;
+function stopSpeak(){try{speechSynthesis.cancel()}catch(e){}clearInterval(timer);document.querySelectorAll(".kc-hl").forEach(function(x){x.classList.remove(".kc-hl");x.outerHTML=x.textContent})}
+function play(btn){
+  var bd=btn.closest(".kc-bd"),tr=bd.querySelector('[data-l="t"] .kc-tr');if(!tr||!window.speechSynthesis)return K.toast&&K.toast("القراءة الصوتية غير متاحة في هذا المتصفح");
+  var txt=tr.getAttribute("data-t")||tr.textContent;tr.setAttribute("data-t",txt);
+  try{speechSynthesis.cancel()}catch(e){}
+  var words=txt.split(/\s+/).filter(Boolean);tr.innerHTML=words.map(function(w,i){return '<span data-i="'+i+'">'+esc(w)+'</span> '}).join("");
+  var u=new SpeechSynthesisUtterance(txt);u.lang="ar-SA";u.rate=.8;
+  var hl=function(i){tr.querySelectorAll(".kc-hl").forEach(function(x){x.classList.remove("kc-hl")});var s=tr.querySelector('[data-i="'+i+'"]');if(s)s.classList.add("kc-hl")};
+  var pos=0,ws=[];words.forEach(function(w){ws.push(pos);pos+=w.length+1});
+  u.onboundary=function(e){var c=e.charIndex,k=0;for(var j=0;j<ws.length;j++)if(ws[j]<=c)k=j;hl(k)};
+  u.onend=function(){tr.querySelectorAll(".kc-hl").forEach(function(x){x.classList.remove("kc-hl")})};
+  speechSynthesis.speak(u)}
+
+document.addEventListener("click",function(e){
+  if(location.hash!=="#/cop")return;
+  var t=e.target,p=t.closest&&t.closest("[data-kcplay]");if(p){e.preventDefault();play(p);return}
+  var s=t.closest&&t.closest("[data-kcsec]");if(s){var id=s.getAttribute("data-kcsec");OPEN=OPEN===id?null:id;var y=window.scrollY;view();setTimeout(function(){window.scrollTo(0,y)},60);return}
+});
+document.addEventListener("change",function(e){
+  if(location.hash!=="#/cop")return;
+  var c=e.target.getAttribute&&e.target.getAttribute("data-kc");if(!c)return;
+  L[c]=e.target.checked?1:0;saveL();
+  document.querySelectorAll('[data-l="'+c+'"]').forEach(function(x){x.hidden=!L[c]})});
+
+window.KCOP={view:view,hash:hash};
+})();
