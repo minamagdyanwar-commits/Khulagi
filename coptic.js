@@ -58,7 +58,7 @@ function view(){
   K.ctl(false);
   var g=K.D.groups.filter(function(x){return x.id==="bas"})[0],h='<div class="crumb"><button data-nav="#/">⌂ الرئيسية</button></div><div class="gh"><h2>الخولاجي القبطي الدراسي</h2></div>';
   h+='<p class="hint">قسم دراسي مستقل: النص القبطي + النطق + ترجمة حرفية. الترجمة مسوّدة وتحتاج مراجعة، والقراءة الصوتية تقريبية.</p>'+bar();
-  K.app.innerHTML=h+'<p class="hint">جارٍ التحميل…</p>';
+  K.app.innerHTML=h+'<p class="hint">جارٍ التحميل…</p>'+K.bnav('cop');
   var go=function(){
     var st=(DT.stageOf&&DT.stageOf.bas)||{},names=DT.stages||[];
     var o=h;
@@ -68,7 +68,7 @@ function view(){
       secs.forEach(function(s){var n=pieces(s.id).length,tr=0;pieces(s.id).forEach(function(i){if(CDd[hash(i.cop)])tr++});
         o+='<div class="kc-sec" data-kcsec="'+s.id+'"><b>'+esc(s.title)+'</b><small>'+(tr?ar(tr)+'/'+ar(n)+' · ':'')+'ص '+ar(s.page||"")+'</small><span>'+(OPEN===s.id?'▼':'◀')+'</span></div>'+(OPEN===s.id?'<div data-kcbody="'+s.id+'">'+secBody(s.id)+'</div>':'')});
     });
-    K.app.innerHTML=o;
+    K.app.innerHTML=o+K.bnav('cop');
   };
   Promise.resolve(K.ensure?K.ensure("bas"):0).then(go,go);
 }
