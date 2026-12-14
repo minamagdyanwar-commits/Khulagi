@@ -11,13 +11,13 @@ src.forEach(function(l){
   if(l.indexOf("w: ")===0){last.w=l.slice(3).split(";").map(function(p){var a=p.trim().split("=");var g=a.slice(1).join("=").trim(),u=/؟$/.test(g);return [a[0].trim(),u?g.replace(/\s*؟$/,""):g,u?1:0]});return}
   var i=l.indexOf("|");last={g:l.slice(0,i).trim(),l:l.slice(i+1).trim()};secs[cur].push(last)});
 var out={},bad=0,n=0;
-["bas"].forEach(function(f){
+["bas","greg"].forEach(function(f){
   var t=fs.readFileSync(path.join(root,"content-"+f+".txt"),"utf8").split("\n"),sec=null,cs={};
   t.forEach(function(l){
     if(l.indexOf("## ")===0){sec=l.slice(3).split("|")[0].trim();cs[sec]=[];return}
     if(sec&&l.indexOf("c: ")===0)cs[sec].push(l.slice(3))});
   Object.keys(secs).forEach(function(id){
-    var cl=cs[id]||[];
+    if(!cs[id])return;var cl=cs[id];
     if(cl.length!==secs[id].length){console.log("✗ "+id+": قطع قبطية "+cl.length+" ≠ ترجمات "+secs[id].length);bad++;return}
     secs[id].forEach(function(e,i){
       if(norm(cl[i]).indexOf(norm(e.g))!==0){console.log("✗ "+id+" #"+(i+1)+": بداية النص القبطي لا تطابق «"+e.g+"»");bad++;return}

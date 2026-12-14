@@ -2,8 +2,8 @@
    ويكتب كلمة الحراسة (أول كلمة قبطية) تلقائيًا. الاستخدام: node tools/cop-add.js ملف.txt */
 var fs=require("fs"),path=require("path"),root=path.join(__dirname,"..");
 var src=fs.readFileSync(process.argv[2],"utf8").split("\n");
-var t=fs.readFileSync(path.join(root,"content-bas.txt"),"utf8").split("\n"),sec=null,cs={};
-t.forEach(function(l){if(l.indexOf("## ")===0){sec=l.slice(3).split("|")[0].trim();cs[sec]=[];return}if(sec&&l.indexOf("c: ")===0)cs[sec].push(l.slice(3))});
+var sec=null,cs={};
+["bas","greg"].forEach(function(f){fs.readFileSync(path.join(root,"content-"+f+".txt"),"utf8").split("\n").forEach(function(l){if(l.indexOf("## ")===0){sec=l.slice(3).split("|")[0].trim();cs[sec]=[];return}if(sec&&l.indexOf("c: ")===0)cs[sec].push(l.slice(3))})});
 var out="",cur=null,exp=0,bad=0;
 function flush(){if(cur&&exp!==cs[cur].length){console.log("✗ "+cur+": "+exp+" ترجمة مقابل "+cs[cur].length+" قطعة");bad++}}
 src.forEach(function(l){
