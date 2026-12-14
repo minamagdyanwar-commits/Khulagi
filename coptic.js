@@ -9,17 +9,18 @@ var css='.kc-bar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;backgrou
 +'.kc-st{margin:14px 0 4px;color:var(--acc);font-weight:700}'
 +'.kc-sec{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:5px 0;cursor:pointer}'
 +'.kc-sec b{flex:1;font-weight:600}.kc-sec small{color:var(--mute)}'
++'.kc-tbl{margin-top:6px}.kc-row{border-bottom:1px solid var(--line);padding:8px 0;cursor:pointer}.kc-row.kc-on{background:color-mix(in srgb,var(--acc) 22%,transparent);border-radius:8px}.kc-cols{display:flex;direction:ltr;gap:10px}.kc-cell{flex:1;min-width:0}.kc-lc{text-align:left;padding:0 8px 0 10px;border-right:1px solid var(--line)}.kc-rc{direction:rtl;text-align:right;padding-inline-end:10px}.kc-tbl .kc-row .kc-cop{font-size:1.05rem;line-height:1.8}.kc-row .kc-who{display:inline-block;font-size:.7rem;color:var(--mute);border:1px solid var(--line);border-radius:8px;padding:0 6px;margin-bottom:3px}.kc-row .kc-w{direction:rtl;margin-top:6px}.kc-play{display:block;width:100%;margin:6px 0}'
 +'.kc-pc{background:var(--card2,var(--card));border:1px solid var(--line);border-radius:10px;margin:6px 0 6px 0;overflow:hidden}'
 +'.kc-pc>summary,.kc-hd{padding:8px 12px;cursor:pointer;display:flex;gap:8px;align-items:center;list-style:none}'
 +'.kc-pc>summary::-webkit-details-marker{display:none}'
 +'.kc-pc .kc-who{font-size:.72rem;color:var(--mute);border:1px solid var(--line);border-radius:8px;padding:0 6px}'
 +'.kc-ttl{flex:1;min-width:0}.kc-pv{display:block;color:var(--mute);font-size:.8rem;margin-top:2px}.kc-pc .kc-first{display:block;direction:ltr;text-align:left;font-family:CopticNoto,serif}'
 +'.kc-bd{padding:6px 12px 12px;border-top:1px solid var(--line)}'
-+'.kc-bd [hidden]{display:none!important}'
-+'.kc-bd .kc-cop{direction:ltr;text-align:left;font-family:CopticNoto,serif;font-size:1.25rem;line-height:1.9;color:var(--c-cop,var(--cop,var(--ink)))}'
-+'.kc-bd .kc-tr{color:var(--c-tr,var(--mute));line-height:1.9;margin:4px 0}'
-+'.kc-bd .kc-lit{color:var(--c-ar,var(--ink));line-height:1.9;margin:4px 0}'
-+'.kc-bd .kc-na{color:var(--mute);font-size:.8rem}'
++'.kc-tbl [hidden]{display:none!important}'
++'.kc-tbl .kc-cop{direction:ltr;text-align:left;font-family:CopticNoto,serif;font-size:1.25rem;line-height:1.9;color:var(--c-cop,var(--cop,var(--ink)))}'
++'.kc-tbl .kc-tr{color:var(--c-tr,var(--mute));line-height:1.9;margin:4px 0}'
++'.kc-tbl .kc-lit{color:var(--c-ar,var(--ink));line-height:1.9;margin:4px 0}'
++'.kc-tbl .kc-na{color:var(--mute);font-size:.8rem}'
 +'.kc-draft{display:inline-block;background:var(--rub);color:#fff;border-radius:6px;font-size:.68rem;padding:0 6px;margin-inline-start:4px}'
 +'.kc-w{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}'
 +'.kc-w span{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:3px 8px;text-align:center}'
@@ -32,7 +33,7 @@ var st=document.createElement("style");st.textContent=css;document.head.appendCh
 function norm(c){return String(c||"").normalize("NFC").replace(/[^Ⲁ-⳿Ϣ-ϯͰ-Ͽ]/g,"")}
 function hash(c){var s=norm(c),h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0}return h.toString(36)}
 function jget(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
-var L=jget("khulagi.cop",{c:1,t:1,l:1,w:0,o:0}),OPEN=null;
+var L=jget("khulagi.cop",{c:1,t:0,l:1,w:0,o:0}),OPEN=null;
 function saveL(){try{localStorage.setItem("khulagi.cop",JSON.stringify(L))}catch(e){}}
 var SPN={pr:"الكاهن",di:"الشماس",pe:"الشعب"};
 function ar(n){return String(n).replace(/\d/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[d]})}
@@ -42,18 +43,15 @@ function bar(){var o=[["c","القبطي"],["t","النطق"],["l","الترجم
 
 function pieces(sid){var c=K.D.content[sid];return c?c.items.filter(function(i){return i.k==="p"&&i.cop}):[]}
 function pieceHtml(it,n){
-  var hh=hash(it.cop),d=CDd[hh],first=String(it.cop).split(/\s+/).slice(0,4).join(" ");
-  var who=SPN[it.sp]||"",pv=(d&&d.l)?d.l:(it.tr||"");pv=pv.length>60?pv.slice(0,58)+"…":pv;
-  var h='<details class="kc-pc"><summary><span class="kc-who">'+(who||ar(n))+'</span><span class="kc-ttl"><span class="kc-first">'+esc(first)+'…</span><small class="kc-pv">'+esc(pv)+'</small></span></summary><div class="kc-bd">';
-  h+='<div data-l="c"'+(L.c?'':' hidden')+'><div class="kc-cop">'+esc(it.cop)+'</div></div>';
-  h+='<div data-l="t"'+(L.t?'':' hidden')+'>'+(it.tr?'<div class="kc-tr">'+esc(it.tr)+'</div>':'<div class="kc-na">لا نطق مكتوب لهذه القطعة.</div>')+'</div>';
-  h+='<div data-l="l"'+(L.l?'':' hidden')+'>'+(d&&d.l?'<div class="kc-lit">'+esc(d.l)+' <span class="kc-draft">مسوّدة</span></div>':'<div class="kc-na">الترجمة الحرفية لم تُكتب بعد.</div>')+'</div>';
-  h+='<div data-l="w"'+(L.w?'':' hidden')+'>'+(d&&d.w&&d.w.length?'<div class="kc-w">'+d.w.map(function(w){return '<span><i>'+esc(w[0])+'</i><em>'+esc(w[1])+(w[2]?' ؟':'')+'</em></span>'}).join("")+'</div>':'<div class="kc-na">لا تحليل كلمة بكلمة لهذه القطعة بعد.</div>')+'</div>';
-  if(it.tr)h+='<button class="kc-play" data-kcplay="1">🔊 اقرأ القطعة</button>';
-  return h+'</div></details>'}
+  var d=CDd[hash(it.cop)],who=SPN[it.sp]||"";
+  var h='<div class="kc-row" data-kcrow="'+n+'" data-tr="'+esc(it.tr||"")+'"><div class="kc-cols">';
+  h+='<div class="kc-cell kc-lc" data-l="c"'+(L.c?'':' hidden')+'><div class="kc-cop">'+esc(it.cop)+'</div><div class="kc-tr" data-l="t"'+(L.t?'':' hidden')+'>'+(it.tr?esc(it.tr):'<span class="kc-na">لا نطق مكتوب.</span>')+'</div></div>';
+  h+='<div class="kc-cell kc-rc" data-l="l"'+(L.l?'':' hidden')+'>'+(who?'<span class="kc-who">'+who+'</span>':'')+(d&&d.l?'<div class="kc-lit">'+esc(d.l)+' <span class="kc-draft">مسوّدة</span></div>':'<div class="kc-na">الترجمة الحرفية لم تُكتب بعد.</div>')+'</div></div>';
+  if(d&&d.w&&d.w.length)h+='<div class="kc-w" data-l="w"'+(L.w?'':' hidden')+'>'+d.w.map(function(w){return '<span><i>'+esc(w[0])+'</i><em>'+esc(w[1])+(w[2]?' ؟':'')+'</em></span>'}).join("")+'</div>';
+  return h+'</div>'}
 
 function secBody(sid){var ps=pieces(sid);if(!ps.length)return '<p class="hint">لا قطع قبطية في هذا القسم.</p>';
-  return ps.map(function(it,i){return pieceHtml(it,i+1)}).join("")}
+  return '<button class="kc-play" data-kcplay="all">▶ اقرأ القسم بالترتيب</button><div class="kc-tbl">'+ps.map(function(it,i){return pieceHtml(it,i+1)}).join("")+'</div>'}
 
 function view(){
   K.ctl(false);
@@ -74,24 +72,29 @@ function view(){
   Promise.resolve(K.ensure?K.ensure("bas"):0).then(go,go);
 }
 
-var timer=null;
-function stopSpeak(){try{speechSynthesis.cancel()}catch(e){}clearInterval(timer);document.querySelectorAll(".kc-hl").forEach(function(x){x.classList.remove(".kc-hl");x.outerHTML=x.textContent})}
-function play(btn){
-  var bd=btn.closest(".kc-bd"),tr=bd.querySelector('[data-l="t"] .kc-tr');if(!tr||!window.speechSynthesis)return K.toast&&K.toast("القراءة الصوتية غير متاحة في هذا المتصفح");
-  var txt=tr.getAttribute("data-t")||tr.textContent;tr.setAttribute("data-t",txt);
-  try{speechSynthesis.cancel()}catch(e){}
-  var words=txt.split(/\s+/).filter(Boolean);tr.innerHTML=words.map(function(w,i){return '<span data-i="'+i+'">'+esc(w)+'</span> '}).join("");
-  var u=new SpeechSynthesisUtterance(txt);u.lang="ar-SA";u.rate=.8;
-  var hl=function(i){tr.querySelectorAll(".kc-hl").forEach(function(x){x.classList.remove("kc-hl")});var s=tr.querySelector('[data-i="'+i+'"]');if(s)s.classList.add("kc-hl")};
-  var pos=0,ws=[];words.forEach(function(w){ws.push(pos);pos+=w.length+1});
-  u.onboundary=function(e){var c=e.charIndex,k=0;for(var j=0;j<ws.length;j++)if(ws[j]<=c)k=j;hl(k)};
-  u.onend=function(){tr.querySelectorAll(".kc-hl").forEach(function(x){x.classList.remove("kc-hl")})};
+var Q=[],QI=-1,PLAYING=false;
+function rows(){return [].slice.call(document.querySelectorAll(".kc-row"))}
+function clearOn(){document.querySelectorAll(".kc-row.kc-on").forEach(function(x){x.classList.remove("kc-on")})}
+function setBtn(){var b=document.querySelector('[data-kcplay="all"]');if(b)b.textContent=PLAYING?'⏹ إيقاف القراءة':'▶ اقرأ القسم بالترتيب'}
+function stopAll(){PLAYING=false;QI=-1;try{speechSynthesis.cancel()}catch(e){}clearOn();setBtn()}
+function speakAt(i){
+  var rs=rows();
+  while(i<rs.length&&!rs[i].getAttribute("data-tr"))i++;
+  if(!PLAYING||i>=rs.length){stopAll();return}
+  QI=i;clearOn();var r=rs[i];r.classList.add("kc-on");try{r.scrollIntoView({block:"center",behavior:"smooth"})}catch(e){}
+  var u=new SpeechSynthesisUtterance(r.getAttribute("data-tr"));u.lang="ar-SA";u.rate=.8;
+  u.onend=function(){if(PLAYING&&QI===i)speakAt(i+1)};u.onerror=function(){if(PLAYING&&QI===i)speakAt(i+1)};
   speechSynthesis.speak(u)}
+function playFrom(i){
+  if(!window.speechSynthesis){K.toast&&K.toast("القراءة الصوتية غير متاحة في هذا المتصفح");return}
+  try{speechSynthesis.cancel()}catch(e){}PLAYING=true;setBtn();setTimeout(function(){speakAt(i)},80)}
+window.addEventListener("hashchange",function(){if(PLAYING)stopAll()});
 
 document.addEventListener("click",function(e){
   if(location.hash!=="#/cop")return;
-  var t=e.target,p=t.closest&&t.closest("[data-kcplay]");if(p){e.preventDefault();play(p);return}
-  var s=t.closest&&t.closest("[data-kcsec]");if(s){var id=s.getAttribute("data-kcsec");OPEN=OPEN===id?null:id;var y=window.scrollY;view();setTimeout(function(){window.scrollTo(0,y)},60);return}
+  var t=e.target,p=t.closest&&t.closest("[data-kcplay]");if(p){e.preventDefault();if(PLAYING)stopAll();else playFrom(0);return}
+  var rw=t.closest&&t.closest("[data-kcrow]");if(rw&&!t.closest("[data-kcsec]")){var ix=rows().indexOf(rw);if(ix>=0){if(PLAYING&&QI===ix)stopAll();else playFrom(ix)}return}
+  var s=t.closest&&t.closest("[data-kcsec]");if(s){var id=s.getAttribute("data-kcsec");stopAll();OPEN=OPEN===id?null:id;var y=window.scrollY;view();setTimeout(function(){window.scrollTo(0,y)},60);return}
 });
 document.addEventListener("change",function(e){
   if(location.hash!=="#/cop")return;
