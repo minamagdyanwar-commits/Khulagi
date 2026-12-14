@@ -1,106 +1,109 @@
-/* الخولاجي القبطي الدراسي — قسم مستقل عن القداس. الترجمة الحرفية مسوّدة (cop-data.js مولَّد من tools/cop-lit.txt). */
+/* الخولاجي القبطي الدراسي — نفس قارئ الخولاجي، بعمودين: القبطي + الترجمة الحرفية (مسوّدة) + أزرار استماع. cop-data.js مولَّد من tools/cop-lit.txt */
 (function(){
-var K=window.KH,DT=window.KS_DATA||{},CD=(window.KCOP_DATA||{}),CDd=CD.d||{};
+var K=window.KH,DT=window.KS_DATA||{},CDd=(window.KCOP_DATA||{}).d||{};
 if(!K)return;
 var esc=K.esc;
-var css='.kc-bar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin:8px 0;position:sticky;top:0;z-index:5}'
-+'.kc-bar label{display:flex;align-items:center;gap:4px;font-size:.85rem;color:var(--ink);white-space:nowrap}'
-+'.kc-sec.kc-dim{opacity:.55}.kc-only{display:flex;gap:6px;align-items:center;font-size:.85rem;color:var(--ink);margin:2px 4px}.kc-fold{display:block;width:100%;margin:8px 0;padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--mute);cursor:pointer}'
+var css='.opts label[data-kc] span{font-size:.88rem!important}'
++'.kcp{float:inline-start;margin:0 0 2px 6px;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--acc);background:var(--card2,var(--card));color:var(--acc);font-size:.7rem;line-height:1;cursor:pointer;padding:0}'
++'.kcp.on{background:var(--acc);color:var(--onacc,#000)}'
++'.row.kc-on{background:color-mix(in srgb,var(--acc) 20%,transparent)}'
++'.kcbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0;padding:8px 10px;background:var(--card);border:1px solid var(--line);border-radius:12px}'
++'.kcbar button{background:var(--acc);color:var(--onacc,#000);border:0;border-radius:10px;padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}'
++'.kcbar small{color:var(--mute);flex:1;min-width:140px}'
++'.kcw{display:flex;flex-wrap:wrap;gap:6px;margin:4px 8px 8px;direction:rtl}.kcw span{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:2px 8px;text-align:center}.kcw i{display:block;font-style:normal;direction:ltr;color:var(--c-cop,var(--ink))}.kcw em{display:block;font-style:normal;font-size:.8rem;color:var(--mute)}'
 +'.kc-st{margin:14px 0 4px;color:var(--acc);font-weight:700}'
-+'.kc-sec{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:5px 0;cursor:pointer}'
-+'.kc-sec b{flex:1;font-weight:600}.kc-sec small{color:var(--mute)}'
-+'.kc-tbl{margin-top:6px}.kc-row{border-bottom:1px solid var(--line);padding:8px 0;cursor:pointer}.kc-row.kc-on{background:color-mix(in srgb,var(--acc) 22%,transparent);border-radius:8px}.kc-cols{display:flex;direction:ltr;gap:10px}.kc-cell{flex:1;min-width:0}.kc-lc{text-align:left;padding:0 8px 0 10px;border-right:1px solid var(--line)}.kc-rc{direction:rtl;text-align:right;padding-inline-end:10px}.kc-tbl .kc-row .kc-cop{font-size:1.05rem;line-height:1.8}.kc-row .kc-who{display:inline-block;font-size:.7rem;color:var(--mute);border:1px solid var(--line);border-radius:8px;padding:0 6px;margin-bottom:3px}.kc-row .kc-w{direction:rtl;margin-top:6px}.kc-play{display:block;width:100%;margin:6px 0}'
-+'.kc-pc{background:var(--card2,var(--card));border:1px solid var(--line);border-radius:10px;margin:6px 0 6px 0;overflow:hidden}'
-+'.kc-pc>summary,.kc-hd{padding:8px 12px;cursor:pointer;display:flex;gap:8px;align-items:center;list-style:none}'
-+'.kc-pc>summary::-webkit-details-marker{display:none}'
-+'.kc-pc .kc-who{font-size:.72rem;color:var(--mute);border:1px solid var(--line);border-radius:8px;padding:0 6px}'
-+'.kc-ttl{flex:1;min-width:0}.kc-pv{display:block;color:var(--mute);font-size:.8rem;margin-top:2px}.kc-pc .kc-first{display:block;direction:ltr;text-align:left;font-family:CopticNoto,serif}'
-+'.kc-bd{padding:6px 12px 12px;border-top:1px solid var(--line)}'
-+'.kc-tbl [hidden]{display:none!important}'
-+'.kc-tbl .kc-cop{direction:ltr;text-align:left;font-family:CopticNoto,serif;font-size:1.25rem;line-height:1.9;color:var(--c-cop,var(--cop,var(--ink)))}'
-+'.kc-tbl .kc-tr{color:var(--c-tr,var(--mute));line-height:1.9;margin:4px 0}'
-+'.kc-tbl .kc-lit{color:var(--c-ar,var(--ink));line-height:1.9;margin:4px 0}'
-+'.kc-tbl .kc-na{color:var(--mute);font-size:.8rem}'
-+'.kc-draft{display:inline-block;background:var(--rub);color:#fff;border-radius:6px;font-size:.68rem;padding:0 6px;margin-inline-start:4px}'
-+'.kc-w{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}'
-+'.kc-w span{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:3px 8px;text-align:center}'
-+'.kc-w span i{display:block;font-style:normal;direction:ltr;font-family:CopticNoto,serif;color:var(--c-cop,var(--ink))}'
-+'.kc-w span em{display:block;font-style:normal;font-size:.8rem;color:var(--mute)}'
-+'.kc-play{background:var(--acc);color:var(--onacc,#000);border:0;border-radius:8px;padding:4px 12px;margin:4px 0;cursor:pointer}'
-+'.kc-hl{background:var(--acc);color:var(--onacc,#000);border-radius:4px}';
++'.kc-sec{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:5px 0;cursor:pointer}.kc-sec b{flex:1;font-weight:600}.kc-sec small{color:var(--mute)}.kc-sec.kc-dim{opacity:.55}'
++'.kc-only{display:flex;gap:6px;align-items:center;font-size:.85rem;color:var(--ink);margin:6px 4px}'
++'.kc-go{display:block;width:100%;margin:8px 0;padding:10px;border:0;border-radius:10px;background:var(--acc);color:var(--onacc,#000);font:inherit;font-weight:700;cursor:pointer}';
 var st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
 
 function norm(c){return String(c||"").normalize("NFC").replace(/[^Ⲁ-⳿Ϣ-ϯͰ-Ͽ]/g,"")}
 function hash(c){var s=norm(c),h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0}return h.toString(36)}
 function jget(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
-var L=jget("khulagi.cop",{c:1,t:0,l:1,w:0,o:0}),OPEN=null;
-function saveL(){try{localStorage.setItem("khulagi.cop",JSON.stringify(L))}catch(e){}}
-var SPN={pr:"الكاهن",di:"الشماس",pe:"الشعب"};
 function ar(n){return String(n).replace(/\d/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[d]})}
+var L=jget("khulagi.cop",{c:1,t:0,l:1,w:0,o:0});
+function saveL(){try{localStorage.setItem("khulagi.cop",JSON.stringify(L))}catch(e){}}
 
-function bar(){var o=[["c","القبطي"],["t","النطق"],["l","الترجمة الحرفية"],["w","كلمة بكلمة"]];
-  return '<div class="kc-bar">'+o.map(function(x){return '<label><input type="checkbox" data-kc="'+x[0]+'"'+(L[x[0]]?' checked':'')+'>'+x[1]+'</label>'}).join("")+'</div>'}
+/* وضع الدراسة: علم في sessionStorage يُمسح عند مغادرة القارئ */
+function on(){try{return sessionStorage.getItem("khulagi.copm")==="1"}catch(e){return false}}
+function setOn(v){try{sessionStorage.setItem("khulagi.copm",v?"1":"")}catch(e){}}
+function off(){if(on()&&!PEND){setOn(false);stopAll()}}
+function cols(){var a=[];if(L.l)a.push("ar");if(L.t)a.push("tr");if(L.c)a.push("cop");return a}
+function opts(){var d=[["l","ترجمة","الترجمة الحرفية"],["t","نطق","النطق"],["c","قبطي ","القبطي"],["w","كلمة","كلمة بكلمة"]];
+  return d.map(function(x){return '<label data-kc="1" title="'+x[2]+'"><input type="checkbox" data-o="kc_'+x[0]+'"'+(L[x[0]]?' checked':'')+'><span>'+x[1]+'</span></label>'}).join("")}
+function tog(k,v){L[k]=v?1:0;saveL()}
+/* يحوّل محتوى القسم إلى قطع قبطية، والعمود العربي = الترجمة الحرفية */
+function derive(id,c){if(!c)return c;var n=0,items=[];
+  c.items.forEach(function(it){
+    if(it.k==="p"&&it.cop){n++;var d=CDd[hash(it.cop)];
+      items.push({k:"p",sp:it.sp,who:it.who,cop:it.cop,tr:it.tr,ar:(d&&d.l)?d.l:"الترجمة الحرفية لم تُكتب بعد",kcmis:!(d&&d.l),kcn:n,kcw:d&&d.w})}
+    else if(it.k==="pg"||it.k==="r")items.push(it)});
+  return {range:c.range,notes:{},items:items}}
+function wbw(it){if(!L.w||!it.kcw||!it.kcw.length)return "";
+  return '<div class="kcw">'+it.kcw.map(function(w){return '<span><i>'+esc(w[0])+'</i><em>'+esc(w[1])+(w[2]?' ؟':'')+'</em></span>'}).join("")+'</div>'}
+function bar(id){return '<div class="kcbar"><button data-kcp="all">'+(PLAYING==="all"?'⏹ إيقاف':'▶ اقرأ الخولاجي كله')+'</button><small>الترجمة الحرفية مسوّدة وتحتاج مراجعة. القراءة تقريبية (تنطق حروف النطق العربي).</small></div>'}
 
-function pieces(sid){var c=K.D.content[sid];return c?c.items.filter(function(i){return i.k==="p"&&i.cop}):[]}
-function pieceHtml(it,n){
-  var d=CDd[hash(it.cop)],who=SPN[it.sp]||"";
-  var h='<div class="kc-row" data-kcrow="'+n+'" data-tr="'+esc(it.tr||"")+'"><div class="kc-cols">';
-  h+='<div class="kc-cell kc-lc" data-l="c"'+(L.c?'':' hidden')+'><div class="kc-cop">'+esc(it.cop)+'</div><div class="kc-tr" data-l="t"'+(L.t?'':' hidden')+'>'+(it.tr?esc(it.tr):'<span class="kc-na">لا نطق مكتوب.</span>')+'</div></div>';
-  h+='<div class="kc-cell kc-rc" data-l="l"'+(L.l?'':' hidden')+'>'+(who?'<span class="kc-who">'+who+'</span>':'')+(d&&d.l?'<div class="kc-lit">'+esc(d.l)+' <span class="kc-draft">مسوّدة</span></div>':'<div class="kc-na">الترجمة الحرفية لم تُكتب بعد.</div>')+'</div></div>';
-  if(d&&d.w&&d.w.length)h+='<div class="kc-w" data-l="w"'+(L.w?'':' hidden')+'>'+d.w.map(function(w){return '<span><i>'+esc(w[0])+'</i><em>'+esc(w[1])+(w[2]?' ؟':'')+'</em></span>'}).join("")+'</div>';
-  return h+'</div>'}
-
-function secBody(sid){var ps=pieces(sid);if(!ps.length)return '<p class="hint">لا قطع قبطية في هذا القسم.</p>';
-  return '<button class="kc-play" data-kcplay="all">▶ اقرأ القسم بالترتيب</button><div class="kc-tbl">'+ps.map(function(it,i){return pieceHtml(it,i+1)}).join("")+'</div>'}
-
-function view(){
-  K.ctl(false);
-  var g=K.D.groups.filter(function(x){return x.id==="bas"})[0],h='<div class="crumb"><button data-nav="#/">⌂ الرئيسية</button></div><div class="gh"><h2>الخولاجي القبطي الدراسي</h2></div>';
-  h+='<p class="hint">قسم دراسي مستقل: النص القبطي + النطق + ترجمة حرفية. الترجمة مسوّدة وتحتاج مراجعة، والقراءة الصوتية تقريبية.</p>'+bar()+'<label class="kc-only"><input type="checkbox" data-kc="o"'+(L.o?' checked':'')+'>المترجَم فقط</label>';
-  K.app.innerHTML=h+'<p class="hint">جارٍ التحميل…</p>'+K.bnav('cop');
-  var go=function(){
-    var st=(DT.stageOf&&DT.stageOf.bas)||{},names=DT.stages||[];
-    var o=h;
-    names.forEach(function(nm,si){
-      var secs=g.sections.filter(function(s){return st[s.id]===si});if(!secs.length)return;
-      o+='<div class="kc-st">'+esc(nm[0])+'</div>';
-      secs.forEach(function(s){var n=pieces(s.id).length,tr=0;pieces(s.id).forEach(function(i){if(CDd[hash(i.cop)])tr++});
-        if(L.o&&!tr)return;o+='<div class="kc-sec'+(tr?'':' kc-dim')+'" data-kcsec="'+s.id+'"><b>'+esc(s.title)+'</b><small>'+(tr?ar(tr)+'/'+ar(n)+' · ':'')+'ص '+ar(s.page||"")+'</small><span>'+(OPEN===s.id?'▼':'◀')+'</span></div>'+(OPEN===s.id?'<div data-kcbody="'+s.id+'">'+secBody(s.id)+'<button class="kc-fold" data-kcsec="'+s.id+'">▲ طيّ القسم</button></div>':'')});
-    });
-    K.app.innerHTML=o+K.bnav('cop');
-  };
-  Promise.resolve(K.ensure?K.ensure("bas"):0).then(go,go);
-}
-
-var Q=[],QI=-1,PLAYING=false;
-function rows(){return [].slice.call(document.querySelectorAll(".kc-row"))}
-function clearOn(){document.querySelectorAll(".kc-row.kc-on").forEach(function(x){x.classList.remove("kc-on")})}
-function setBtn(){var b=document.querySelector('[data-kcplay="all"]');if(b)b.textContent=PLAYING?'⏹ إيقاف القراءة':'▶ اقرأ القسم بالترتيب'}
-function stopAll(){PLAYING=false;QI=-1;try{speechSynthesis.cancel()}catch(e){}clearOn();setBtn()}
+/* ---------- القراءة الصوتية ---------- */
+var PLAYING="",QI=-1,PEND=false;
+function rows(){return [].slice.call(document.querySelectorAll(".row[data-kcn]"))}
+function clearOn(){document.querySelectorAll(".row.kc-on").forEach(function(x){x.classList.remove("kc-on")});document.querySelectorAll(".kcp.on").forEach(function(x){x.classList.remove("on");x.textContent="▶"})}
+function setBtn(){var b=document.querySelector('.kcbar [data-kcp="all"]');if(b)b.textContent=PLAYING==="all"?'⏹ إيقاف':'▶ اقرأ الخولاجي كله'}
+function stopAll(){PLAYING="";QI=-1;PEND=false;try{speechSynthesis.cancel()}catch(e){}clearOn();setBtn()}
+function curId(){var m=location.hash.match(/^#\/s\/([^?]+)/);return m?m[1]:""}
+function nextSec(){var id=curId(),g=K.BYID[id]&&K.BYID[id].group,i;if(!g)return null;var a=g.sections;i=a.indexOf(K.BYID[id]);
+  for(i++;i<a.length;i++){var c=K.D.content[a[i].id];if(c&&c.items.some(function(x){return x.k==="p"&&x.cop&&x.tr}))return a[i].id}return null}
 function speakAt(i){
   var rs=rows();
-  while(i<rs.length&&!rs[i].getAttribute("data-tr"))i++;
-  if(!PLAYING||i>=rs.length){stopAll();return}
-  QI=i;clearOn();var r=rs[i];r.classList.add("kc-on");try{r.scrollIntoView({block:"center",behavior:"smooth"})}catch(e){}
-  var u=new SpeechSynthesisUtterance(r.getAttribute("data-tr"));u.lang="ar-SA";u.rate=.8;
-  u.onend=function(){if(PLAYING&&QI===i)speakAt(i+1)};u.onerror=function(){if(PLAYING&&QI===i)speakAt(i+1)};
-  speechSynthesis.speak(u)}
-function playFrom(i){
+  if(!PLAYING)return;
+  if(i>=rs.length){
+    if(PLAYING==="all"){var nx=nextSec();if(nx){PEND=true;location.hash="#/s/"+nx;return}}
+    stopAll();return}
+  QI=i;clearOn();var r=rs[i];r.classList.add("kc-on");var pb=r.querySelector(".kcp");if(pb){pb.classList.add("on");pb.textContent="⏸"}
+  try{r.scrollIntoView({block:"center",behavior:"smooth"})}catch(e){}
+  var t=trOf(r);
+  if(!t){speakAt(i+1);return}
+  var u=new SpeechSynthesisUtterance(t);u.lang="ar-SA";u.rate=.8;
+  var nxt=function(){if(!PLAYING||QI!==i)return;if(PLAYING==="one"){stopAll();return}speakAt(i+1)};
+  u.onend=nxt;u.onerror=nxt;speechSynthesis.speak(u)}
+function trOf(r){var n=+r.getAttribute("data-kcn"),id=curId(),c=K.D.content[id];if(!c)return"";var k=0;
+  for(var j=0;j<c.items.length;j++){var it=c.items[j];if(it.k==="p"&&it.cop){k++;if(k===n)return it.tr||""}}return""}
+function play(mode,i){
   if(!window.speechSynthesis){K.toast&&K.toast("القراءة الصوتية غير متاحة في هذا المتصفح");return}
-  try{speechSynthesis.cancel()}catch(e){}PLAYING=true;setBtn();setTimeout(function(){speakAt(i)},80)}
-window.addEventListener("hashchange",function(){if(PLAYING)stopAll()});
+  try{speechSynthesis.cancel()}catch(e){}PLAYING=mode;setBtn();setTimeout(function(){speakAt(i)},80)}
+window.addEventListener("hashchange",function(){
+  if(PEND){PEND=false;if(on())setTimeout(function(){if(PLAYING==="all"){setBtn();speakAt(0)}},500);return}
+  if(PLAYING)stopAll()});
 
 document.addEventListener("click",function(e){
-  if(location.hash!=="#/cop")return;
-  var t=e.target,p=t.closest&&t.closest("[data-kcplay]");if(p){e.preventDefault();if(PLAYING)stopAll();else playFrom(0);return}
-  var rw=t.closest&&t.closest("[data-kcrow]");if(rw&&!t.closest("[data-kcsec]")){var ix=rows().indexOf(rw);if(ix>=0){if(PLAYING&&QI===ix)stopAll();else playFrom(ix)}return}
-  var s=t.closest&&t.closest("[data-kcsec]");if(s){var id=s.getAttribute("data-kcsec");stopAll();OPEN=OPEN===id?null:id;var y=window.scrollY;view();setTimeout(function(){window.scrollTo(0,y)},60);return}
+  var t=e.target,p=t.closest&&t.closest("[data-kcp]");
+  if(p&&on()){e.preventDefault();var v=p.getAttribute("data-kcp");
+    if(v==="all"){if(PLAYING)stopAll();else play("all",0);return}
+    var ix=+v-1;if(PLAYING==="one"&&QI===ix){stopAll();return}play("one",ix);return}
+  var s=t.closest&&t.closest("[data-kcsec]");if(s&&location.hash==="#/cop"){open(s.getAttribute("data-kcsec"));return}
+  var g=t.closest&&t.closest("[data-kcgo]");if(g&&location.hash==="#/cop"){open(g.getAttribute("data-kcgo"),true)}
 });
-document.addEventListener("change",function(e){
-  if(location.hash!=="#/cop")return;
-  var c=e.target.getAttribute&&e.target.getAttribute("data-kc");if(!c)return;
-  L[c]=e.target.checked?1:0;saveL();if(c==='o'){view();return}
-  document.querySelectorAll('[data-l="'+c+'"]').forEach(function(x){x.hidden=!L[c]})});
+function open(id,all){stopAll();setOn(true);if(all){PEND=true;PLAYING="all"}location.hash="#/s/"+id}
 
-window.KCOP={view:view,hash:hash};
+/* ---------- الفهرس ---------- */
+function pieces(sid){var c=K.D.content[sid];return c?c.items.filter(function(i){return i.k==="p"&&i.cop}):[]}
+function view(){
+  K.ctl(false);setOn(false);
+  var g=K.D.groups.filter(function(x){return x.id==="bas"})[0],h='<div class="crumb"><button data-nav="#/">⌂ الرئيسية</button></div><div class="gh"><h2>الخولاجي القبطي الدراسي</h2></div>';
+  h+='<p class="hint">نفس قارئ الخولاجي، لكن بعمودين: القبطي والترجمة الحرفية. الترجمة مسوّدة وتحتاج مراجعة، وفي كل قطعة زر ▶ للاستماع.</p>';
+  K.app.innerHTML=h+'<p class="hint">جارٍ التحميل…</p>'+K.bnav('cop');
+  var go=function(){
+    var stg=(DT.stageOf&&DT.stageOf.bas)||{},names=DT.stages||[],first=g.sections[0].id;
+    var o=h+'<button class="kc-go" data-kcgo="'+first+'">▶ اقرأ الخولاجي كله من أوله</button><label class="kc-only"><input type="checkbox" id="kc-o"'+(L.o?' checked':'')+'>المترجَم فقط</label>';
+    names.forEach(function(nm,si){
+      var secs=g.sections.filter(function(s){return stg[s.id]===si});if(!secs.length)return;
+      var b='';
+      secs.forEach(function(s){var ps=pieces(s.id),n=ps.length,tr=0;ps.forEach(function(i){if(CDd[hash(i.cop)])tr++});
+        if(L.o&&!tr)return;
+        b+='<div class="kc-sec'+(tr?'':' kc-dim')+'" data-kcsec="'+s.id+'"><b>'+esc(s.title)+'</b><small>'+(tr?ar(tr)+'/'+ar(n)+' · ':'')+'ص '+ar(s.page||"")+'</small><span>◀</span></div>'});
+      if(b)o+='<div class="kc-st">'+esc(nm[0])+'</div>'+b});
+    K.app.innerHTML=o+K.bnav('cop');
+    var cb=document.getElementById("kc-o");if(cb)cb.onchange=function(){L.o=cb.checked?1:0;saveL();view()}};
+  Promise.resolve(K.ensure?K.ensure("bas"):0).then(go,go)}
+
+window.KCOP={view:view,hash:hash,on:on,off:off,opts:opts,tog:tog,cols:cols,derive:derive,wbw:wbw,bar:bar};
 })();
