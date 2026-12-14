@@ -80,6 +80,7 @@ document.addEventListener("click",function(e){
     if(v==="all"){if(PLAYING)stopAll();else play("all",0);return}
     var ix=+v-1;if(PLAYING==="one"&&QI===ix){stopAll();return}play("one",ix);return}
   var s=t.closest&&t.closest("[data-kcsec]");if(s&&location.hash==="#/cop"){e.preventDefault();open(s.getAttribute("data-kcsec"));return}
+  var lt=t.closest&&t.closest("[data-kclit]");if(lt&&location.hash==="#/cop"){L.lit=lt.getAttribute("data-kclit");saveL();view();return}
   var g=t.closest&&t.closest("[data-kcgo]");if(g&&location.hash==="#/cop"){open(g.getAttribute("data-kcgo"),true)}
 });
 function open(id,all){stopAll();setOn(true);if(all){PEND=true;PLAYING="all"}location.hash="#/s/"+id}
@@ -89,11 +90,12 @@ function pieces(sid){var c=K.D.content[sid];return c?c.items.filter(function(i){
 function MXO(){try{return JSON.parse(sessionStorage.getItem("khulagi.mx")||"{}")}catch(e){return {}}}
 function view(){
   K.ctl(false);setOn(false);
-  var g=K.D.groups.filter(function(x){return x.id==="bas"})[0],h='';
+  var lit=(L.lit==="greg")?"greg":"bas",LN={bas:"باسيليوس",greg:"غريغوريوس"};
+  var g=K.D.groups.filter(function(x){return x.id===lit})[0],h='';
   K.app.innerHTML=h+'<p class="hint">جارٍ التحميل…</p>'+K.bnav('cop');
   var go=function(){
-    var stg=(DT.stageOf&&DT.stageOf.bas)||{},names=DT.stages||[],first=g.sections[0].id,n=0,tot=0,trn=0;
-    var hd='<div class="hd" style="padding:6px 14px 0">الخولاجي الدراسي</div>';
+    var stg=(DT.stageOf&&DT.stageOf[lit])||{},names=DT.stages||[],first=(g.sections.filter(function(s){return pieces(s.id).length})[0]||g.sections[0]).id,n=0,tot=0,trn=0;
+    var hd='<div class="hd" style="padding:6px 14px 0">الخولاجي الدراسي</div><div class="seg" style="margin:6px 14px 0">'+["bas","greg"].map(function(k){return '<button data-kclit="'+k+'"'+(k===lit?' class="on"':'')+'>'+LN[k]+'</button>'}).join('')+'</div>';
     var body='';
     names.forEach(function(nm,si){
       var secs=g.sections.filter(function(s){return stg[s.id]===si});if(!secs.length)return;
@@ -101,15 +103,15 @@ function view(){
       secs.forEach(function(s){n++;var ps=pieces(s.id),np=ps.length,tr=0;ps.forEach(function(i){if(CDd[hash(i.cop)])tr++});tot+=np;trn+=tr;
         if(L.o&&!tr)return;cnt++;
         b+='<button class="mr'+(tr?'':' kc-dim')+'" data-kcsec="'+s.id+'"><i>'+ar(n)+'</i><span>'+esc(s.title)+'<em>ص '+ar(s.page||"")+(tr?' · '+ar(tr)+'/'+ar(np):'')+'</em></span><u>‹</u></button>'});
-      var key="kc/"+si,open=(MXO()[key]!==undefined)?MXO()[key]:(si===0);
+      var key="kc/"+lit+"/"+si,open=(MXO()[key]!==undefined)?MXO()[key]:(si===0);
       body+='<div class="mx lv2'+(open?' open':'')+'"><button class="mxh" data-mx="'+key+'"><span>'+esc(nm[0])+'</span><small>'+ar(cnt)+'</small><i>▾</i></button><div class="mxb">'+b+'</div></div>'});
     var pct=tot?Math.round(trn/tot*100):0;
-    var o=hd+'<div class="lprog"><i style="width:'+pct+'%"></i></div><p class="hint" style="margin:4px 14px 0">قداس باسيليوس بقبطيّه وترجمته الحرفية (مسوّدة): '+ar(trn)+' من '+ar(tot)+' قطعة مترجمة. نفس شاشة القراءة، وفي كل قطعة ▶ للاستماع.</p>'
-     +'<div class="mlist"><div class="mx lv1 open"><button class="mxh" data-mx="kc/all"><span>القداس بأقسامه</span><small>'+ar(n)+'</small><i>▾</i></button><div class="mxb">'+body+'</div></div></div>'
+    var o=hd+'<div class="lprog"><i style="width:'+pct+'%"></i></div><p class="hint" style="margin:4px 14px 0">قداس '+LN[lit]+' بقبطيّه وترجمته الحرفية (مسوّدة): '+ar(trn)+' من '+ar(tot)+' قطعة مترجمة. نفس شاشة القراءة، وفي كل قطعة ▶ للاستماع.</p>'
+     +'<div class="mlist"><div class="mx lv1 open"><button class="mxh" data-mx="kc/all/'+lit+'"><span>القداس بأقسامه</span><small>'+ar(n)+'</small><i>▾</i></button><div class="mxb">'+body+'</div></div></div>'
      +'<button class="tdstart" data-kcgo="'+first+'">▶ اقرأ الخولاجي كله من أوله</button><label class="kc-only"><input type="checkbox" id="kc-o"'+(L.o?' checked':'')+'>المترجَم فقط</label>';
     K.app.innerHTML=o+K.bnav('cop');
     var cb=document.getElementById("kc-o");if(cb)cb.onchange=function(){L.o=cb.checked?1:0;saveL();view()}};
-  Promise.resolve(K.ensure?K.ensure("bas"):0).then(go,go)}
+  Promise.resolve(K.ensure?K.ensure(lit):0).then(go,go)}
 
 window.KCOP={view:view,hash:hash,on:on,off:off,opts:opts,tog:tog,cols:cols,derive:derive,wbw:wbw,bar:bar};
 })();
