@@ -5,6 +5,7 @@ if(!K)return;
 var esc=K.esc;
 var css='.kc-bar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin:8px 0;position:sticky;top:0;z-index:5}'
 +'.kc-bar label{display:flex;align-items:center;gap:4px;font-size:.85rem;color:var(--ink);white-space:nowrap}'
++'.kc-sec.kc-dim{opacity:.55}.kc-only{display:flex;gap:6px;align-items:center;font-size:.85rem;color:var(--ink);margin:2px 4px}.kc-fold{display:block;width:100%;margin:8px 0;padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--mute);cursor:pointer}'
 +'.kc-st{margin:14px 0 4px;color:var(--acc);font-weight:700}'
 +'.kc-sec{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:5px 0;cursor:pointer}'
 +'.kc-sec b{flex:1;font-weight:600}.kc-sec small{color:var(--mute)}'
@@ -12,7 +13,7 @@ var css='.kc-bar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;backgrou
 +'.kc-pc>summary,.kc-hd{padding:8px 12px;cursor:pointer;display:flex;gap:8px;align-items:center;list-style:none}'
 +'.kc-pc>summary::-webkit-details-marker{display:none}'
 +'.kc-pc .kc-who{font-size:.72rem;color:var(--mute);border:1px solid var(--line);border-radius:8px;padding:0 6px}'
-+'.kc-pc .kc-first{flex:1;direction:ltr;text-align:left;font-family:CopticNoto,serif}'
++'.kc-ttl{flex:1;min-width:0}.kc-pv{display:block;color:var(--mute);font-size:.8rem;margin-top:2px}.kc-pc .kc-first{display:block;direction:ltr;text-align:left;font-family:CopticNoto,serif}'
 +'.kc-bd{padding:6px 12px 12px;border-top:1px solid var(--line)}'
 +'.kc-bd [hidden]{display:none!important}'
 +'.kc-bd .kc-cop{direction:ltr;text-align:left;font-family:CopticNoto,serif;font-size:1.25rem;line-height:1.9;color:var(--c-cop,var(--cop,var(--ink)))}'
@@ -31,7 +32,7 @@ var st=document.createElement("style");st.textContent=css;document.head.appendCh
 function norm(c){return String(c||"").normalize("NFC").replace(/[^Ⲁ-⳿Ϣ-ϯͰ-Ͽ]/g,"")}
 function hash(c){var s=norm(c),h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0}return h.toString(36)}
 function jget(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
-var L=jget("khulagi.cop",{c:1,t:1,l:1,w:0}),OPEN=null;
+var L=jget("khulagi.cop",{c:1,t:1,l:1,w:0,o:0}),OPEN=null;
 function saveL(){try{localStorage.setItem("khulagi.cop",JSON.stringify(L))}catch(e){}}
 var SPN={pr:"الكاهن",di:"الشماس",pe:"الشعب"};
 function ar(n){return String(n).replace(/\d/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[d]})}
@@ -42,8 +43,8 @@ function bar(){var o=[["c","القبطي"],["t","النطق"],["l","الترجم
 function pieces(sid){var c=K.D.content[sid];return c?c.items.filter(function(i){return i.k==="p"&&i.cop}):[]}
 function pieceHtml(it,n){
   var hh=hash(it.cop),d=CDd[hh],first=String(it.cop).split(/\s+/).slice(0,4).join(" ");
-  var who=SPN[it.sp]||"";
-  var h='<details class="kc-pc"><summary><span class="kc-who">'+(who||ar(n))+'</span><span class="kc-first">'+esc(first)+'…</span></summary><div class="kc-bd">';
+  var who=SPN[it.sp]||"",pv=(d&&d.l)?d.l:(it.tr||"");pv=pv.length>60?pv.slice(0,58)+"…":pv;
+  var h='<details class="kc-pc"><summary><span class="kc-who">'+(who||ar(n))+'</span><span class="kc-ttl"><span class="kc-first">'+esc(first)+'…</span><small class="kc-pv">'+esc(pv)+'</small></span></summary><div class="kc-bd">';
   h+='<div data-l="c"'+(L.c?'':' hidden')+'><div class="kc-cop">'+esc(it.cop)+'</div></div>';
   h+='<div data-l="t"'+(L.t?'':' hidden')+'>'+(it.tr?'<div class="kc-tr">'+esc(it.tr)+'</div>':'<div class="kc-na">لا نطق مكتوب لهذه القطعة.</div>')+'</div>';
   h+='<div data-l="l"'+(L.l?'':' hidden')+'>'+(d&&d.l?'<div class="kc-lit">'+esc(d.l)+' <span class="kc-draft">مسوّدة</span></div>':'<div class="kc-na">الترجمة الحرفية لم تُكتب بعد.</div>')+'</div>';
@@ -57,7 +58,7 @@ function secBody(sid){var ps=pieces(sid);if(!ps.length)return '<p class="hint">�
 function view(){
   K.ctl(false);
   var g=K.D.groups.filter(function(x){return x.id==="bas"})[0],h='<div class="crumb"><button data-nav="#/">⌂ الرئيسية</button></div><div class="gh"><h2>الخولاجي القبطي الدراسي</h2></div>';
-  h+='<p class="hint">قسم دراسي مستقل: النص القبطي + النطق + ترجمة حرفية. الترجمة مسوّدة وتحتاج مراجعة، والقراءة الصوتية تقريبية.</p>'+bar();
+  h+='<p class="hint">قسم دراسي مستقل: النص القبطي + النطق + ترجمة حرفية. الترجمة مسوّدة وتحتاج مراجعة، والقراءة الصوتية تقريبية.</p>'+bar()+'<label class="kc-only"><input type="checkbox" data-kc="o"'+(L.o?' checked':'')+'>المترجَم فقط</label>';
   K.app.innerHTML=h+'<p class="hint">جارٍ التحميل…</p>'+K.bnav('cop');
   var go=function(){
     var st=(DT.stageOf&&DT.stageOf.bas)||{},names=DT.stages||[];
@@ -66,7 +67,7 @@ function view(){
       var secs=g.sections.filter(function(s){return st[s.id]===si});if(!secs.length)return;
       o+='<div class="kc-st">'+esc(nm[0])+'</div>';
       secs.forEach(function(s){var n=pieces(s.id).length,tr=0;pieces(s.id).forEach(function(i){if(CDd[hash(i.cop)])tr++});
-        o+='<div class="kc-sec" data-kcsec="'+s.id+'"><b>'+esc(s.title)+'</b><small>'+(tr?ar(tr)+'/'+ar(n)+' · ':'')+'ص '+ar(s.page||"")+'</small><span>'+(OPEN===s.id?'▼':'◀')+'</span></div>'+(OPEN===s.id?'<div data-kcbody="'+s.id+'">'+secBody(s.id)+'</div>':'')});
+        if(L.o&&!tr)return;o+='<div class="kc-sec'+(tr?'':' kc-dim')+'" data-kcsec="'+s.id+'"><b>'+esc(s.title)+'</b><small>'+(tr?ar(tr)+'/'+ar(n)+' · ':'')+'ص '+ar(s.page||"")+'</small><span>'+(OPEN===s.id?'▼':'◀')+'</span></div>'+(OPEN===s.id?'<div data-kcbody="'+s.id+'">'+secBody(s.id)+'<button class="kc-fold" data-kcsec="'+s.id+'">▲ طيّ القسم</button></div>':'')});
     });
     K.app.innerHTML=o+K.bnav('cop');
   };
@@ -95,7 +96,7 @@ document.addEventListener("click",function(e){
 document.addEventListener("change",function(e){
   if(location.hash!=="#/cop")return;
   var c=e.target.getAttribute&&e.target.getAttribute("data-kc");if(!c)return;
-  L[c]=e.target.checked?1:0;saveL();
+  L[c]=e.target.checked?1:0;saveL();if(c==='o'){view();return}
   document.querySelectorAll('[data-l="'+c+'"]').forEach(function(x){x.hidden=!L[c]})});
 
 window.KCOP={view:view,hash:hash};
