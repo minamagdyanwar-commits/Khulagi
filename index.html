@@ -1013,7 +1013,8 @@ pick.addEventListener("change",function(){go(pick.value)});
 var TBG=/^(psl|kp|dk|eps|mdk|mdd|mrd|arb|tmj|het)$/;
 function tbOn(){var s=CUR&&BYID[CUR.id];return !!(s&&s.group&&TBG.test(s.group.id))}
 function tbMed(c){var a=c?c.items.filter(function(i){return i.med&&(i.med.r||i.med.t)}):[];return a.length?a[a.length-1].med:null}
-function tbSheet(){var s=BYID[CUR.id],c=D.content&&D.content[CUR.id],m=tbMed(c);if(!m)return;sheet('<h3>💭 '+esc(m.t||'تأمل')+'</h3>'+(m.r?'<p class="mr_" style="line-height:2">'+esc(m.r)+'</p>':'')+'<small class="hint">تأمل من وحي القطعة · '+(m.s==='reviewed'?'مراجَع':'مسوّدة')+'</small>')}
+function tbBody(m){var r=(m.r||"").split("§"),h='<h3>💭 '+esc(m.t||"تأمل")+'</h3>';if(r[0].trim())h+='<p class="mr_" style="line-height:2">'+esc(r[0].trim())+'</p>';if(r[1]&&r[1].trim())h+='<p class="tbp" style="line-height:2;margin-top:10px;padding-top:8px;border-top:1px dashed var(--line);color:var(--acc)">🙏 '+esc(r[1].trim())+'</p>';return h+'<small class="hint">تأمل من وحي القطعة · '+(m.s==="reviewed"?"مراجَع":"مسوّدة")+'</small>'}
+function tbSheet(){var c=D.content&&D.content[CUR.id],m=tbMed(c);if(!m)return;sheet(tbBody(m))}
 function medHtml(it){var m=it.med;if(!m||!S.med||tbOn())return'';
   var op=S.medAll==="open";
   var h='<div class="med"><button class="medb" data-med="1" aria-expanded="'+op+'"><span class="mbi">💭 '+(m.k?esc(m.k):'تأمل')+'</span><span class="mbt">'+(m.t?esc(m.t):'')+'</span><span class="mbc">'+(op?'▴':'▾')+'</span></button><div class="medc"'+(op?'':' hidden')+'>';
@@ -1200,14 +1201,14 @@ function unitParts(id,s,c,us,u,q,cols){
     else{tx+=rowHtml(it,cols,isDox,st,q)+(it.med?layersHtml(it,few,sheetMed,st):'')}});
   tx+='</div>';
   if(S.med&&U.med.length&&!TB&&S.mp==="after"&&S.ml!=="drawer"){
-    U.med.forEach(function(it){var ctx=(U.med.length===1?U.head:plain(it.ar||"").split(/\s+/).slice(0,9).join(" "));tx+='<div class="unq">'+(U.med.length===1?'تأمل في هذه القطعة':'تأمل في')+': «'+esc(ctx)+'…»</div>'+medHtml(it).replace('<div class="medc" hidden>','<div class="medc">').replace('aria-expanded="false"','aria-expanded="true"').replace('▾','▴')})}
+    U.med.forEach(function(it){var ctx=(U.med.length===1?U.head:plain(it.ar||"").split(/\s+/).slice(0,9).join(" "));tx+='<div class="unq">'+(U.med.length===1?'تأمل في هذه القطعة':'تأمل في')+': «'+esc(ctx)+'…»</div>'+(tbOn()?tbBody(it.med):medHtml(it)).replace('<div class="medc" hidden>','<div class="medc">').replace('aria-expanded="false"','aria-expanded="true"').replace('▾','▴')})}
   tx+=noteHtml(id,u);
   var sp=stepPos(-1),sn=stepPos(1);
   var nsx=nextSecId(id,1);
   if(nsx)tx+='<button class="nsec" data-nsec="'+nsx+'"><small>إلى فقرة</small><b>'+esc(BYID[nsx].title)+'</b><small>التالية ‹</small></button>';
   inner+='<div class="unp" data-up="a">'+tx+'</div>';
   var body='';
-  if(tab==="b"){U.med.forEach(function(it,mi){var ctx=plain(it.ar||"").split(/\s+/).slice(0,10).join(" ");body+='<div class="unq"><b class="nref">تأمل '+ar9(mi+1)+'</b> «'+esc(U.med.length===1?U.head:ctx)+'…»</div>'+medHtml(it).replace('<div class="medc" hidden>','<div class="medc">').replace('aria-expanded="false"','aria-expanded="true"').replace('▾','▴')})}
+  if(tab==="b"){U.med.forEach(function(it,mi){var ctx=plain(it.ar||"").split(/\s+/).slice(0,10).join(" ");body+='<div class="unq"><b class="nref">تأمل '+ar9(mi+1)+'</b> «'+esc(U.med.length===1?U.head:ctx)+'…»</div>'+(tbOn()?tbBody(it.med):medHtml(it)).replace('<div class="medc" hidden>','<div class="medc">').replace('aria-expanded="false"','aria-expanded="true"').replace('▾','▴')})}
   else if(tab==="e"){var en=0;U.items.forEach(function(it){if(isExp(it)){en++;body+='<div class="exp" id="exn'+en+'"><span class="expl">شرح '+ar9(en)+'</span>'+fnify(it.ar,q).replace(/ \/ /g,'<br>')+'</div>'}})}
   else if(tab==="w"){whs.forEach(function(it,k){var t=it.med.w||it.med.p,sm=it.med.s==='reviewed'?'مراجَعة':'مسوّدة';body+='<div class="unq"><b class="nref">همسة '+ar9(k+1)+'</b> «'+esc(plain(it.ar||it.cop||"").split(/\s+/).slice(0,9).join(" "))+'…»</div><div class="wh"><p>'+esc(t)+'</p><small>صلاة شخصية من وحي القطعة — ليست من نص القداس · '+sm+'</small></div>'})}
   else if(tab==="c"){U.rub.forEach(function(it){body+=(window.KS?KS.rub(it.t,fnify(it.t,q)):'<div class="rub">'+fnify(it.t,q)+'</div>')})}
@@ -1780,7 +1781,7 @@ function dxFab(){var h=location.hash.replace(/^#\/?/,""),id=h.indexOf("s/")===0?
   q.hidden=false;
   var tf=document.getElementById("tbdr");if(!tf){tf=document.createElement("div");tf.id="tbdr";tf.innerHTML='<div class="tbh" id="tbh" role="button" aria-label="تأمل"><i></i><b>💭 تأمل</b></div><div class="tbb" id="tbb"></div>';document.body.appendChild(tf);tf.querySelector("#tbh").addEventListener("click",function(){tf.classList.toggle("on")})}
   var tm=tbOn()&&S.med&&!document.getElementById("dsheet")?tbMed(D.content&&D.content[id]):null;
-  if(!tm){tf.hidden=true;tf.classList.remove("on")}else{if(tf.getAttribute("data-id")!==id){tf.classList.remove("on");tf.setAttribute("data-id",id)}tf.querySelector("#tbb").innerHTML='<h3>'+esc(tm.t||"تأمل")+'</h3>'+(tm.r?'<p>'+esc(tm.r)+'</p>':'')+'<small class="hint">تأمل من وحي القطعة · '+(tm.s==="reviewed"?"مراجَع":"مسوّدة")+'</small>';tf.hidden=false}
+  if(!tm){tf.hidden=true;tf.classList.remove("on")}else{if(tf.getAttribute("data-id")!==id){tf.classList.remove("on");tf.setAttribute("data-id",id)}tf.querySelector("#tbb").innerHTML=tbBody(tm);tf.hidden=false}
   if(PL){f.hidden=true;var m2=document.getElementById("dxmenu");if(m2)m2.hidden=true;return}
   var c=dxTgt(),a=c.items,on=a.indexOf(id)>=0;f.hidden=false;q.hidden=false;f.className=on?"on":"";f.setAttribute("data-dxadd",id);
   f.textContent=on?"✓":"＋";f.setAttribute("aria-label",on?"في «"+c.name+"» — خيارات القائمة":"أضف إلى «"+c.name+"» — خيارات")
