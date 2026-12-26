@@ -612,6 +612,7 @@ html{scroll-padding-top:var(--tbh,0px)}
 .dxpre{margin:0 12px 12px;border:1.5px solid var(--line);border-radius:14px;background:var(--card)}.dxpre>summary{padding:12px;font-weight:700;cursor:pointer}
 .dxtd .dxsn{display:block;padding:0 14px 6px;color:var(--mute);font-size:.8rem}
 .dxi .go small{display:block;font-weight:400;font-size:0.72rem;color:var(--mute)}
+#tbfab{position:fixed;inset-inline-end:12px;bottom:190px;z-index:60;width:42px;height:42px;border-radius:50%;border:1.5px solid var(--g1,var(--acc));background:var(--card);color:var(--ink);font-size:20px;backdrop-filter:blur(6px)}#tbfab[hidden]{display:none!important}html:has(.sheet.on) #tbfab,html.ix-open #tbfab,html[data-dm="1"] #tbfab{display:none!important}
 #qfs{position:fixed;inset-inline-end:12px;bottom:84px;z-index:60;display:flex;flex-direction:column;gap:6px}#qfs button{width:42px;height:42px;border-radius:50%;border:1.5px solid var(--g1,var(--acc));background:var(--card);color:var(--ink);font-weight:700;box-shadow:0 3px 10px rgba(0,0,0,.25)}
 .dhero{position:relative;overflow:hidden;min-height:292px;border-radius:0 0 28px 28px;margin-bottom:6px;box-shadow:0 10px 26px -12px rgba(0,0,0,.6)}.dhero svg{position:absolute;inset:0;width:100%;height:100%}.dhero .td{position:relative;color:#fff;text-shadow:0 1px 10px rgba(20,12,6,.65);padding-top:16px}.dhero .td .sub{opacity:.92}
 .td{padding:8px 14px 0}.td .hd{font-family:var(--fa,serif);font-size:1.9rem;line-height:1.3}.td .sub,.sub{font-size:0.8rem;opacity:.75}.hd{font-family:var(--fa,serif);font-size:1.5rem}
@@ -1772,8 +1773,10 @@ function shortN(t,n){t=String(t);return t.length>n?t.slice(0,n)+"…":t}
 function dxFab(){var h=location.hash.replace(/^#\/?/,""),id=h.indexOf("s/")===0?h.slice(2).split("?")[0]:"",s=BYID[id],f=document.getElementById("dxfab"),q=document.getElementById("qfs");
   if(!f){f=document.createElement("button");f.id="dxfab";document.body.appendChild(f)}
   if(!q){q=document.createElement("div");q.id="qfs";q.innerHTML='<button data-qfs="2" aria-label="تكبير الخط">أ+</button><button data-qfs="-2" aria-label="تصغير الخط">أ−</button>';document.body.appendChild(q)}
-  if(!s){f.hidden=true;q.hidden=true;var m1=document.getElementById("dxmenu");if(m1)m1.hidden=true;return}
+  if(!s){f.hidden=true;q.hidden=true;var tf0=document.getElementById("tbfab");if(tf0)tf0.hidden=true;var m1=document.getElementById("dxmenu");if(m1)m1.hidden=true;return}
   q.hidden=false;
+  var tf=document.getElementById("tbfab");if(!tf){tf=document.createElement("button");tf.id="tbfab";tf.setAttribute("data-tbm","1");tf.setAttribute("aria-label","تأمل");tf.textContent="💭";tf.addEventListener("click",function(){tbSheet()});document.body.appendChild(tf)}
+  tf.hidden=!(tbOn()&&S.med&&tbMed(D.content&&D.content[id]));
   if(PL){f.hidden=true;var m2=document.getElementById("dxmenu");if(m2)m2.hidden=true;return}
   var c=dxTgt(),a=c.items,on=a.indexOf(id)>=0;f.hidden=false;q.hidden=false;f.className=on?"on":"";f.setAttribute("data-dxadd",id);
   f.textContent=on?"✓":"＋";f.setAttribute("aria-label",on?"في «"+c.name+"» — خيارات القائمة":"أضف إلى «"+c.name+"» — خيارات")
