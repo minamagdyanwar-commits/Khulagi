@@ -579,7 +579,7 @@ html{scroll-padding-top:var(--tbh,0px)}
 .vl.vfull{grid-template-columns:1fr}
 .vh{display:block;padding:2px 6px;line-height:1.9;font-size:calc(var(--fs)*.85*var(--vz,1));white-space:nowrap;overflow:hidden}
 .vh2{border-inline-start:2px solid var(--line)}
-.vrc{color:var(--rub,#d01010);font-weight:700}.vrb{margin:-4px auto 12px;max-width:92%;padding:8px 14px;border:1.5px solid var(--rub,#d01010);border-radius:12px;text-align:center;color:var(--rub,#d01010)}.vrb small{display:block;font-size:calc(var(--fs)*.55);opacity:.85}.vrb b{font-size:calc(var(--fs)*.9)}
+.vrc{color:var(--rub,#d01010);font-weight:700}.vh .rf{color:var(--acc);font-weight:700}.vrb{margin:-4px auto 12px;max-width:92%;padding:8px 14px;border:1.5px solid var(--rub,#d01010);border-radius:12px;text-align:center;color:var(--rub,#d01010)}.vrb small{display:block;font-size:calc(var(--fs)*.55);opacity:.85}.vrb b{font-size:calc(var(--fs)*.9)}
 .vref{color:var(--line)}.vref:before{content:"…………"}
 .vx{display:flex;align-items:center;gap:10px;margin:2px 14px;color:var(--acc)}
 .vx:before,.vx:after{content:"";flex:1;height:2px;background:linear-gradient(90deg,transparent,var(--acc),transparent);opacity:.55}
@@ -1119,8 +1119,16 @@ function isVerse(s){if(!s||!s.group)return false;if(s.group.id==="tawzi")return 
   if(!/^(mdd|mdk|kp|dk)$/.test(s.group.id))return false;var c=D.content&&D.content[s.id];if(!c)return false;
   if(VSC[s.id]!==undefined)return VSC[s.id];var p=c.items.filter(function(i){return i.k==="p"}),v=p.filter(function(i){return i.ar&&!i.cop&&!i.tr&&i.ar.split(" / ").length>=3}).length;
   return VSC[s.id]=p.length>0&&(v/p.length>=.8||(v>=4&&v/p.length>=.3))}
+/* المرد المكرَّر داخل الأبيات: آخر شطر في كل بيت يكون مختصرًا («جيه») → يُكتب كاملًا بلون مميّز */
+function rfNorm(x){return String(x||"").replace(/<[^>]*>/g,"").replace(/[\u064B-\u0652\u0640]/g,"").replace(/[إأآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/[^\u0621-\u063A\u0641-\u064A\s]/g," ").replace(/\s+/g," ").trim()}
+function rfPre(a,b){var x=a.split(" "),y=b.split(" ");if(!a||x.length>y.length)return false;for(var i=0;i<x.length;i++)if(x[i]!==y[i])return false;return true}
+function rfOf(c){if(!c)return null;if(c._rf!==undefined)return c._rf;
+  var L=[];c.items.forEach(function(x){if(x.k==="p"&&x.ar&&!x.cop&&!x.tr){var P=x.ar.split(" / ");if(P.length>=4)L.push(P[3])}});
+  var best=null,bc=0;L.forEach(function(f){var nf=rfNorm(f);if(nf.split(" ").length<2)return;var n=0,ab=0;L.forEach(function(g){var ng=rfNorm(g);if(ng&&rfPre(ng,nf)){n++;if(ng!==nf)ab++}});if(ab>0&&n>=3&&n>=L.length*.6&&n>bc){best={t:f,n:nf};bc=n}});
+  return c._rf=best}
 function verseHtml(it,st,q){
   var P=fnify(it.ar,q).split(" / ");st.vn=(st.vn||0)+1;var rows="",i;
+  if(st.rf&&P.length>=4){var ng=rfNorm(P[3]);if(ng&&rfPre(ng,st.rf.n))P[3]='<span class="rf">'+(ng===st.rf.n?P[3]:esc(st.rf.t))+'</span>'}
   var first=st.vn===1,R=st.ref?esc(st.ref):"";
   if(P.length<=2){P.forEach(function(x){rows+='<div class="vl vfull"><span class="vh">'+x+'</span></div>'});if(R&&first)rows+='<div class="vl vfull"><span class="vh vrc">'+R+'</span></div>'}
   else{for(i=0;i<P.length;i+=2){var m=P[i+1]===undefined;rows+='<div class="vl"><span class="vh">'+P[i]+'</span><span class="vh vh2'+(m&&!(R&&first)?' vref':'')+(m&&R&&first?' vrc':'')+'">'+(!m?P[i+1]:(R&&first?R:""))+'</span></div>'}}
@@ -1158,7 +1166,7 @@ function unitSpan(us,u,mid){var cur=null;for(var i=0;i<=u&&us[i];i++){var lead=n
 function unitPg(us,u){return unitSpan(us,u,true)}
 function unitAtPg(id,pg){var us=unitsOf(id);if(!us||pg==null)return 0;var res=0;for(var i=0;i<us.length;i++){var st=unitSpan(us,i);if(st!==null&&st<=pg)res=i}return res}
 function unitParts(id,s,c,us,u,q,cols){
-  var U=us[u],n=us.length,isDox=isZG(s.group.id),st={alt:0,dr:S.ex==="drawer",tx:txtSec(c)},pct=Math.round((u+1)/n*100);if(isVerse(s)){st.vs=1;st.tw=s.group.id==="tawzi";st.vn=verseCount(us,u,st.tw);st.ref=refOf(c)}
+  var U=us[u],n=us.length,isDox=isZG(s.group.id),st={alt:0,dr:S.ex==="drawer",tx:txtSec(c)},pct=Math.round((u+1)/n*100);if(isVerse(s)){st.vs=1;st.tw=s.group.id==="tawzi";st.vn=verseCount(us,u,st.tw);st.ref=refOf(c);st.rf=rfOf(c)}
   var si=(S.story!==false&&window.KST)?storyIdx(id):-1,few=U.med.length<=2;
   var syo=window.KS?KS.syncOthers(id,unitPg(us,u)):null,syb=syo?syo.map(function(x){return x.id?'<button data-syncgo="'+x.id+'"'+(x.pg?' data-pg="'+x.pg+'"':'')+' data-sl="'+x.lit+'" class="syb" aria-label="انتقل إلى '+KS.lname[x.lit]+'" title="'+esc(x.title)+' — اضغط مطولا لكل المقابلات">⇄ '+KS.lshort[x.lit]+'</button>':'<button class="syb off" disabled aria-label="لا مقابل في '+KS.lname[x.lit]+'">⇄ '+KS.lshort[x.lit]+'</button>'}).join(""):'';
   var inner=(si>=0?stripHtml(si):'')+'<div class="unh"><span>القطعة '+ar9(u+1)+' من '+ar9(n)+(U.who?' · '+esc(U.who):'')+'</span><span class="unhb"><button data-more="1" aria-label="خيارات القراءة" title="الهمسات ووضع الكنيسة">⋯</button>'+syb+'</span></div><div class="unb"><i style="width:'+pct+'%"></i></div>';
@@ -1237,7 +1245,7 @@ function reader(id,q,u){
   else{
     var art=c.items.every(function(i){return i.k!=="p"||isExp(i)});
     h+=orderBar(id)+partsBar(id)+vgBar(c)+trdNote(c.items,cols)+'<div class="rd'+(art?' art':'')+(isDox?' rdz':'')+'" style="--n:'+Math.max(cols.length,1)+'">';
-    var st={alt:0,tx:txtSec(c)},isDox=isZG(s.group.id);if(isVerse(s)){st.vs=1;st.tw=s.group.id==="tawzi";st.vn=0;st.ref=refOf(c);h+='<div class="vt">'+esc(s.title)+'</div>'+(st.ref?'<div class="vrb"><small>الرد (يُقال بعد كل بيت)</small><b>'+esc(st.ref)+'</b></div>':'')}
+    var st={alt:0,tx:txtSec(c)},isDox=isZG(s.group.id);if(isVerse(s)){st.vs=1;st.tw=s.group.id==="tawzi";st.vn=0;st.ref=refOf(c);st.rf=rfOf(c);h+='<div class="vt">'+esc(s.title)+'</div>'+(st.ref?'<div class="vrb"><small>الرد (يُقال بعد كل بيت)</small><b>'+esc(st.ref)+'</b></div>':'')}
     vitems(c).forEach(function(it){
       if(it.k==="pg"){if(S.pg)h+='<div class="pgm">ص '+it.n+'</div>'}
       else if(it.k==="r"&&it.rt){h+='<div class="rdl '+it.cls+'">'+esc(it.t)+'</div>'}
