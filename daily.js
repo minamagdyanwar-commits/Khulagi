@@ -15,6 +15,8 @@ function dateOf(off){var d=null;try{d=K.seasonDate&&K.seasonDate()}catch(e){}d=d
 function cop(dt){return window.KCAL?KCAL.coptic(dt):null}
 function readingsFor(dt){
   var c=cop(dt),R=window.KG_READ;if(!c||!R)return null;
+  var Y=window.KG_READ_Y,iso=dt.getFullYear()+"-"+("0"+(dt.getMonth()+1)).slice(-2)+"-"+("0"+dt.getDate()).slice(-2);
+  if(Y&&Y.d[iso])return {t:Y.d[iso].t,r:sortR(Y.d[iso].r),upd:Y.y,n:Y.d[iso].n};
   var d=R.d[c.m+"-"+c.d];
   if(dt.getDay()===0&&!(d&&d.f)){var w=Math.min(Math.ceil(c.d/7),5),u=R.u[c.m+"-"+w];if(u)return {t:u.t,r:sortR(u.r),sunday:true}}
   if(!d)return null;return {t:d.t,r:sortR(R.r[d.x]||[])}}
@@ -52,7 +54,7 @@ function homeCards(dt){
 function fillHome(){
   var box=document.getElementById("kdhome");if(!box)return;
   var dt=dateOf(0);box.innerHTML=homeCards(dt);
-  need(["readings.js","syn-h.js"]).then(function(){
+  need(["readings.js","readings-y.js","syn-h.js"]).then(function(){
     if(!document.getElementById("kdhome"))return;
     var rd=readingsFor(dt),a=document.getElementById("kd-read"),s=synFor(dt),b=document.getElementById("kd-syn");
     if(a)a.innerHTML='<div class="kdh"><b>قراءات اليوم</b></div>'+(rd?'<p class="kdp"><b>'+esc(rd.t||"")+'</b></p><ul class="kdu kdr">'+rd.r.map(function(x){return '<li><span>'+LAB[x.k]+'</span> '+esc(x.gr||x.sr||"")+'</li>'}).join("")+'</ul>':'<p class="kdp kdm">لا توجد قراءات لهذا اليوم.</p>')+'<button class="kdgo" data-nav="#/read">افتح القراءات ‹</button>';
@@ -67,11 +69,11 @@ function view(mode){
   if(OFF)h+='<button class="kdtoday" data-kdo="0">العودة إلى اليوم</button>';
   h+='<div class="seg"><button data-kdt="read" class="'+(mode==="read"?'on':'')+'">القراءات</button><button data-kdt="syn" class="'+(mode==="syn"?'on':'')+'">السنكسار</button></div><div id="kdbody"><p class="kdp kdm" style="padding:14px">جارٍ التحميل…</p></div></div>'+K.bnav("read");
   K.app.innerHTML=h;window.scrollTo(0,0);
-  var files=mode==="syn"?["syn-h.js","syn-full.js"]:["readings.js"];
+  var files=mode==="syn"?["syn-h.js","syn-full.js"]:["readings.js","readings-y.js"];
   need(files).then(function(){var b=document.getElementById("kdbody");if(!b)return;b.innerHTML=mode==="syn"?synBody(dt):readBody(dt)}).catch(function(){var b=document.getElementById("kdbody");if(b)b.innerHTML='<p class="kdp kdm" style="padding:14px">تعذّر التحميل. افتح الصفحة مرة بالإنترنت ليُحفظ المحتوى.</p>'})}
 function readBody(dt){
   var rd=readingsFor(dt);if(!rd)return '<p class="kdp kdm" style="padding:14px">لا توجد قراءات لهذا اليوم.</p>';
-  var h='<h2 class="kdt">'+esc(rd.t||"")+'</h2>'+(rd.sunday?'<p class="kdp kdm" style="padding:0 14px">قراءات الأحد من القطمارس السنوي.</p>':'');
+  var h='<h2 class="kdt">'+esc(rd.t||"")+'</h2>'+(rd.sunday?'<p class="kdp kdm" style="padding:0 14px">قراءات الأحد من القطمارس السنوي.</p>':'')+(rd.n?'<p class="kdp" style="padding:0 14px">'+esc(rd.n)+'</p>':'')+(rd.upd&&!rd.n?'<p class="kdp kdm" style="padding:0 14px">قراءات هذا اليوم محدَّثة لسنة '+ar(rd.upd)+' (الصوم المتحرك ونحوه).</p>':'');
   rd.r.forEach(function(x,i){
     var ref=x.gr||x.sr||"";
     h+='<details class="kdd"><summary><div><b>'+LAB[x.k]+'</b><span>'+esc(ref)+'</span></div></summary><div class="kdx">';

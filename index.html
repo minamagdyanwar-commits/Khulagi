@@ -1678,7 +1678,7 @@ function rdBuild(){
     if(c){D.content[id]=c;try{delete UC[id]}catch(e){}var s=BYID[id];if(!s)s=BYID[id]={id:id,group:RDG,page:"",rd:true};s.title=title;s.has=true}
     else if(BYID[id])BYID[id].has=false});
   RDDONE=true}
-function rdEnsure(){if(!window.KD||!KD.load)return Promise.resolve();return KD.load(["readings.js","syn-h.js","syn-full.js"]).then(rdBuild).catch(function(){})}
+function rdEnsure(){if(!window.KD||!KD.load)return Promise.resolve();return KD.load(["readings.js","readings-y.js","syn-h.js","syn-full.js"]).then(rdBuild).catch(function(){})}
 var RDREQ=false;
 function rdAuto(){if(RDDONE||RDREQ)return;RDREQ=true;rdEnsure().then(function(){try{dxd()}catch(e){}var h=location.hash;if(/^#\/(mass|dxlist)/.test(h)||h==="#/"||h===""||h==="#")route();else if(document.documentElement.classList.contains("ix-open")){try{buildIdx()}catch(e){}}})}
 function rdSoon(fn){if(RDDONE)return;rdEnsure().then(function(){if(RDDONE&&fn)fn()})}
